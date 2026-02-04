@@ -64,7 +64,7 @@ return [
     */
 
     'logo' => '<b>Consejería</b>Admin',
-    'logo_img' => 'vendor/adminlte/dist/img/logo-kairos.png',
+    'logo_img' => 'vendor/adminlte/dist/img/logoKAIROS.jpg',
     'logo_img_class' => 'brand-image img-circle elevation-3',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs',
@@ -315,18 +315,43 @@ return [
             'type' => 'sidebar-menu-search',
             'text' => 'search',
         ],
+        // Welcome page AdminInterface
+        [
+            'text' => 'Dashboard',
+            'url' => 'admin/dashboard',
+            'icon' => 'fas fa-fw fa-home',
+
+        ],
+        // User Registration AdminInterface
+        [
+            'text' => 'Dar de alta a un Usuario',
+            'url' => 'admin/altaUser',
+            'icon' => 'fas fa-user-plus',
+        ],
+        // Resources Registration AdminInterface
+        [
+            'text' => 'Dar de alta a un Recurso',
+            'url' => 'admin/altaResources',
+            'icon' => 'fas fa-plus',
+        ],
+        // User List AdminInterface
+        [
+            'text' => 'Listar Usuario',
+            'url' => 'admin/listUser',
+            'icon' => 'fas fa-users',
+        ],
+        // Resource List AdminInterface
+        [
+            'text' => 'Listar Recursos',
+            'url' => 'admin/listResources',
+            'icon' => 'fas fa-list',
+        ],
         [
             'text' => 'blog',
             'url' => 'admin/blog',
             'can' => 'manage-blog',
         ],
-        [
-            'text' => 'pages',
-            'url' => 'admin/pages',
-            'icon' => 'far fa-fw fa-file',
-            'label' => 4,
-            'label_color' => 'success',
-        ],
+        
         ['header' => 'account_settings'],
         [
             'text' => 'profile',
