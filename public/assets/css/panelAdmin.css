@@ -14,7 +14,7 @@
 /* ===== GLOBAL ===== */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: red !important;
+    
 }
 
 /* =====================================
@@ -49,8 +49,40 @@ body {
 /* =====================================
    TOP NAV (MENÚ SUPERIOR)
    ===================================== */
+
+   .main-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+   }
 .main-header.navbar {
-    background: linear-gradient(90deg, var(--dark), var(--primary));
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+.navbar-brand {
+    margin-right: auto;
+    order: 1;
+
+}
+.nav 
+{
+    display: flex;
+    align-items: center;
+    flex: 1;
+    margin-left: 0;
+}
+.navbar-nav.ml-auto.order-1.order-md-3.navbar-no-expand {
+    margin-left: auto !important;
+    order: 3 !important;
+}
+.main-header .navbar .navbar-expand .navbar-white .navbar-light > .container {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    width: 100%;
 }
 
 .main-header .nav-link {
@@ -62,6 +94,17 @@ body {
 .main-header .nav-link:hover {
     background: var(--hover);
     color: white;
+}
+
+.navbar-nav{
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.navbar-nav .nav-item {
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 /* =====================================
