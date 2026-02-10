@@ -3,6 +3,9 @@
 
 @section('title', 'Dashboard')
 
+@section('adminlte_css')
+    <link rel="stylesheet" href="{{ asset('assets/css/panelAdmin.css') }}">
+@endsection
 @section('content_header')
     <h1></h1>
 @endsection
