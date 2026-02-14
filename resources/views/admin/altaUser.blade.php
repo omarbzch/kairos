@@ -9,6 +9,7 @@
 @endsection
 
 @section('content')
+    @include('admin.darkmode-toggle')
 <div class="row justify-content-center mt-5">
     <div class="col-md-9">
         <div class="card card-outline card-primary shadow-sm"  style="border-top:10px solid #174262;">
