@@ -20,7 +20,7 @@ class userController extends Controller
             'name' => 'required|string|max:20',
             'surname' => 'required|string|max:50',
             'email' => 'required|email|unique:users,email',
-            'departament' => 'required|in:DSW,DEW',    //  Validaciones Básicas
+            'departament' => 'required|in:DSW,DEW',    
         ]);
 
 
@@ -32,6 +32,7 @@ class userController extends Controller
         return redirect()->route('admin.altaUser')->with('success', 'Usuario creado correctamente.');
 
         // PERSONALIZAR MENSAJES
+        
     }
 
     public function listUser()

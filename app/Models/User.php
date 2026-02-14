@@ -64,4 +64,14 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function adminlte_image()
+{
+    return asset('assets/user1.png');
+}
+
+public function getNameAttribute($value)
+{
+    return '';
+}
 }

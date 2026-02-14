@@ -1,0 +1,130 @@
+/* =====================================
+   KAIROS - SIMPLE ADMINLTE THEME
+   Funciona en sidebar y top nav
+   ===================================== */
+
+/* ===== COLORES ===== */
+:root {
+    --primary: #174262;
+    --primary-light: #5291A0;
+    --dark: #0f2d40;
+    --hover: rgba(255,255,255,0.1);
+}
+
+/* ===== GLOBAL ===== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+}
+
+/* =====================================
+   SIDEBAR IZQUIERDO
+   ===================================== */
+.main-sidebar {
+    background: linear-gradient(180deg, var(--dark), var(--primary));
+}
+
+.brand-link {
+    background: var(--primary);
+    color: white !important;
+    border-bottom: 2px solid var(--primary-light);
+}
+
+.nav-sidebar .nav-link {
+    color: rgba(255,255,255,0.8);
+    border-radius: .4rem;
+    margin: 2px 8px;
+}
+
+.nav-sidebar .nav-link:hover {
+    background: var(--hover);
+    color: white;
+}
+
+.nav-sidebar .nav-link.active {
+    background: var(--primary-light);
+    color: white;
+}
+
+/* =====================================
+   TOP NAV (MENÚ SUPERIOR)
+   ===================================== */
+
+   .main-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+   }
+.main-header.navbar {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+.navbar-brand {
+    margin-right: auto;
+    order: 1;
+
+}
+.nav 
+{
+    display: flex;
+    align-items: center;
+    flex: 1;
+    margin-left: 0;
+}
+.navbar-nav.ml-auto.order-1.order-md-3.navbar-no-expand {
+    margin-left: auto !important;
+    order: 3 !important;
+}
+.main-header .navbar .navbar-expand .navbar-white .navbar-light > .container {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    width: 100%;
+}
+
+.main-header .nav-link {
+    color: rgba(255,255,255,0.8);
+    border-radius: .4rem;
+    margin: 0 4px;
+}
+
+.main-header .nav-link:hover {
+    background: var(--hover);
+    color: white;
+}
+
+.navbar-nav{
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.navbar-nav .nav-item {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* =====================================
+   CONTENIDO
+   ===================================== */
+.content-wrapper {
+    background: #f4f6f9;
+}
+
+/* =====================================
+   CARDS
+   ===================================== */
+.card {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.card-header {
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+}
