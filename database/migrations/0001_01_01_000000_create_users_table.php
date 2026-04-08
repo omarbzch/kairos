@@ -20,6 +20,9 @@ return new class extends Migration
             $table->rememberToken();
             $table->foreignId('current_team_id')->nullable();
             $table->string('profile_photo_path', 2048)->nullable();
+            $table->string('surname')->nullable();
+            $table->string('department')->nullable();
+            $table->string('role')->default('usuario'); // admin, usuario
             $table->timestamps();
         });
 

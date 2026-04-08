@@ -9,7 +9,6 @@
 @endsection
 
 @section('content')
-    @include('admin.darkmode-toggle')
 <div class="row justify-content-center mt-5">
     <div class="col-md-9">
         <div class="card card-outline card-primary shadow-sm"  style="border-top:10px solid #174262;">
@@ -62,12 +61,21 @@
                         <input type="email" name="email" class="form-control" value="{{ old('email') }}" required>
                     </div>
 
-                    <div class="form-group">
-                        <label class="font-weight-normal"><i class="fas fa-building"></i> Departamento</label>
-                        <select name="departament" class="form-control">
-                            <option value="DSW">DSW</option>
-                            <option value="DEW">DEW</option>
-                        </select>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label class="font-weight-normal"><i class="fas fa-building"></i> Departamento</label>
+                            <select name="department" class="form-control">
+                                <option value="DSW" {{ old('department') == 'DSW' ? 'selected' : '' }}>DSW</option>
+                                <option value="DEW" {{ old('department') == 'DEW' ? 'selected' : '' }}>DEW</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="font-weight-normal"><i class="fas fa-user-shield"></i> Rol</label>
+                            <select name="role" class="form-control">
+                                <option value="usuario" {{ old('role') == 'usuario' ? 'selected' : '' }}>Usuario</option>
+                                <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Administrador</option>
+                            </select>
+                        </div>
                     </div>
 
                     <hr>
