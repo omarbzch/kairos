@@ -19,7 +19,6 @@
         @livewireStyles
     </head>
     <body class="font-sans antialiased">
-        <div id="app"></div>
         <x-banner />
 
         <div class="min-h-screen bg-gray-100">

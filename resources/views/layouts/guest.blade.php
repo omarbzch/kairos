@@ -12,14 +12,12 @@
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
-        @viteReactRefresh
-        @vite(['resources/css/app.css', 'resources/js/app.jsx'])
+        @vite(['resources/css/app.css'])
 
         <!-- Styles -->
         @livewireStyles
     </head>
     <body>
-        <div id="app"></div>
         <div class="font-sans text-gray-900 antialiased">
             {{ $slot }}
         </div>
