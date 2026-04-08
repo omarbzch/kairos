@@ -8,15 +8,6 @@
 @endsection
 
 @section('content')
-    @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show shadow-sm border-0" role="alert" style="background-color: #5291A0; color: white;">
-            <i class="fas fa-check-circle mr-2"></i> <strong>¡Hecho!</strong> {{ session('success') }}
-            <button type="button" class="close text-white" data-dismiss="alert" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
-        </div>
-    @endif
-
     <div class="container-fluid px-1">
         <div class="card" style="min-height: calc(100vh - 120px);">
             <div class="card-body shadow-sm d-flex flex-column justify-content-center align-items-center text-center">

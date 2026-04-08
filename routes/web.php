@@ -13,30 +13,49 @@ Route::middleware([
     config('jetstream.auth_session'),
     'verified',
 ])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/admin/dashboard', function () {
+        return view('admin.dashboard');
+    })->name('admin.dashboard');
 
-    // Admin Routes
-    Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function () {
-        Route::get('/dashboard', function () {
-            return view('admin.dashboard');
-        })->name('dashboard');
+    // USERS
+   // Ruta para llamar del controlador de user Controller la funcion de altaUser()
+   Route::get('/admin/altaUser', [App\Http\Controllers\Admin\userController::class, 'altaUser']
+   )->name('admin.altaUser');
 
-        // USERS
-        Route::get('/altaUser', [userController::class, 'altaUser'])->name('altaUser');
-        Route::post('/store', [userController::class, 'store'])->name('store');
-        Route::get('/listUser', [userController::class, 'listUser'])->name('listUser');
-        Route::get('/editUser/{user}', [userController::class, 'edit'])->name('editUser');
-        Route::delete('/deleteUser/{user}', [userController::class, 'destroy'])->name('destroy');
-        Route::put('/updateUser/{id}', [userController::class, 'update'])->name('updateUser');
+   // Funcion Store, validaciones y recogida de datos
+   Route::post('/admin/store', [App\Http\Controllers\Admin\userController::class, 'store']
+   )->name('admin.store');
 
-        // RESOURCES
-        Route::get('/altaResources', [resourcesController::class, 'altaResources'])->name('altaResources');
-        Route::get('/editResource/{resource}', [resourcesController::class, 'editResource'])->name('editResource');
-        Route::delete('/resources/{resource}', [resourcesController::class, 'destroy'])->name('resources.destroy');
-        Route::post('/storeResources', [resourcesController::class, 'storeResources'])->name('storeResources');
-        Route::get('/listResources', [resourcesController::class, 'listResources'])->name('listResources');
-        Route::put('/updateResource/{id}', [resourcesController::class, 'update'])->name('updateResource');
-    });
+   //Funcion listar
+   Route::get('/admin/listUser', [App\Http\Controllers\Admin\userController::class, 'listUser']
+   )->name('admin.listUser');
+
+   //Ruta del panel de edición de los usuarios.
+   Route::get('/admin/editUser/{user}', [userController::class, 'edit'])->name('admin.editUser');
+
+   //Ruta para eliminar un usuario.
+   Route::delete('/admin/deleteUser/{user}', [userController::class, 'destroy'])->name('admin.destroy');
+
+   //Ruta para actualizar un usuario.
+   Route::put('/admin/updateUser/{id}', [userController::class, 'update'])->name('admin.updateUser');
+
+   // RESOURCES
+   // Ruta para llamar del controlador de user Controller la funcion de altaUser()
+   Route::get('/admin/altaResources', [App\Http\Controllers\Admin\resourcesController::class, 'altaResources']
+   )->name('admin.altaResources');
+
+   Route::get('/admin/editResource/{resource}', [resourcesController::class, 'editResource'])->name('admin.editResource');
+
+   Route::delete('/admin/resources/{resource}', [resourcesController::class, 'destroy'])->name('resources.destroy');
+
+   // Funcion Store, validaciones y recogida de datos
+   Route::post('/admin/storeResources', [App\Http\Controllers\Admin\resourcesController::class, 'storeResources']
+   )->name('admin.storeResources');
+
+   //Funcion listar recursos
+   Route::get('/admin/listResources', [App\Http\Controllers\Admin\resourcesController::class, 'listResources']
+   )->name('admin.listResources');
+
+   Route::put('/admin/updateResource/{id}', [resourcesController::class, 'update'])->name('admin.updateResource');
+
 });

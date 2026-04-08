@@ -4,9 +4,7 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite",
-        "serve": "concurrently -k -n VITE,PHP \"vite\" \"php artisan serve\"",
-        "preview": "vite build && vite preview"
+        "dev": "vite"
     },
     "devDependencies": {
         "@tailwindcss/forms": "^0.5.7",

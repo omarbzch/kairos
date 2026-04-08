@@ -41,7 +41,6 @@
                             <th>Apellidos</th>
                             <th>Email</th>
                             <th>Departamento</th>
-                            <th>Rol</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
@@ -54,13 +53,6 @@
                                 <td>{{ $user->surname }}</td>
                                 <td>{{ $user->email }}</td>
                                 <td>{{ $user->department }}</td>
-                                <td>
-                                    @if($user->role == 'admin')
-                                        <span class="badge badge-primary">Admin</span>
-                                    @else
-                                        <span class="badge badge-secondary">Usuario</span>
-                                    @endif
-                                </td>
 
                                 <!-- Botón Editar -->
                                 <td>

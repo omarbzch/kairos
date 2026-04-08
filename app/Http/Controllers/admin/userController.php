@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 
 class userController extends Controller
 {
@@ -23,11 +22,15 @@ class userController extends Controller
             'name' => 'required|string|max:20',
             'surname' => 'required|string|max:50',
             'email' => 'required|email|unique:users,email',
-            'department' => 'required|in:DSW,DEW',
-            'role' => 'required|in:admin,usuario',
+            'department' => 'required|in:DSW,DEW',    //  Validaciones Básicas
         ]);
 
-        $datos['password'] = Hash::make('password'); // Password por defecto para nuevos usuarios
+        $datos['password'] = "";
+
+
+        // PARA COMPROBACIONES -- AQUI IRIA LA DECLARACION DE LA BASE DE DATOS Y SE ELIMINARIA LAS DOS SIGUIENTES LINEAS
+        $linea = '"' . $datos['name'] . '";"' . $datos['surname'] . '";"' . $datos['email'] . '";"' . $datos['department'] . "\"\n";
+        file_put_contents(storage_path('app/contacto.csv'), $linea, FILE_APPEND);
 
         //Guardamos en la base de datos.
         User::create($datos);
@@ -74,7 +77,6 @@ class userController extends Controller
             'surname' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email,' . $user->id,
             'department' => 'required|string|max:255',
-            'role' => 'required|in:admin,usuario',
         ]);
 
         // Actualización
@@ -82,7 +84,6 @@ class userController extends Controller
         $user->surname = $request->surname;
         $user->email = $request->email;
         $user->department = $request->department;
-        $user->role = $request->role;
 
         $user->save();
 

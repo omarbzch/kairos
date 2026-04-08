@@ -80,33 +80,18 @@
                                required>
                     </div>
 
-                    <div class="form-row">
-                        <div class="form-group col-md-6">
-                            <label class="font-weight-normal">
-                                <i class="fas fa-building"></i> Departamento
-                            </label>
-                            <select name="department" class="form-control">
-                                <option value="DSW" {{ old('department', $user->department) == 'DSW' ? 'selected' : '' }}>
-                                    DSW
-                                </option>
-                                <option value="DEW" {{ old('department', $user->department) == 'DEW' ? 'selected' : '' }}>
-                                    DEW
-                                </option>
-                            </select>
-                        </div>
-                        <div class="form-group col-md-6">
-                            <label class="font-weight-normal">
-                                <i class="fas fa-user-shield"></i> Rol
-                            </label>
-                            <select name="role" class="form-control">
-                                <option value="usuario" {{ old('role', $user->role) == 'usuario' ? 'selected' : '' }}>
-                                    Usuario
-                                </option>
-                                <option value="admin" {{ old('role', $user->role) == 'admin' ? 'selected' : '' }}>
-                                    Administrador
-                                </option>
-                            </select>
-                        </div>
+                    <div class="form-group">
+                        <label class="font-weight-normal">
+                            <i class="fas fa-building"></i> Departamento
+                        </label>
+                        <select name="department" class="form-control">
+                            <option value="DSW" {{ old('department', $user->department) == 'DSW' ? 'selected' : '' }}>
+                                DSW
+                            </option>
+                            <option value="DEW" {{ old('department', $user->department) == 'DEW' ? 'selected' : '' }}>
+                                DEW
+                            </option>
+                        </select>
                     </div>
 
                     <hr>
