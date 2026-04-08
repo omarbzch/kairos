@@ -2,6 +2,10 @@
 
 @section('title', 'Editar Recurso')
 
+@section('adminlte_css')
+    <link rel="stylesheet" href="{{ asset('assets/css/panelAdmin.css') }}">
+@endsection
+
 @section('content_header')
     <h1 class="text-center mt-5" style="color:#174262;">
         <i class="fas fa-edit"></i> Editar Recurso
@@ -58,7 +62,7 @@
                         <select name="tipoRecurso" class="form-control" required>
                             <option value="Aula" {{ old('tipoRecurso', $resource->tipoRecurso) == 'Aula' ? 'selected' : '' }}>Aula</option>
                             <option value="Portatiles" {{ old('tipoRecurso', $resource->tipoRecurso) == 'Portatiles' ? 'selected' : '' }}>Portatiles</option>
-                            <option value="Realidad virtual" {{ old('tipoRecurso', $resource->tipoRecurso) == 'Realidad virtual' ? 'selected' : '' }}>Realidad virtual</option>
+                            <option value="RealidadVirtual" {{ old('tipoRecurso', $resource->tipoRecurso) == 'RealidadVirtual' ? 'selected' : '' }}>Realidad Virtual</option>
                         </select>
                     </div>
 

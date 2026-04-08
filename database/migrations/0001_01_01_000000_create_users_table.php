@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('profile_photo_path', 2048)->nullable();
             $table->string('surname')->nullable();
             $table->string('department')->nullable();
+            $table->string('role')->default('usuario'); // admin, usuario
             $table->timestamps();
         });
 

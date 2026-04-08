@@ -2,6 +2,10 @@
 
 @section('title', 'Editar Usuario')
 
+@section('adminlte_css')
+    <link rel="stylesheet" href="{{ asset('assets/css/panelAdmin.css') }}">
+@endsection
+
 @section('content_header')
         <h1 class="text-center mt-5" style="color:#174262;">
             <i class="fas fa-user-edit"></i> Editar Usuario
@@ -90,6 +94,20 @@
                             </option>
                             <option value="DEW" {{ old('department', $user->department) == 'DEW' ? 'selected' : '' }}>
                                 DEW
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="font-weight-normal">
+                            <i class="fas fa-user-shield"></i> Rol
+                        </label>
+                        <select name="role" class="form-control">
+                            <option value="usuario" {{ old('role', $user->role) == 'usuario' ? 'selected' : '' }}>
+                                Usuario
+                            </option>
+                            <option value="admin" {{ old('role', $user->role) == 'admin' ? 'selected' : '' }}>
+                                Administrador
                             </option>
                         </select>
                     </div>

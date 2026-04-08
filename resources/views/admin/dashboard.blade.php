@@ -3,11 +3,15 @@
 
 @section('title', 'Dashboard')
 
+@section('adminlte_css')
+    <link rel="stylesheet" href="{{ asset('assets/css/panelAdmin.css') }}">
+@endsection
 @section('content_header')
     <h1></h1>
 @endsection
 
 @section('content')
+    @include('admin.darkmode-toggle')
     <div class="container-fluid px-1">
         <div class="card" style="min-height: calc(100vh - 120px);">
             <div class="card-body shadow-sm d-flex flex-column justify-content-center align-items-center text-center">

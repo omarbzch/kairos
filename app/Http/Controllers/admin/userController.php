@@ -22,10 +22,11 @@ class userController extends Controller
             'name' => 'required|string|max:20',
             'surname' => 'required|string|max:50',
             'email' => 'required|email|unique:users,email',
-            'department' => 'required|in:DSW,DEW',    //  Validaciones Básicas
+            'department' => 'required|in:DSW,DEW',
+            'role' => 'required|in:admin,usuario',
         ]);
 
-        $datos['password'] = "";
+        $datos['password'] = bcrypt('password'); // Default password
 
 
         // PARA COMPROBACIONES -- AQUI IRIA LA DECLARACION DE LA BASE DE DATOS Y SE ELIMINARIA LAS DOS SIGUIENTES LINEAS
@@ -77,6 +78,7 @@ class userController extends Controller
             'surname' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email,' . $user->id,
             'department' => 'required|string|max:255',
+            'role' => 'required|in:admin,usuario',
         ]);
 
         // Actualización
@@ -84,6 +86,7 @@ class userController extends Controller
         $user->surname = $request->surname;
         $user->email = $request->email;
         $user->department = $request->department;
+        $user->role = $request->role;
 
         $user->save();
 

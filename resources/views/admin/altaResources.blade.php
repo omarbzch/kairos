@@ -2,6 +2,10 @@
 
 @section('title', 'Alta de Recursos')
 
+@section('adminlte_css')
+    <link rel="stylesheet" href="{{ asset('assets/css/panelAdmin.css') }}">
+@endsection
+
 @section('content_header')
     <h1 class="text-center mt-5" style="color:#174262;">
         <i class="fas fa-plus-circle"></i> Alta de Recursos
@@ -9,6 +13,7 @@
 @endsection
 
 @section('content')
+    @include('admin.darkmode-toggle')
 <div class="row justify-content-center mt-5">
     <div class="col-md-8">
         <div class="card card-outline card-primary shadow-sm" style="border-top:10px solid #174262;">
