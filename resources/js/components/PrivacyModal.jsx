@@ -17,23 +17,21 @@ const PrivacyModal = ({ isOpen, onClose }) => {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center px-4 transition-opacity duration-200 ${
+      className={`fixed inset-0 z-50 flex items-center justify-end px-4 transition-opacity duration-200 ${
         isOpen ? "opacity-100" : "opacity-0"
       }`}
     >
-      <div
-        className="absolute inset-0 bg-black/40"
-        onClick={onClose}
-      />
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
 
       <div
-        className={`relative w-full max-w-lg rounded-xl bg-white p-6 shadow-2xl transition-all duration-200 ${
-          isOpen ? "scale-100 opacity-100" : "scale-95 opacity-0"
+        className={`relative w-full max-w-xl rounded-xl bg-white p-6 shadow-2xl transition-all duration-200 mr-4 lg:mr-12 ${
+          isOpen ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"
         }`}
       >
         <button
           onClick={onClose}
           className="absolute right-4 top-4 text-gray-400 hover:text-gray-600"
+          aria-label="Cerrar"
         >
           ✕
         </button>
