@@ -1,3 +1,4 @@
+import * as React from 'react';
 import { useState } from 'react';
 import PrivacyModal from './PrivacyModal';
 
@@ -173,7 +174,7 @@ const Login = () => {
         </div>
       </div>
 
-      <PrivacyModal isOpen={isPrivacyOpen} onClose={() => setIsPrivacyOpen(false)} />
+      {<PrivacyModal isOpen={isPrivacyOpen} onClose={() => setIsPrivacyOpen(false)} />}
     </div>
   );
 };
