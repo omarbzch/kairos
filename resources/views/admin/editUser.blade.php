@@ -24,19 +24,6 @@
 
             <div class="card-body">
 
-                {{-- Errores --}}
-                @if ($errors->any())
-                    <div class="alert alert-danger alert-dismissible">
-                        <button type="button" class="close" data-dismiss="alert">&times;</button>
-                        <strong>Ups!</strong> Revisa los campos.
-                        <ul class="mb-0 mt-2">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-
                 {{-- Éxito --}}
                 @if (session('success'))
                     <div class="alert alert-success alert-dismissible">
@@ -59,6 +46,9 @@
                                    class="form-control"
                                    value="{{ old('name', $user->name) }}"
                                    required>
+                            @error('name')
+                                <small class="text-danger d-block mt-2">{{ $message }}</small>
+                            @enderror
                         </div>
 
                         <div class="form-group col-md-6">
@@ -70,6 +60,9 @@
                                    class="form-control"
                                    value="{{ old('surname', $user->surname) }}"
                                    required>
+                            @error('surname')
+                                <small class="text-danger d-block mt-2">{{ $message }}</small>
+                            @enderror
                         </div>
                     </div>
 
@@ -82,6 +75,9 @@
                                class="form-control"
                                value="{{ old('email', $user->email) }}"
                                required>
+                        @error('email')
+                            <small class="text-danger d-block mt-2">{{ $message }}</small>
+                        @enderror
                     </div>
 
                     <div class="form-group">
@@ -96,6 +92,9 @@
                                 DEW
                             </option>
                         </select>
+                        @error('department')
+                            <small class="text-danger d-block mt-2">{{ $message }}</small>
+                        @enderror
                     </div>
 
                     <div class="form-group">
@@ -110,6 +109,9 @@
                                 Administrador
                             </option>
                         </select>
+                        @error('role')
+                            <small class="text-danger d-block mt-2">{{ $message }}</small>
+                        @enderror
                     </div>
 
                     <hr>

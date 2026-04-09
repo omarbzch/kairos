@@ -96,7 +96,9 @@ class userController extends Controller
             'email' => 'required|email|unique:users,email,' . $user->id,
             'department' => 'required|in:DSW,DEW,DPL,IPE,DOR',
             'role' => 'required|in:admin,usuario',
-        ]);
+        ], $this->message());
+
+
 
 
 
