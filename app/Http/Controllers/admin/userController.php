@@ -19,10 +19,10 @@ class userController extends Controller
     {
         // Validamos los datos recibidos
         $datos = $request->validate([
-            'name' => 'required|string|max:20',
-            'surname' => 'required|string|max:50',
+            'name' => 'required|regex:/^[\pL\s]+$/u|max:20',   
+            'surname' => 'required|regex:/^[\pL\s]+$/u|max:50',     // Regex para permitir solo letras y espacios, con soporte para caracteres acentuados
             'email' => 'required|email|unique:users,email',
-            'department' => 'required|in:DSW,DEW',
+            'departament' => 'required|in:DSW,DEW,DPL,IPE,DOR',    //  Validaciones Básicas
             'role' => 'required|in:admin,usuario',
         ]);
 
@@ -38,8 +38,23 @@ class userController extends Controller
 
         // Una vez hecho hace un redirect a la misma pagina
         return redirect()->route('admin.altaUser')->with('success', 'Usuario creado correctamente.');
+    }
 
-        // PERSONALIZAR MENSAJES
+    public function message()
+    {
+        return[
+            'nombre.required' => 'El nombre es obligatorio',
+            'nombre.regex' => 'El nombre solo puede contener letras y espacios',
+            'nombre.max' => 'El nombre no puede tener más de 20 caracteres',
+            'surname.required' => 'El apellido es obligatorio',
+            'surname.regex' => 'El apellido solo puede contener letras y espacios',
+            'surname.max' => 'El apellido no puede tener más de 50 caracteres',
+            'email.required' => 'El correo electrónico es obligatorio',
+            'email.email' => 'El correo electrónico no es válido',
+            'email.unique' => 'El correo electrónico ya está registrado',
+            'departament.required' => 'El departamento es obligatorio',
+            'departament.in' => 'El departamento debe estar dentro de las opciones dadas',
+        ];
     }
 
     public function listUser()
