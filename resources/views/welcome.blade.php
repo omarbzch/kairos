@@ -9,6 +9,6 @@
         @vite(['resources/css/app.css', 'resources/js/app.jsx'])
     </head>
     <body class="antialiased">
-        <div id="app"></div>
+        <div id="app" data-errors="{{ json_encode($errors->all()) }}" data-csrf="{{ csrf_token() }}"></div>
     </body>
 </html>

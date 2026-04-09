@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import PrivacyModal from './PrivacyModal';
 
-const Login = () => {
+const Login = ({ initialErrors = [], csrfToken = '' }) => {
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [mode, setMode] = useState('login');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [errors, setErrors] = useState(initialErrors);
 
   return (
     <div className="fixed inset-0 z-[9999] flex min-h-screen bg-white">
@@ -28,18 +31,30 @@ const Login = () => {
                 Acceso de Usuarios
               </h1>
               <p className="mb-6 text-gray-600">Herramienta de gestión de recursos.</p>
+              {errors.length > 0 && (
+                <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded text-sm">
+                  {errors.map((error, index) => (
+                    <p key={index}>{error}</p>
+                  ))}
+                </div>
+              )}
             </>
           )}
 
           {mode === 'login' && (
-            <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-5" method="POST" action="/login">
+              <input type="hidden" name="_token" value={csrfToken} />
               <div>
                 <label className="block mb-2 text-sm font-medium text-gray-700">Email</label>
                 <input
                   type="email"
+                  name="email"
                   placeholder="EMAIL"
                   aria-label="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   className="w-full px-4 py-4 text-sm bg-gray-100 rounded-lg"
+                  required
                 />
               </div>
 
@@ -58,9 +73,13 @@ const Login = () => {
                 <div className="relative">
                   <input
                     type={showPassword ? 'text' : 'password'}
+                    name="password"
                     placeholder="CONTRASEÑA"
                     aria-label="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
                     className="w-full px-4 py-4 text-sm bg-gray-100 rounded-lg"
+                    required
                   />
                   <button
                     type="button"

@@ -5,10 +5,12 @@ import './bootstrap';
 
 const container = document.getElementById('app');
 if (container) {
+  const errors = JSON.parse(container.getAttribute('data-errors') || '[]');
+  const csrfToken = container.getAttribute('data-csrf') || '';
   const root = createRoot(container);
   root.render(
     <React.StrictMode>
-      <Login />
+      <Login initialErrors={errors} csrfToken={csrfToken} />
     </React.StrictMode>
   );
 } else {
