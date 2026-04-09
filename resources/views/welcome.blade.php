@@ -9,6 +9,6 @@
         @vite(['resources/css/app.css', 'resources/js/app.jsx'])
     </head>
     <body class="antialiased">
-        <div id="app"></div>
+        <div id="app" data-page="login"></div>
     </body>
 </html>
