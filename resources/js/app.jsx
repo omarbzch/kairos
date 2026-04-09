@@ -7,10 +7,12 @@ import './bootstrap';
 // Contenedor para el Login (en welcome.blade.php)
 const loginContainer = document.getElementById('app');
 if (loginContainer && loginContainer.getAttribute('data-page') === 'login') {
+  const errors = JSON.parse(loginContainer.getAttribute('data-errors') || '[]');
+  const csrfToken = loginContainer.getAttribute('data-csrf') || '';
   const root = createRoot(loginContainer);
   root.render(
     <React.StrictMode>
-      <Login />
+      <Login initialErrors={errors} csrfToken={csrfToken} />
     </React.StrictMode>
   );
 }

@@ -12,20 +12,22 @@ class LoginResponse implements LoginResponseContract
      */
     public function toResponse($request)
     {
-        $user = $request->user();
+        $user = auth('web')->user();
 
         // Si es una petición AJAX (como desde React)
         if ($request->wantsJson()) {
             return response()->json([
                 'two_factor' => false,
                 'user' => $user,
-                'redirect' => $user->role === 'admin' ? route('admin.dashboard') : '/dashboard',
+                'redirect' => $user->role === 'admin' ? '/admin/dashboard' : '/dashboard',
             ]);
         }
 
         // Si es una petición normal (formulario Blade)
-        return $user->role === 'admin' 
-            ? redirect()->intended(route('admin.dashboard'))
-            : redirect()->intended('/dashboard');
+        if ($user && $user->role === 'admin') {
+            return redirect('/admin/dashboard');
+        }
+
+        return redirect('/dashboard');
     }
 }

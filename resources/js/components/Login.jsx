@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import PrivacyModal from './PrivacyModal';
 
-const Login = () => {
+const Login = ({ initialErrors = [], csrfToken = '' }) => {
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [mode, setMode] = useState('login');
@@ -22,7 +22,8 @@ const Login = () => {
       
       const response = await axios.post('/login', {
         email: email,
-        password: password
+        password: password,
+        _token: csrfToken
       });
 
       // Si el servidor devuelve una ruta de redirección en el JSON
@@ -61,16 +62,23 @@ const Login = () => {
                 Acceso de Usuarios
               </h1>
               <p className="mb-6 text-gray-600">Herramienta de gestión de recursos.</p>
+              {initialErrors.length > 0 && (
+                <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded text-sm">
+                  {initialErrors.map((err, index) => (
+                    <p key={index}>{err}</p>
+                  ))}
+                </div>
+              )}
+              {error && (
+                <div className="p-3 mb-4 text-sm text-red-600 bg-red-50 rounded-lg border border-red-200">
+                  {error}
+                </div>
+              )}
             </>
           )}
 
           {mode === 'login' && (
             <form className="space-y-5" onSubmit={handleSubmit}>
-              {error && (
-                <div className="p-3 text-sm text-red-600 bg-red-50 rounded-lg border border-red-200">
-                  {error}
-                </div>
-              )}
               <div>
                 <label className="block mb-2 text-sm font-medium text-gray-700">Email</label>
                 <input
@@ -152,19 +160,10 @@ const Login = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className={`w-full mt-2 py-3 font-semibold text-white bg-[#1f3a5a] rounded-md hover:bg-[#162c46] ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
+                className="w-full mt-2 py-3 font-semibold text-white bg-[#1f3a5a] rounded-md hover:bg-[#162c46] disabled:opacity-50"
               >
                 {loading ? 'CARGANDO...' : 'INICIAR SESIÓN'}
               </button>
-              
-              <div className="mt-4 text-center">
-                <a 
-                  href="/dashboard" 
-                  className="text-sm text-gray-500 hover:text-gray-700 underline"
-                >
-                  Entrar sin login (Desarrollo)
-                </a>
-              </div>
             </form>
           )}
 
@@ -183,51 +182,54 @@ const Login = () => {
                 <input
                   type="email"
                   placeholder="EMAIL"
-                  aria-label="recovery-email"
                   className="w-full px-4 py-4 text-sm bg-gray-100 rounded-lg"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full mt-2 py-3 font-semibold text-white bg-[#1f3a5a] rounded-md hover:bg-[#162c46]"
+                className="w-full py-3 font-semibold text-white bg-[#1f3a5a] rounded-md hover:bg-[#162c46]"
               >
-                ENVIAR
+                ENVIAR ENLACE
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode('login')}
+                className="w-full text-sm text-gray-500 hover:underline"
+              >
+                Volver al inicio
               </button>
             </form>
           )}
 
           {mode === 'sent' && (
-            <div className="space-y-5">
-              <h2 className="text-3xl font-bold text-gray-900">Recuperar Contraseña</h2>
-              <div className="mt-6">
-                <div className="w-full bg-green-500 rounded-md py-3 text-center text-white font-medium">
-                  Correo Enviado
-                </div>
-              </div>
-              <div className="mt-4">
-                <button
-                  onClick={() => setMode('login')}
-                  className="w-full mt-2 py-3 font-semibold text-gray-800 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
-                >
-                  Volver al inicio
-                </button>
-              </div>
+            <div className="text-center space-y-5">
+              <h2 className="text-3xl font-bold text-gray-900">Correo Enviado</h2>
+              <p className="text-gray-600">
+                Hemos enviado las instrucciones para recuperar tu contraseña.
+              </p>
+              <button
+                onClick={() => setMode('login')}
+                className="w-full py-3 font-semibold text-white bg-[#1f3a5a] rounded-md hover:bg-[#162c46]"
+              >
+                ENTENDIDO
+              </button>
             </div>
           )}
 
-          <div className="mt-10 p-4 text-xs text-gray-500 border border-gray-200 rounded-md bg-gray-50 shadow-sm">
-            <p className="mb-2">
-              Esta aplicación gestiona datos personales básicos del profesorado exclusivamente para
-              la organización de los recursos del centro.
-            </p>
-            <button onClick={() => setIsPrivacyOpen(true)} className="text-blue-600 underline">
-              Consulta aquí nuestra Política de Privacidad
+          <div className="mt-8 text-center text-xs text-gray-400">
+            <button
+              onClick={() => setIsPrivacyOpen(true)}
+              className="hover:text-gray-600 underline"
+            >
+              Política de Privacidad
             </button>
+            <span className="mx-2">|</span>
+            <span>© 2024 KAIROS</span>
           </div>
         </div>
       </div>
 
-      {<PrivacyModal isOpen={isPrivacyOpen} onClose={() => setIsPrivacyOpen(false)} />}
+      <PrivacyModal isOpen={isPrivacyOpen} onClose={() => setIsPrivacyOpen(false)} />
     </div>
   );
 };

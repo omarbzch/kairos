@@ -5,24 +5,27 @@ use App\Http\Controllers\admin\userController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    if (auth()->check()) {
-        if (auth()->user()->role === 'admin') {
-            return redirect()->route('admin.dashboard');
+    if (auth('web')->check()) {
+        if (auth('web')->user()->role === 'admin') {
+            return redirect('/admin/dashboard');
         }
-        // Si no es admin, mostrar la página principal o redirigir a una vista de usuario
-        return view('welcome');
+        return redirect('/dashboard');
     }
     return view('welcome');
 });
-
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->name('dashboard');
 
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
     'verified',
+])->group(function () {
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->name('dashboard');
+});
+
+Route::middleware([
+    'auth',
     'admin'
 ])->group(function () {
     Route::get('/admin/dashboard', function () {

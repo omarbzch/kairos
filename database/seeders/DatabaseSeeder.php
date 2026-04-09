@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@kairos.com',
             'department' => 'DSW',
             'role' => 'admin',
-            'password' => bcrypt('password'),
+            'password' => \Illuminate\Support\Facades\Hash::make('password'),
         ]);
 
         User::factory()->create([
@@ -32,7 +32,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'user@kairos.com',
             'department' => 'DEW',
             'role' => 'usuario',
-            'password' => bcrypt('password'),
+            'password' => \Illuminate\Support\Facades\Hash::make('password'),
         ]);
     }
 }

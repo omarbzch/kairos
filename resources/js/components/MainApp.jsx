@@ -160,9 +160,15 @@ const MainApp = () => {
         </nav>
 
         <div className="p-4 border-t border-slate-200">
-          <a href="/logout" className="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-red-600 transition-colors">
-            <LogOut size={20} /> Cerrar Sesión
-          </a>
+          <form method="POST" action="/logout">
+            <input type="hidden" name="_token" value={document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''} />
+            <button 
+              type="submit" 
+              className="w-full flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-red-600 transition-colors"
+            >
+              <LogOut size={20} /> Cerrar Sesión
+            </button>
+          </form>
         </div>
       </aside>
 
