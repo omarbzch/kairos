@@ -2,6 +2,10 @@
 
 @section('title', 'Alta de Recursos')
 
+@section('adminlte_css')
+    <link rel="stylesheet" href="{{ asset('assets/css/panelAdmin.css') }}">
+@endsection
+
 @section('content_header')
     <h1 class="text-center mt-5" style="color:#174262;">
         <i class="fas fa-plus-circle"></i> Alta de Recursos

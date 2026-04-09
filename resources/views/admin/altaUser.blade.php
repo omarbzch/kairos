@@ -2,6 +2,10 @@
 
 @section('title', 'Alta de Usuario')
 
+@section('adminlte_css')
+    <link rel="stylesheet" href="{{ asset('assets/css/panelAdmin.css') }}">
+@endsection
+
 @section('content_header')
         <h1 class="text-center mt-5" style="color:#174262;">
             <i class="fas fa-user-plus"></i> Alta de Usuario
@@ -64,9 +68,17 @@
 
                     <div class="form-group">
                         <label class="font-weight-normal"><i class="fas fa-building"></i> Departamento</label>
-                        <select name="departament" class="form-control">
+                        <select name="department" class="form-control">
                             <option value="DSW">DSW</option>
                             <option value="DEW">DEW</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="font-weight-normal"><i class="fas fa-user-shield"></i> Rol</label>
+                        <select name="role" class="form-control">
+                            <option value="usuario">Usuario</option>
+                            <option value="admin">Administrador</option>
                         </select>
                     </div>
 
