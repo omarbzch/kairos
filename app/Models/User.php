@@ -27,8 +27,11 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'surname', 
         'email',
-        'password',
+        'department',
+        'role',
+        'password'
     ];
 
     /**
@@ -63,5 +66,20 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function adminlte_image()
+    {
+        return $this->profile_photo_url;
+    }
+
+    public function adminlte_desc()
+    {
+        return $this->department ?? 'Usuario de KAIROS';
+    }
+
+    public function adminlte_profile_url()
+    {
+        return 'profile/show';
     }
 }

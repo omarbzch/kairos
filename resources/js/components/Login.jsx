@@ -1,10 +1,43 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
+import axios from 'axios';
 import PrivacyModal from './PrivacyModal';
 
 const Login = () => {
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [mode, setMode] = useState('login');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError('');
+
+    try {
+      // CSRF protection for Laravel
+      await axios.get('/sanctum/csrf-cookie');
+      
+      const response = await axios.post('/login', {
+        email: email,
+        password: password
+      });
+
+      // Si el servidor devuelve una ruta de redirección en el JSON
+      if (response.data.redirect) {
+        window.location.href = response.data.redirect;
+      } else {
+        // Redirección por defecto si no viene en el JSON
+        window.location.href = '/dashboard';
+      }
+    } catch (err) {
+      setError('Las credenciales son incorrectas o ha ocurrido un error.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="fixed inset-0 z-[9999] flex min-h-screen bg-white">
@@ -32,14 +65,22 @@ const Login = () => {
           )}
 
           {mode === 'login' && (
-            <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-5" onSubmit={handleSubmit}>
+              {error && (
+                <div className="p-3 text-sm text-red-600 bg-red-50 rounded-lg border border-red-200">
+                  {error}
+                </div>
+              )}
               <div>
                 <label className="block mb-2 text-sm font-medium text-gray-700">Email</label>
                 <input
                   type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="EMAIL"
                   aria-label="email"
                   className="w-full px-4 py-4 text-sm bg-gray-100 rounded-lg"
+                  required
                 />
               </div>
 
@@ -58,9 +99,12 @@ const Login = () => {
                 <div className="relative">
                   <input
                     type={showPassword ? 'text' : 'password'}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
                     placeholder="CONTRASEÑA"
                     aria-label="password"
                     className="w-full px-4 py-4 text-sm bg-gray-100 rounded-lg"
+                    required
                   />
                   <button
                     type="button"
@@ -107,10 +151,20 @@ const Login = () => {
 
               <button
                 type="submit"
-                className="w-full mt-2 py-3 font-semibold text-white bg-[#1f3a5a] rounded-md hover:bg-[#162c46]"
+                disabled={loading}
+                className={`w-full mt-2 py-3 font-semibold text-white bg-[#1f3a5a] rounded-md hover:bg-[#162c46] ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
               >
-                INICIAR SESIÓN
+                {loading ? 'CARGANDO...' : 'INICIAR SESIÓN'}
               </button>
+              
+              <div className="mt-4 text-center">
+                <a 
+                  href="/dashboard" 
+                  className="text-sm text-gray-500 hover:text-gray-700 underline"
+                >
+                  Entrar sin login (Desarrollo)
+                </a>
+              </div>
             </form>
           )}
 
@@ -173,7 +227,7 @@ const Login = () => {
         </div>
       </div>
 
-      <PrivacyModal isOpen={isPrivacyOpen} onClose={() => setIsPrivacyOpen(false)} />
+      {<PrivacyModal isOpen={isPrivacyOpen} onClose={() => setIsPrivacyOpen(false)} />}
     </div>
   );
 };

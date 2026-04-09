@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Resource;
 use Illuminate\Http\Request;
 
 class resourcesController extends Controller
@@ -11,6 +12,34 @@ class resourcesController extends Controller
     public function altaResources()
     {
         return view('admin.altaResources');
+    }
+
+    public function editResource($id){
+        $resource = Resource::findOrFail($id);
+        return view('admin.editResource', compact('resource'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $resource = Resource::findOrFail($id);
+
+        // Validación
+        $validate = $request->validate([
+            'nombreRecurso' => 'required|string|max:20',
+            'cantidad' => 'required|integer',
+            'tipoRecurso' => 'required|in:Aula,Portatiles,RealidadVirtual',    //  Validaciones Básicas
+        ]);
+
+        // Actualización
+        $resource->nombreRecurso = $request->nombreRecurso;
+        $resource->cantidad = $request->cantidad;
+        $resource->tipoRecurso = $request->tipoRecurso;
+
+        $resource->save();
+
+        return redirect()
+            ->route('admin.listResources')
+            ->with('success', 'Recurso actualizado correctamente.');
     }
 
     public function storeResources(Request $request)
@@ -23,9 +52,9 @@ class resourcesController extends Controller
         ]);
 
         //Base de datos
-        
-        return redirect()->route('admin.altaResources')->with('success', 'Recurso añadido correctamente.');
+        Resource::create($validate);    
 
+        return redirect()->route('admin.altaResources')->with('success', 'Recurso añadido correctamente.');
 
         // PERSONALIZAR MENSAJES
         
@@ -44,6 +73,13 @@ class resourcesController extends Controller
     }
     public function listResources()
     {
-        return view('admin.listResources');
+        $resources = Resource::all();
+        return view('admin.listResources', compact('resources'));
+    }
+
+    public function destroy($id){
+        $resource = Resource::findOrFail($id);
+        $resource->delete();
+        return redirect()->route('admin.listResources')->with('success', 'Recurso eliminado con éxito.');
     }
 }
