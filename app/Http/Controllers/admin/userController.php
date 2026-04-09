@@ -22,9 +22,9 @@ class userController extends Controller
             'name' => 'required|regex:/^[\pL\s]+$/u|max:20',   
             'surname' => 'required|regex:/^[\pL\s]+$/u|max:50',     // Regex para permitir solo letras y espacios, con soporte para caracteres acentuados
             'email' => 'required|email|unique:users,email',
-            'departament' => 'required|in:DSW,DEW,DPL,IPE,DOR',    //  Validaciones Básicas
+            'department' => 'required|in:DSW,DEW,DPL,IPE,DOR',    //  Validaciones Básicas
             'role' => 'required|in:admin,usuario',
-        ]);
+        ], $this->message());
 
         $datos['password'] = bcrypt('password'); // Default password
 
@@ -43,17 +43,19 @@ class userController extends Controller
     public function message()
     {
         return[
-            'nombre.required' => 'El nombre es obligatorio',
-            'nombre.regex' => 'El nombre solo puede contener letras y espacios',
-            'nombre.max' => 'El nombre no puede tener más de 20 caracteres',
+            'name.required' => 'El nombre es obligatorio',
+            'name.regex' => 'El nombre solo puede contener letras y espacios',
+            'name.max' => 'El nombre no puede tener más de 20 caracteres',
             'surname.required' => 'El apellido es obligatorio',
             'surname.regex' => 'El apellido solo puede contener letras y espacios',
             'surname.max' => 'El apellido no puede tener más de 50 caracteres',
             'email.required' => 'El correo electrónico es obligatorio',
             'email.email' => 'El correo electrónico no es válido',
             'email.unique' => 'El correo electrónico ya está registrado',
-            'departament.required' => 'El departamento es obligatorio',
-            'departament.in' => 'El departamento debe estar dentro de las opciones dadas',
+            'department.required' => 'El departamento es obligatorio',
+            'department.in' => 'El departamento debe estar dentro de las opciones dadas',
+            'role.required' => 'El rol es obligatorio',
+            'role.in' => 'El rol debe ser admin o usuario',
         ];
     }
 
@@ -89,12 +91,14 @@ class userController extends Controller
 
         // Validación
         $request->validate([
-            'name' => 'required|string|max:255',
-            'surname' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:users,email,' . $user->id,
-            'department' => 'required|string|max:255',
+            'name' => 'required|regex:/^[\pL\s]+$/u|max:20',
+            'surname' => 'required|regex:/^[\pL\s]+$/u|max:50',
+            'email' => 'required|email|unique:users,email,' . $user->id,
+            'department' => 'required|in:DSW,DEW,DPL,IPE,DOR',
             'role' => 'required|in:admin,usuario',
         ]);
+
+
 
         // Actualización
         $user->name = $request->name;
