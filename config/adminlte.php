@@ -63,12 +63,12 @@ return [
     |
     */
 
-    'logo' => '<b>Consejería</b>',
+    'logo' => 'KAIROS',
     'logo_img' => 'vendor/adminlte/dist/img/logoKAIROS.jpg',
     'logo_img_class' => 'brand-image img-circle elevation-3',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs',
-    'logo_img_alt' => 'Admin Logo',
+    'logo_img_alt' => 'KAIROS Logo',
 
     /*
     |--------------------------------------------------------------------------
@@ -155,7 +155,7 @@ return [
     'layout_topnav' => true,
     'layout_boxed' => null,
     'layout_fixed_sidebar' => null,
-    'layout_fixed_navbar' => null,
+    'layout_fixed_navbar' => true,
     'layout_fixed_footer' => null,
     'layout_dark_mode' => null,
 
@@ -196,11 +196,11 @@ return [
     'classes_content_wrapper' => '',
     'classes_content_header' => '',
     'classes_content' => '',
-    'classes_sidebar' => 'sidebar-dark-primary elevation-4',
-    'classes_sidebar_nav' => '',
-    'classes_topnav' => 'navbar-white navbar-light',
+    'classes_sidebar' => 'sidebar-light-primary border-right',
+    'classes_sidebar_nav' => 'nav-flat nav-child-indent',
+    'classes_topnav' => 'navbar-white navbar-light border-bottom',
     'classes_topnav_nav' => 'navbar-expand',
-    'classes_topnav_container' => 'container',
+    'classes_topnav_container' => 'container-fluid',
 
     /*
     |--------------------------------------------------------------------------
@@ -300,11 +300,6 @@ return [
 
     'menu' => [
 
-        // Sidebar items:
-        [
-            'type' => 'sidebar-menu-search',
-            'text' => 'search',
-        ],
         // Welcome page AdminInterface
         [
             'text' => 'Dashboard',
