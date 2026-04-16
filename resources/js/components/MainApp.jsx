@@ -19,7 +19,6 @@ const MainApp = () => {
   const [bookingResourceId, setBookingResourceId] = useState(null);
   const [currentUser, setCurrentUser] = useState(null);
   
-  // Estados para el Modal de Reserva
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newBooking, setNewBooking] = useState({
     title: '',
@@ -34,13 +33,11 @@ const MainApp = () => {
   const [notification, setNotification] = useState({ message: '', type: 'success' });
   const [modalError, setModalError] = useState('');
 
-  // Cargar datos iniciales
   useEffect(() => {
     const fetchData = async () => {
       try {
         setIsLoading(true);
         
-        // Cargar usuario
         try {
           const resUser = await axios.get('/api/user');
           setCurrentUser(resUser.data);
@@ -48,7 +45,6 @@ const MainApp = () => {
           console.error('Error cargando usuario:', e);
         }
 
-        // Cargar recursos
         try {
           const resResources = await axios.get('/api/resources');
           if (Array.isArray(resResources.data)) {
@@ -63,7 +59,6 @@ const MainApp = () => {
           console.error('Error cargando recursos:', e);
         }
 
-        // Cargar reservas
         try {
           const resBookings = await axios.get('/api/bookings');
           if (Array.isArray(resBookings.data)) {
@@ -226,9 +221,9 @@ const MainApp = () => {
             <div className="flex justify-between items-end">
               <div>
                 <h1 className="text-2xl font-bold text-slate-900">
-                  {currentView === 'dashboard' && 'Mis Reservas Actuales'}
-                  {currentView === 'resources' && 'Recursos Disponibles'}
-                  {currentView === 'booking' && `Calendario: ${activeBookingResource?.name || 'Global'}`}
+                  {currentView === 'dashboard' && t.myCurrentBookings}
+                  {currentView === 'resources' && t.availableResources}
+                  {currentView === 'booking' && `${t.calendar}: ${activeBookingResource?.name || t.viewAll}`}
                 </h1>
               </div>
               
@@ -237,7 +232,7 @@ const MainApp = () => {
                   onClick={() => handleViewChange('resources')}
                   className="bg-[#1f3a5a] text-white px-6 py-2.5 rounded-xl font-semibold shadow-sm hover:bg-[#162c46] transition-all flex items-center gap-2"
                 >
-                  <PlusCircle size={18} /> Nueva Reserva
+                  <PlusCircle size={18} /> {t.newBooking}
                 </button>
               )}
             </div>
