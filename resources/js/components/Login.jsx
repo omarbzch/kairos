@@ -224,7 +224,7 @@ const Login = ({ initialErrors = [], csrfToken = '' }) => {
               Política de Privacidad
             </button>
             <span className="mx-2">|</span>
-            <span>© 2024 KAIROS</span>
+            <span>© 2026 KAIROS</span>
           </div>
         </div>
       </div>
