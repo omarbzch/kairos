@@ -9,6 +9,9 @@ import BookingDetailModal from './BookingDetailModal';
 import BookingFormModal from './BookingFormModal';
 import LoadingOverlay from './LoadingOverlay';
 import Notification from './Notification';
+import Notifications from './Notifications';
+import LanguageSelector from './LanguageSelector';
+import { translations } from './translations';
 
 const MainApp = () => {
   const [currentView, setCurrentView] = useState('dashboard');
@@ -18,6 +21,8 @@ const MainApp = () => {
   const [selectedResources, setSelectedResources] = useState([]);
   const [bookingResourceId, setBookingResourceId] = useState(null);
   const [currentUser, setCurrentUser] = useState(null);
+  const [locale, setLocale] = useState(document.documentElement.lang.split('-')[0] || 'es');
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newBooking, setNewBooking] = useState({
@@ -32,6 +37,8 @@ const MainApp = () => {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [notification, setNotification] = useState({ message: '', type: 'success' });
   const [modalError, setModalError] = useState('');
+
+  const t = translations[locale];
 
   useEffect(() => {
     const fetchData = async () => {
@@ -205,13 +212,27 @@ const MainApp = () => {
         toggleResource={toggleResource}
         bookingResourceId={bookingResourceId}
         setBookingResourceId={setBookingResourceId}
+        t={t}
       />
 
-      <main className="flex-1 flex flex-col overflow-hidden">
+      <main className="flex-1 flex flex-col overflow-hidden relative">
         <Header 
           currentView={currentView}
           handleViewChange={handleViewChange}
           currentUser={currentUser}
+          t={t}
+          locale={locale}
+          setLocale={setLocale}
+          isUserMenuOpen={isUserMenuOpen}
+          setIsUserMenuOpen={setIsUserMenuOpen}
+          events={events}
+          resources={resources}
+        />
+
+        <Notification 
+          message={notification.message}
+          type={notification.type}
+          onClose={() => setNotification({ ...notification, message: '' })}
         />
 
         <div className="flex-1 p-6 overflow-y-auto bg-slate-50/50 relative">
@@ -290,12 +311,6 @@ const MainApp = () => {
         resources={resources}
         setBookingResourceId={setBookingResourceId}
         error={modalError}
-      />
-
-      <Notification 
-        message={notification.message}
-        type={notification.type}
-        onClose={() => setNotification({ ...notification, message: '' })}
       />
 
       <style dangerouslySetInnerHTML={{ __html: `

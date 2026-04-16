@@ -47,7 +47,7 @@ class DatabaseSeeder extends Seeder
                 'cantidad' => 1,
             ],
             [
-                'nombreRecurso' => 'Aula 102 - Teoría',
+                'nombreRecurso' => 'Salon de Actos',
                 'tipoRecurso' => 'Aula',
                 'cantidad' => 1,
             ],
@@ -62,12 +62,12 @@ class DatabaseSeeder extends Seeder
                 'cantidad' => 20,
             ],
             [
-                'nombreRecurso' => 'Kit Realidad Virtual - Oculus Quest 2',
-                'tipoRecurso' => 'RealidadVirtual',
-                'cantidad' => 5,
+                'nombreRecurso' => 'Aula de videojuegos',
+                'tipoRecurso' => 'Aula',
+                'cantidad' => 1,
             ],
             [
-                'nombreRecurso' => 'Kit Realidad Virtual - HTC Vive Pro',
+                'nombreRecurso' => 'Kit Realidad Virtual',
                 'tipoRecurso' => 'RealidadVirtual',
                 'cantidad' => 2,
             ],
