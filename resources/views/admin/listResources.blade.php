@@ -7,80 +7,81 @@
 @endsection
 
 @section('content_header')
-    <h1 class="text-center mt-5" style="color:#174262;">
-        <i class="fas fa-list"></i> Listar Recursos
-    </h1>
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <h1 class="m-0 text-dark">
+            <i class="fas fa-box mr-2 text-primary"></i> Recursos
+        </h1>
+        <a href="{{ url('admin/altaResources') }}" class="btn btn-primary">
+            <i class="fas fa-plus mr-2"></i> Nuevo Recurso
+        </a>
+    </div>
 @endsection
 
 @section('content')
     @include('admin.darkmode-toggle')
 
     <div class="row justify-content-center">
-        <div class="col-md-10">
+        <div class="col-12">
             {{-- Mensajes de Éxito --}}
             @if (session('success'))
-                <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                <div class="alert alert-success border-0 shadow-sm mb-4" role="alert">
                     <i class="fas fa-check-circle mr-2"></i> {{ session('success') }}
-                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
                 </div>
             @endif
 
             {{-- Mensajes de Error --}}
             @if (session('error'))
-                <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+                <div class="alert alert-danger border-0 shadow-sm mb-4" role="alert">
                     <i class="fas fa-exclamation-triangle mr-2"></i> {{ session('error') }}
-                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
                 </div>
             @endif
-        </div>
-    </div>
 
-    <div class="row justify-content-center mt-2">
-        <div class="col-md-10">
-            <div class="card card-outline card-primary shadow-sm" style="border-top:10px solid #174262;">
-                <div class="card-body">
-
-                    <table class="table table-bordered table-hover">
-                        <thead class="thead-light">
-                            <tr class="text-center">
-                                <th style="width: 80px;">ID</th>
-                                <th>Nombre</th>
-                                <th>Tipo</th>
-                                <th style="width: 120px;">Cantidad Disponible</th>
-                                <th>Creación</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
-
-                        <tbody class="text-center">
-                            @foreach ($resources as $resource)
+            <div class="card card-outline card-primary">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
                                 <tr>
-                                    <td>{{ $resource->id }}</td>
-                                    <td>{{ $resource->nombreRecurso }}</td>
-                                    <td>{{ $resource->tipoRecurso }}</td>
-                                    <td>{{ $resource->cantidad }}</td>
-                                    <td>{{ $resource->created_at->format('d/m/Y') }}</td>
-                                    <td>
-                                        <a href="{{ route('admin.editResource', $resource) }}" class="btn btn-sm btn-warning">
-                                            <i class="fas fa-edit"></i> Editar
-                                        </a>
-                                        <form action="{{ route('resources.destroy', $resource) }}" method="POST" style="display: inline-block;">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Deseas eliminar este recurso?')">
-                                                <i class="fas fa-trash"></i> Eliminar
-                                            </button>
-                                        </form>
-                                    </td>
+                                    <th class="pl-4">Recurso</th>
+                                    <th>Tipo</th>
+                                    <th>Cantidad</th>
+                                    <th>Fecha Creación</th>
+                                    <th class="text-right pr-4">Acciones</th>
                                 </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-
+                            </thead>
+                            <tbody>
+                                @foreach ($resources as $resource)
+                                    <tr>
+                                        <td class="pl-4 align-middle">
+                                            <div class="font-weight-bold text-dark">{{ $resource->nombreRecurso }}</div>
+                                            <small class="text-muted">ID: #{{ $resource->id }}</small>
+                                        </td>
+                                        <td class="align-middle">
+                                            <span class="badge badge-secondary">{{ $resource->tipoRecurso }}</span>
+                                        </td>
+                                        <td class="align-middle">
+                                            <span class="badge badge-info">{{ $resource->cantidad }} unidades</span>
+                                        </td>
+                                        <td class="align-middle text-muted">
+                                            {{ $resource->created_at->format('d/m/Y') }}
+                                        </td>
+                                        <td class="text-right pr-4 align-middle">
+                                            <a href="{{ route('admin.editResource', $resource) }}" class="btn btn-sm btn-warning mr-1" title="Editar">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <form action="{{ route('resources.destroy', $resource) }}" method="POST" style="display: inline-block;">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Deseas eliminar este recurso?')" title="Eliminar">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
