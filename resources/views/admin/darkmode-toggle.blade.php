@@ -1,174 +1,246 @@
 <style>
-    #kairos-theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 99999; }
-    .kairos-toggle-btn {
-        display: inline-flex;
+    /* Estilo del Botón de Tema en el Nav */
+    .kairos-theme-btn {
+        background: rgba(255, 255, 255, 0.9);
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        display: flex;
         align-items: center;
-        gap: 8px;
-        padding: 8px 12px;
-        border-radius: 12px;
-        border: 1px solid rgba(0,0,0,0.06);
-        background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
-        color: #0b2233;
-        font-weight: 600;
-        box-shadow: 0 6px 18px rgba(8,20,30,0.08);
-        transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
-        backdrop-filter: blur(6px);
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        position: relative;
+        overflow: hidden;
+        outline: none !important;
+        margin: 0 10px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1), 0 0 1px rgba(0, 0, 0, 0.05);
     }
-    .kairos-toggle-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(8,20,30,0.12); }
-    .kairos-toggle-btn:active { transform: translateY(0); }
-    .kairos-toggle-icon { font-size: 14px; line-height: 1; }
-    .dark .kairos-toggle-btn, body.dark-mode .kairos-toggle-btn {
-        background: linear-gradient(180deg, rgba(17,24,39,0.85), rgba(10,15,25,0.8));
-        color: #f6f9fb;
-        border: 1px solid rgba(255,255,255,0.06);
-        box-shadow: 0 8px 26px rgba(0,0,0,0.45);
+
+    .kairos-theme-btn:hover {
+        background: #ffffff;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
     }
-    html.dark, body.dark-mode {
-        background-color: #071223 !important;
-        color: #e6f3f8 !important;
+
+    .kairos-theme-btn i {
+        font-size: 1.1rem;
+        transition: transform 0.3s ease, opacity 0.2s ease;
     }
-    html.dark h1, body.dark-mode h1 { color: #ffffff !important; }
-    html.dark .card, body.dark-mode .card {
-        background-color: #0f1724 !important;
-        color: #e6f3f8 !important;
-        border-color: rgba(255,255,255,0.04) !important;
-        box-shadow: 0 8px 30px rgba(2,6,12,0.6);
+
+    /* Colores específicos por modo */
+    .light-mode .kairos-theme-btn {
+        color: #f39c12;
     }
-    html.dark .card .card-header, body.dark-mode .card .card-header {
-        background: transparent !important;
-        border-bottom: 1px solid rgba(255,255,255,0.03) !important;
-        color: #e6f3f8 !important;
+
+    .dark-mode .kairos-theme-btn {
+        color: #7fd3ff;
+        background: rgba(15, 23, 42, 0.9);
     }
-    html.dark .table, body.dark-mode .table {
-        color: #e6f3f8 !important;
-        background-color: transparent !important;
+
+    /* Botones Globales (Modo Claro y Oscuro) */
+    .btn-primary {
+        background-color: #1F3A5A !important;
+        border-color: #1F3A5A !important;
+        color: #ffffff !important;
     }
-    html.dark .table thead th, body.dark-mode .table thead th {
-        color: #cfeaf7 !important;
-        background-color: rgba(255,255,255,0.02) !important;
-        border-bottom: 1px solid rgba(255,255,255,0.04) !important;
+
+    .btn-primary:hover {
+        background-color: #162a45 !important;
+        border-color: #162a45 !important;
     }
-    html.dark .table tbody td, body.dark-mode .table tbody td {
-        border-top: 1px solid rgba(255,255,255,0.02) !important;
+
+    /* --- CORRECCIONES MODO OSCURO GLOBAL --- */
+
+    /* Logo KAIROS y Títulos de Secciones en modo oscuro */
+    html.dark .brand-link,
+    body.dark-mode .brand-link,
+    html.dark .brand-link *,
+    body.dark-mode .brand-link *,
+    html.dark .brand-text,
+    body.dark-mode .brand-text,
+    html.dark .card-title,
+    body.dark-mode .card-title,
+    html.dark .card-header h3,
+    body.dark-mode .card-header h3,
+    html.dark .display-4,
+    body.dark-mode .display-4 {
+        color: #93c5fd !important; /* Azul cielo muy claro para máxima legibilidad */
+        font-weight: bold !important;
+        text-shadow: 0 0 15px rgba(147, 197, 253, 0.4);
     }
-    html.dark .form-control, body.dark-mode .form-control {
-        background-color: #0b1220 !important;
-        color: #e6f3f8 !important;
-        border: 1px solid rgba(255,255,255,0.06) !important;
-        box-shadow: none !important;
+
+    /* Asegurar que el logo no tenga filtros que lo oscurezcan */
+    html.dark .brand-link .brand-image,
+    body.dark-mode .brand-link .brand-image {
+        filter: brightness(1.2) !important;
     }
-    html.dark .form-control:focus, body.dark-mode .form-control:focus {
-        border-color: rgba(99,181,255,0.6) !important;
-        box-shadow: 0 0 0 0.2rem rgba(99,181,255,0.08) !important;
+
+    /* Header/Navbar en modo oscuro */
+    html.dark .main-header.navbar, body.dark-mode .main-header.navbar {
+        background-color: #0f172a !important; /* Slate-900 */
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
     }
-    html.dark .btn, body.dark-mode .btn {
-        background-image: none !important;
-        border-color: rgba(255,255,255,0.06) !important;
-        color: #e6f3f8 !important;
+
+    html.dark .main-header.navbar .nav-link, body.dark-mode .main-header.navbar .nav-link {
+        color: #f1f5f9 !important; /* Slate-100 */
     }
-    html.dark .btn-primary, body.dark-mode .btn-primary {
-        background-color: #0b8bd6 !important;
-        border-color: #0a7ac0 !important;
-        color: #fff !important;
-        box-shadow: 0 6px 18px rgba(11,139,214,0.18);
+
+    /* Forzar fondo oscuro en el contenedor de contenido */
+    html.dark, body.dark-mode,
+    html.dark .content-wrapper, body.dark-mode .content-wrapper {
+        background-color: #020617 !important; /* Slate-950 */
+        color: #f1f5f9 !important;
     }
-    html.dark .alert, body.dark-mode .alert {
-        background-color: #0b1722 !important;
-        color: #e6f3f8 !important;
-        border-color: rgba(255,255,255,0.03) !important;
-    }
-    html.dark a, body.dark-mode a { color: #7fd3ff !important; }
-    html.dark a:hover, body.dark-mode a:hover { color: #bfefff !important; }
+
+    /* Sidebar en modo oscuro */
     html.dark .main-sidebar, body.dark-mode .main-sidebar {
-        background-color: #071223 !important;
-        color: #e6f3f8 !important;
+        background-color: #0f172a !important; /* Slate-900 */
     }
-    html.dark .main-sidebar .nav-link, body.dark-mode .main-sidebar .nav-link {
-        color: #cfeaf7 !important;
+
+    /* Tarjetas y Contenedores */
+    html.dark .card, body.dark-mode .card {
+        background-color: #0f172a !important; /* Slate-900 */
+        border-color: rgba(255, 255, 255, 0.05) !important;
     }
-    html.dark .badge, body.dark-mode .badge { background-color: rgba(255,255,255,0.08) !important; color: #e6f3f8 !important; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    html.dark .card-header, body.dark-mode .card-header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    }
+
+    /* Tablas */
+    html.dark .table, body.dark-mode .table {
+        color: #f1f5f9 !important;
+    }
+
+    /* CORRECCIÓN: Fondo de encabezados de tabla en modo oscuro */
+    html.dark .table thead th, body.dark-mode .table thead th {
+        background-color: #1e293b !important; /* Slate-800 */
+        color: #60a5fa !important;
+        border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    /* Quitar clases de fondo claro de Bootstrap/AdminLTE en modo oscuro */
+    html.dark .thead-light th, body.dark-mode .thead-light th {
+        background-color: #1e293b !important;
+        color: #60a5fa !important;
+    }
+
+    /* Formularios */
+    html.dark .form-control, body.dark-mode .form-control {
+        background-color: #0f172a !important;
+        color: #f1f5f9 !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+
+    /* Ocultar inicialmente para evitar parpadeo */
+    #kairos-theme-wrapper {
+        display: none;
+    }
 </style>
 
-<div id="kairos-theme-toggle">
-    <button id="kairos-theme-btn" type="button" class="kairos-toggle-btn" aria-label="Alternar tema" title="Alternar tema claro/oscuro">
-        <span id="kairos-theme-icon" class="kairos-toggle-icon">🌙</span>
-        <span class="sr-only">Alternar tema</span>
-    </button>
+<div id="kairos-theme-wrapper">
+    <li class="nav-item d-flex align-items-center">
+        <button id="kairos-theme-btn" type="button" class="kairos-theme-btn" title="Cambiar modo de color">
+            <i id="theme-icon" class="fas fa-sun"></i>
+        </button>
+    </li>
 </div>
 
 <script>
     (function () {
         const storageKey = 'kairos_theme';
         const btn = document.getElementById('kairos-theme-btn');
-        const icon = document.getElementById('kairos-theme-icon');
+        const icon = document.getElementById('theme-icon');
+        const wrapper = document.getElementById('kairos-theme-wrapper');
 
         function applyTheme(theme) {
             if (!document || !document.documentElement) return;
             const root = document.documentElement;
             const body = document.body;
+
             if (theme === 'dark') {
                 root.classList.add('dark');
-                if (body) body.classList.add('dark-mode');
-                if (icon) icon.textContent = '☀️';
-                try {
-                    const navs = document.querySelectorAll('header.main-header, .main-header .navbar, nav.main-header, .navbar');
-                    navs.forEach(el => {
-                        el.classList.remove('navbar-light','navbar-white','bg-white','bg-primary');
-                        el.classList.add('navbar-dark','bg-dark');
-                        el.style.transition = 'background-color 0.25s ease, color 0.25s ease';
-                    });
-                } catch(e) { }
+                if (body) {
+                    body.classList.add('dark-mode');
+                    body.classList.remove('light-mode');
+                }
+                if (icon) {
+                    icon.className = 'fas fa-moon';
+                    icon.style.transform = 'scale(1.1)';
+                }
+
+                // Forzar clases de AdminLTE para el Navbar
+                const navs = document.querySelectorAll('.main-header.navbar');
+                navs.forEach(el => {
+                    el.classList.remove('navbar-light', 'navbar-white');
+                    el.classList.add('navbar-dark', 'bg-dark');
+                });
             } else {
                 root.classList.remove('dark');
-                if (body) body.classList.remove('dark-mode');
-                if (icon) icon.textContent = '🌙';
-                try {
-                    const navs = document.querySelectorAll('header.main-header, .main-header .navbar, nav.main-header, .navbar');
-                    navs.forEach(el => {
-                        el.classList.remove('navbar-dark','bg-dark');
-                        el.classList.add('navbar-light','navbar-white','bg-white');
-                        el.style.transition = 'background-color 0.25s ease, color 0.25s ease';
-                    });
-                } catch(e) { }
+                if (body) {
+                    body.classList.remove('dark-mode');
+                    body.classList.add('light-mode');
+                }
+                if (icon) {
+                    icon.className = 'fas fa-sun';
+                    icon.style.transform = 'scale(1)';
+                }
+
+                // Restaurar clases de AdminLTE para el Navbar
+                const navs = document.querySelectorAll('.main-header.navbar');
+                navs.forEach(el => {
+                    el.classList.remove('navbar-dark', 'bg-dark');
+                    el.classList.add('navbar-light', 'navbar-white');
+                });
             }
         }
 
-        function readStoredTheme() {
+        function getStoredTheme() {
             try {
                 return localStorage.getItem(storageKey);
-            } catch (e) {
-                return null;
-            }
+            } catch (e) { return null; }
         }
 
-        function storeTheme(theme) {
+        function setStoredTheme(theme) {
             try {
                 localStorage.setItem(storageKey, theme);
-            } catch (e) {
+            } catch (e) { }
+        }
+
+        function injectIntoNavbar() {
+            const navbarRight = document.querySelector('.navbar-nav.ml-auto');
+            if (navbarRight && wrapper) {
+                const userMenu = navbarRight.querySelector('.user-menu');
+                if (userMenu) {
+                    navbarRight.insertBefore(wrapper.firstElementChild, userMenu);
+                } else {
+                    navbarRight.appendChild(wrapper.firstElementChild);
+                }
+                wrapper.remove();
+            } else {
+                setTimeout(injectIntoNavbar, 100);
             }
         }
 
-        const stored = readStoredTheme();
-        if (stored) {
-            applyTheme(stored);
+        const initialTheme = getStoredTheme() ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+        applyTheme(initialTheme);
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', injectIntoNavbar);
         } else {
-            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            applyTheme(prefersDark ? 'dark' : 'light');
+            injectIntoNavbar();
         }
 
         if (btn) {
             btn.addEventListener('click', function () {
-                const current = readStoredTheme() || (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-                const next = current === 'dark' ? 'light' : 'dark';
-                applyTheme(next);
-                storeTheme(next);
-            }, false);
+                const currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+                const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                applyTheme(nextTheme);
+                setStoredTheme(nextTheme);
+            });
         }
-
-        window.kairosTheme = {
-            get: () => readStoredTheme(),
-            set: (t) => { applyTheme(t); storeTheme(t); }
-        };
     })();
 </script>
