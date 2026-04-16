@@ -11,6 +11,7 @@
 @endsection
 
 @section('content')
+    @include('admin.darkmode-toggle')
     <div class="container-fluid px-1">
         <div class="card border-0 shadow-none" style="min-height: calc(100vh - 120px); background: transparent;">
             <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
