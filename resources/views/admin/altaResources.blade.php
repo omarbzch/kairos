@@ -19,17 +19,6 @@
         <div class="card card-outline card-primary shadow-sm" style="border-top:10px solid #174262;">
             <div class="card-body">
 
-                {{-- Errores --}}
-                @if ($errors->any())
-                    <div class="alert alert-danger">
-                        <ul class="mb-0">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-
                 {{-- Éxito --}}
                 @if (session('success'))
                     <div class="alert alert-success alert-dismissible">
@@ -43,21 +32,30 @@
 
                     <div class="form-group">
                         <label class="font-weight-normal"><i class="fas fa-file-alt"></i> Nombre</label>
-                        <input type="text" name="nombreRecurso" class="form-control" value="{{ old('nombreRecurso') }}">
+                        <input type="text" name="nombreRecurso" class="form-control" value="{{ old('nombreRecurso') }}" required>
+                        @error('nombreRecurso')
+                            <small class="text-danger d-block mt-2">{{ $message }}</small>
+                        @enderror
                     </div>
 
                     <div class="form-group">
                         <label class="font-weight-normal"><i class="fas fa-list"></i> Tipo</label>
-                        <select name="tipoRecurso" class="form-control">
-                            <option value="Aula">Aula</option>
-                            <option value="Portatiles">Portátiles</option>
-                            <option value="RealidadVirtual">Realidad Virtual</option>
+                        <select name="tipoRecurso" class="form-control" required>
+                            <option value="Aula" @selected(old('tipoRecurso')==='Aula')>Aula</option>
+                            <option value="Portatiles" @selected(old('tipoRecurso')==='Portatiles')>Portátiles</option>
+                            <option value="RealidadVirtual" @selected(old('tipoRecurso')==='RealidadVirtual')>Realidad Virtual</option>
                         </select>
+                        @error('tipoRecurso')
+                            <small class="text-danger d-block mt-2">{{ $message }}</small>
+                        @enderror
                     </div>
 
                     <div class="form-group">
                         <label class="font-weight-normal"><i class="fas fa-sort-numeric-up"></i> Cantidad disponible</label>
-                        <input type="number" name="cantidad" class="form-control" value="{{ old('cantidad') }}">
+                        <input type="number" name="cantidad" class="form-control" value="{{ old('cantidad') }}" required>
+                        @error('cantidad')
+                            <small class="text-danger d-block mt-2">{{ $message }}</small>
+                        @enderror
                     </div>
 
                     <hr>
