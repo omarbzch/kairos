@@ -33,6 +33,14 @@ Route::middleware([
         Route::get('/bookings', [BookingController::class, 'getBookings']);
         Route::post('/bookings', [BookingController::class, 'store']);
     });
+
+    Route::post('/set-locale', function (\Illuminate\Http\Request $request) {
+        $locale = $request->input('locale');
+        if (in_array($locale, ['en', 'es'])) {
+            session(['locale' => $locale]);
+        }
+        return response()->json(['success' => true]);
+    })->name('set-locale');
 });
 
 Route::middleware([

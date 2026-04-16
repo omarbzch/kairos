@@ -27,13 +27,15 @@ const MainApp = () => {
   const [currentView, setCurrentView] = useState('dashboard');
   const [isLoading, setIsLoading] = useState(true);
   const [resources, setResources] = useState([]);
-  console.log('MainApp render. View:', currentView, 'Resources count:', resources.length, 'IsLoading:', isLoading);
   const [events, setBookings] = useState([]);
   const [selectedResources, setSelectedResources] = useState([]);
   const [bookingResourceId, setBookingResourceId] = useState(null);
   const [currentUser, setCurrentUser] = useState(null);
+  const [notifications, setNotifications] = useState([]);
+  const [activeToasts, setActiveToasts] = useState([]);
+  const [isNotificationMenuOpen, setIsNotificationMenuOpen] = useState(false);
+  const [dailyReminderSent, setDailyReminderSent] = useState(false);
   
-  // Estados para el Modal de Reserva
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newBooking, setNewBooking] = useState({
     title: '',
@@ -44,48 +46,174 @@ const MainApp = () => {
   });
 
   const [selectedEvent, setSelectedEvent] = useState(null);
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  const [locale, setLocale] = useState(document.documentElement.lang.split('-')[0] || 'es');
 
-  // Cargar datos iniciales
+  const translations = {
+    es: {
+      myBookings: 'Mis Reservas',
+      resources: 'Recursos',
+      globalCalendar: 'Calendario Global',
+      menu: 'Menú',
+      filterByResource: 'Filtrar por Recurso',
+      selectResource: 'Seleccionar Recurso',
+      viewAll: 'Ver Todos',
+      logout: 'Cerrar Sesión',
+      searchPlaceholder: 'Buscar recursos o eventos...',
+      myCurrentBookings: 'Mis Reservas Actuales',
+      availableResources: 'Recursos Disponibles',
+      calendar: 'Calendario',
+      visualizeBookings: 'Visualiza tus reservas confirmadas y gestiona tu horario.',
+      selectResourceDescription: 'Selecciona un recurso para ver su disponibilidad o realizar una reserva.',
+      consultAvailability: 'Consulta la disponibilidad y selecciona un rango horario para reservar.',
+      newBooking: 'Nueva Reserva',
+      noResources: 'No hay recursos disponibles',
+      noResourcesDescription: 'Parece que no hay recursos registrados en el sistema. Contacta con un administrador o ejecuta el seeder.',
+      reloadPage: 'Recargar Página',
+      viewCalendar: 'Ver Calendario',
+      reserve: 'Reservar',
+      loading: 'Cargando...',
+      bookingDetails: 'Detalles de la Reserva',
+      eventInfo: 'Información del Evento',
+      today: 'Hoy',
+      month: 'Mes',
+      week: 'Semana',
+      day: 'Día',
+      language: 'Idioma',
+      spanish: 'Español',
+      english: 'Inglés'
+    },
+    en: {
+      myBookings: 'My Bookings',
+      resources: 'Resources',
+      globalCalendar: 'Global Calendar',
+      menu: 'Menu',
+      filterByResource: 'Filter by Resource',
+      selectResource: 'Select Resource',
+      viewAll: 'View All',
+      logout: 'Logout',
+      searchPlaceholder: 'Search resources or events...',
+      myCurrentBookings: 'My Current Bookings',
+      availableResources: 'Available Resources',
+      calendar: 'Calendar',
+      visualizeBookings: 'Visualize your confirmed bookings and manage your schedule.',
+      selectResourceDescription: 'Select a resource to see its availability or make a booking.',
+      consultAvailability: 'Check availability and select a time range to book.',
+      newBooking: 'New Booking',
+      noResources: 'No resources available',
+      noResourcesDescription: 'It seems there are no resources registered in the system. Contact an administrator or run the seeder.',
+      reloadPage: 'Reload Page',
+      viewCalendar: 'View Calendar',
+      reserve: 'Book Now',
+      loading: 'Loading...',
+      bookingDetails: 'Booking Details',
+      eventInfo: 'Event Information',
+      today: 'Today',
+      month: 'Month',
+      week: 'Week',
+      day: 'Day',
+      language: 'Language',
+      spanish: 'Spanish',
+      english: 'English',
+      notifications: 'Notifications',
+      noNotifications: 'No new notifications',
+      notificationTitle: 'Upcoming Booking',
+      notificationBody: (title, resource) => `Your booking "${title}" for ${resource} starts in 1 hour.`
+    }
+  };
+
+  const t = translations[locale];
+
+  const showToast = (notification) => {
+    setActiveToasts(prev => [...prev, notification]);
+    setTimeout(() => {
+      setActiveToasts(prev => prev.filter(t => t.id !== notification.id));
+    }, 6000);
+  };
+
   useEffect(() => {
-    console.log('MainApp mounted, starting fetchData...');
+    if (events.length === 0 || !currentUser) return;
+
+    const now = new Date();
+    const todayStr = now.toISOString().split('T')[0];
+
+    if (!dailyReminderSent) {
+      const bookingsToday = events.filter(event => {
+        if (Number(event.userId) !== Number(currentUser.id)) return false;
+        return event.start.startsWith(todayStr);
+      });
+
+      if (bookingsToday.length > 0) {
+        const summaryId = `daily-summary-${todayStr}`;
+        setNotifications(prev => {
+          if (prev.find(n => n.id === summaryId)) return prev;
+
+          const bookingsList = bookingsToday.map(b => {
+            const time = new Date(b.start).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const resName = resources.find(r => r.id === String(b.resourceId))?.name || 'Recurso';
+            return `• ${time}: ${b.title} (${resName})`;
+          }).join('\n');
+
+          const title = locale === 'es' ? 'Resumen de hoy' : 'Today\'s Summary';
+          const msg = locale === 'es' 
+            ? `Tienes ${bookingsToday.length} ${bookingsToday.length === 1 ? 'reserva' : 'reservas'} para hoy:\n${bookingsList}`
+            : `You have ${bookingsToday.length} ${bookingsToday.length === 1 ? 'booking' : 'bookings'} for today:\n${bookingsList}`;
+
+          const newNotif = {
+            id: summaryId,
+            title: title,
+            message: msg,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            read: false,
+            type: 'summary'
+          };
+          
+          showToast(newNotif);
+          return [newNotif, ...prev];
+        });
+        setDailyReminderSent(true);
+      }
+    }
+  }, [events, currentUser, locale, resources, dailyReminderSent]);
+
+  const handleLocaleChange = async (newLocale) => {
+    try {
+      await axios.post('/set-locale', { locale: newLocale });
+      setLocale(newLocale);
+      setIsUserMenuOpen(false);
+    } catch (e) {
+      console.error('Error setting locale:', e);
+    }
+  };
+
+  useEffect(() => {
     const fetchData = async () => {
       try {
         setIsLoading(true);
         
-        // Cargar usuario
         try {
           const resUser = await axios.get('/api/user');
-          console.log('Current User fetched:', resUser.data);
           setCurrentUser(resUser.data);
         } catch (e) {
           console.error('Error cargando usuario:', e);
         }
 
-        // Cargar recursos
         try {
-          console.log('Fetching resources from /api/resources...');
           const resResources = await axios.get('/api/resources');
-          console.log('Resources API response:', resResources.data);
           if (Array.isArray(resResources.data)) {
             setResources(resResources.data);
             const resourceIds = resResources.data.map(r => r.id);
-            console.log('Resource IDs extracted:', resourceIds);
             setSelectedResources(resourceIds);
             if (resourceIds.length > 0) {
               setBookingResourceId(resourceIds[0]);
-              console.log('Initial booking resource ID set to:', resourceIds[0]);
             }
-          } else {
-            console.error('Resources API did not return an array:', resResources.data);
           }
         } catch (e) {
           console.error('Error in /api/resources call:', e);
         }
 
-        // Cargar reservas
         try {
           const resBookings = await axios.get('/api/bookings');
-          console.log('All bookings fetched:', resBookings.data);
           setBookings(resBookings.data);
         } catch (e) {
           console.error('Error cargando reservas:', e);
@@ -159,7 +287,6 @@ const MainApp = () => {
   const handleSubmitBooking = async (e) => {
     e.preventDefault();
     
-    // Validar que la reserva sea en el mismo día
     const startDate = newBooking.start.split('T')[0];
     const endDate = newBooking.end.split('T')[0];
     
@@ -213,13 +340,8 @@ const MainApp = () => {
       })
     : events.filter(e => e.resourceId === bookingResourceId || !bookingResourceId);
 
-  console.log('Filtered events for', currentView, ':', filteredEvents.length, 'Total events:', events.length);
-  if (currentUser) console.log('Current User ID:', currentUser.id);
-  console.log('First event user info:', events[0]?.userId, events[0]?.userName);
-
   return (
     <div className="flex h-screen bg-white overflow-hidden font-sans">
-      {/* Sidebar Lateral */}
       <aside className="w-64 bg-slate-50 border-r border-slate-200 flex flex-col">
         <div className="p-6 flex items-center gap-3">
           <img src="/assets/logo-kairos.png" alt="Logo" className="h-8 w-8" />
@@ -227,29 +349,29 @@ const MainApp = () => {
         </div>
 
         <nav className="flex-1 px-4 space-y-1 overflow-y-auto">
-          <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">Menú</div>
+          <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">{t.menu}</div>
           <button 
             onClick={() => handleViewChange('dashboard')}
             className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg font-medium transition-colors ${currentView === 'dashboard' ? 'text-slate-700 bg-slate-200' : 'text-slate-500 hover:bg-slate-100'}`}
           >
-            <CalendarIcon size={20} /> Mis Reservas
+            <CalendarIcon size={20} /> {t.myBookings}
           </button>
           <button 
             onClick={() => handleViewChange('resources')}
             className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg font-medium transition-colors ${currentView === 'resources' ? 'text-slate-700 bg-slate-200' : 'text-slate-500 hover:bg-slate-100'}`}
           >
-            <PlusCircle size={20} /> Recursos
+            <PlusCircle size={20} /> {t.resources}
           </button>
           <button 
             onClick={() => handleViewChange('booking')}
             className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg font-medium transition-colors ${currentView === 'booking' ? 'text-slate-700 bg-slate-200' : 'text-slate-500 hover:bg-slate-100'}`}
           >
-            <PlusCircle size={20} /> Calendario Global
+            <PlusCircle size={20} /> {t.globalCalendar}
           </button>
 
           {currentView === 'dashboard' && (
             <div className="mt-8">
-              <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">Filtrar por Recurso</div>
+              <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">{t.filterByResource}</div>
               <div className="space-y-2">
                 {resources.map(res => (
                   <label key={res.id} className="flex items-center gap-3 px-3 py-1 cursor-pointer hover:bg-slate-100 rounded-md transition-colors">
@@ -269,14 +391,14 @@ const MainApp = () => {
 
           {currentView === 'booking' && (
             <div className="mt-8">
-              <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">Seleccionar Recurso</div>
+              <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">{t.selectResource}</div>
               <div className="space-y-1">
                 <button 
                   onClick={() => setBookingResourceId(null)}
                   className={`w-full flex items-center gap-3 px-3 py-2 rounded-md transition-colors ${bookingResourceId === null ? 'bg-white shadow-sm ring-1 ring-slate-200' : 'hover:bg-slate-100'}`}
                 >
                   <LayoutDashboard size={16} className="text-slate-400" />
-                  <span className={`text-sm ${bookingResourceId === null ? 'text-slate-900 font-semibold' : 'text-slate-600'}`}>Ver Todos</span>
+                  <span className={`text-sm ${bookingResourceId === null ? 'text-slate-900 font-semibold' : 'text-slate-600'}`}>{t.viewAll}</span>
                 </button>
                 {resources.map(res => (
                   <button 
@@ -293,22 +415,9 @@ const MainApp = () => {
           )}
         </nav>
 
-        <div className="p-4 border-t border-slate-200">
-          <form method="POST" action="/logout">
-            <input type="hidden" name="_token" value={document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''} />
-            <button 
-              type="submit" 
-              className="w-full flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-red-600 transition-colors"
-            >
-              <LogOut size={20} /> Cerrar Sesión
-            </button>
-          </form>
-        </div>
       </aside>
 
-      {/* Área Principal */}
       <main className="flex-1 flex flex-col overflow-hidden">
-        {/* Header */}
         <header className="h-16 border-b border-slate-200 flex items-center justify-between px-8 bg-white z-10">
           <div className="flex items-center gap-4 flex-1 max-w-xl">
             {currentView === 'booking' && (
@@ -324,30 +433,120 @@ const MainApp = () => {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
               <input 
                 type="text" 
-                placeholder="Buscar recursos o eventos..." 
+                placeholder={t.searchPlaceholder}
                 className="w-full pl-10 pr-4 py-2 bg-slate-100 border-transparent focus:bg-white focus:border-blue-500 focus:ring-0 rounded-full text-sm transition-all"
               />
             </div>
           </div>
 
           <div className="flex items-center gap-4">
-            <button className="p-2 text-slate-400 hover:text-slate-600 relative">
-              <Bell size={20} />
-              <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
-            </button>
-            <div className="h-8 w-8 rounded-full bg-slate-200 overflow-hidden ring-2 ring-slate-100">
-              <img src={`https://ui-avatars.com/api/?name=${currentUser?.name || 'User'}&background=1f3a5a&color=fff`} alt="Avatar" />
+            <div className="relative">
+              <button 
+                onClick={() => {
+                  setIsNotificationMenuOpen(!isNotificationMenuOpen);
+                  setIsUserMenuOpen(false);
+                  setNotifications(prev => prev.map(n => ({ ...n, read: true })));
+                }}
+                className="p-2 text-slate-400 hover:text-slate-600 relative focus:outline-none"
+              >
+                <Bell size={20} />
+                {notifications.some(n => !n.read) && (
+                  <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                )}
+              </button>
+
+              {isNotificationMenuOpen && (
+                <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-[100] animate-in slide-in-from-top-2 duration-200">
+                  <div className="px-4 py-2 border-b border-slate-100 flex justify-between items-center">
+                    <p className="text-sm font-bold text-slate-800">{locale === 'es' ? 'Notificaciones' : 'Notifications'}</p>
+                    {notifications.length > 0 && (
+                      <button 
+                        onClick={() => setNotifications([])}
+                        className="text-[10px] font-bold text-slate-400 hover:text-red-500 uppercase tracking-wider"
+                      >
+                        {locale === 'es' ? 'Limpiar' : 'Clear All'}
+                      </button>
+                    )}
+                  </div>
+                  <div className="max-h-64 overflow-y-auto">
+                    {notifications.length === 0 ? (
+                      <div className="px-4 py-8 text-center">
+                        <Bell className="h-8 w-8 text-slate-200 mx-auto mb-2" />
+                        <p className="text-sm text-slate-500">{locale === 'es' ? 'No hay notificaciones' : 'No notifications'}</p>
+                      </div>
+                    ) : (
+                      notifications.map(notif => (
+                        <div key={notif.id} className="px-4 py-3 hover:bg-slate-50 transition-colors border-b border-slate-50 last:border-0">
+                          <div className="flex justify-between items-start mb-1">
+                            <p className="text-xs font-bold text-slate-800">{notif.title}</p>
+                            <p className="text-[10px] text-slate-400">{notif.time}</p>
+                          </div>
+                          <p className="text-xs text-slate-600 leading-relaxed whitespace-pre-line">{notif.message}</p>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="relative">
+              <button 
+                onClick={() => {
+                  setIsUserMenuOpen(!isUserMenuOpen);
+                  setIsNotificationMenuOpen(false);
+                }}
+                className="h-8 w-8 rounded-full bg-slate-200 overflow-hidden ring-2 ring-slate-100 focus:outline-none"
+              >
+                <img src={`https://ui-avatars.com/api/?name=${currentUser?.name || 'User'}&background=1f3a5a&color=fff`} alt="Avatar" />
+              </button>
+
+              {isUserMenuOpen && (
+                <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-slate-100 py-1 z-20">
+                  <div className="px-4 py-2 border-b border-slate-100">
+                    <p className="text-sm font-bold text-slate-800 truncate">{currentUser?.name} {currentUser?.surname}</p>
+                    <p className="text-xs text-slate-500 truncate">{currentUser?.email}</p>
+                  </div>
+                  
+                  <div className="px-4 py-2 border-b border-slate-100">
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">{t.language}</p>
+                    <div className="flex gap-2">
+                      <button 
+                        onClick={() => handleLocaleChange('es')}
+                        className={`flex-1 text-[11px] font-bold py-1 px-2 rounded-md transition-colors ${locale === 'es' ? 'bg-[#1f3a5a] text-white' : 'bg-slate-50 text-slate-600 hover:bg-slate-100'}`}
+                      >
+                        ES
+                      </button>
+                      <button 
+                        onClick={() => handleLocaleChange('en')}
+                        className={`flex-1 text-[11px] font-bold py-1 px-2 rounded-md transition-colors ${locale === 'en' ? 'bg-[#1f3a5a] text-white' : 'bg-slate-50 text-slate-600 hover:bg-slate-100'}`}
+                      >
+                        EN
+                      </button>
+                    </div>
+                  </div>
+
+                  <form method="POST" action="/logout">
+                    <input type="hidden" name="_token" value={document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''} />
+                    <button 
+                      type="submit" 
+                      className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                    >
+                      <LogOut size={16} /> {t.logout}
+                    </button>
+                  </form>
+                </div>
+              )}
             </div>
           </div>
         </header>
 
-        {/* Contenido Principal */}
         <div className="flex-1 p-6 overflow-y-auto bg-slate-50/50 relative">
           {isLoading && (
             <div className="absolute inset-0 z-20 bg-slate-50/60 backdrop-blur-[2px] flex items-center justify-center transition-all duration-300">
               <div className="flex flex-col items-center gap-3">
                 <Loader2 className="h-10 w-10 text-[#1f3a5a] animate-spin" />
-                <span className="text-sm font-medium text-[#1f3a5a] animate-pulse">Cargando...</span>
+                <span className="text-sm font-medium text-[#1f3a5a] animate-pulse">{t.loading}</span>
               </div>
             </div>
           )}
@@ -356,14 +555,14 @@ const MainApp = () => {
             <div className="flex justify-between items-end">
               <div>
                 <h1 className="text-2xl font-bold text-slate-900">
-                  {currentView === 'dashboard' && 'Mis Reservas Actuales'}
-                  {currentView === 'resources' && 'Recursos Disponibles'}
-                  {currentView === 'booking' && `Calendario: ${activeBookingResource?.name || 'Global'}`}
+                  {currentView === 'dashboard' && t.myCurrentBookings}
+                  {currentView === 'resources' && t.availableResources}
+                  {currentView === 'booking' && `${t.calendar}: ${activeBookingResource?.name || t.viewAll}`}
                 </h1>
                 <p className="text-slate-500 text-sm mt-1">
-                  {currentView === 'dashboard' && 'Visualiza tus reservas confirmadas y gestiona tu horario.'}
-                  {currentView === 'resources' && 'Selecciona un recurso para ver su disponibilidad o realizar una reserva.'}
-                  {currentView === 'booking' && 'Consulta la disponibilidad y selecciona un rango horario para reservar.'}
+                  {currentView === 'dashboard' && t.visualizeBookings}
+                  {currentView === 'resources' && t.selectResourceDescription}
+                  {currentView === 'booking' && t.consultAvailability}
                 </p>
               </div>
               
@@ -372,7 +571,7 @@ const MainApp = () => {
                   onClick={() => handleViewChange('resources')}
                   className="bg-[#1f3a5a] text-white px-6 py-2.5 rounded-xl font-semibold shadow-sm hover:bg-[#162c46] transition-all flex items-center gap-2"
                 >
-                  <PlusCircle size={18} /> Nueva Reserva
+                  <PlusCircle size={18} /> {t.newBooking}
                 </button>
               )}
             </div>
@@ -383,13 +582,13 @@ const MainApp = () => {
                   <div className="p-4 bg-slate-50 rounded-full text-slate-400 mb-4">
                     <Info size={48} />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-800 mb-2">No hay recursos disponibles</h3>
-                  <p className="text-slate-500 max-w-sm mx-auto mb-6">Parece que no hay recursos registrados en el sistema. Contacta con un administrador o ejecuta el seeder.</p>
+                  <h3 className="text-lg font-bold text-slate-800 mb-2">{t.noResources}</h3>
+                  <p className="text-slate-500 max-w-sm mx-auto mb-6">{t.noResourcesDescription}</p>
                   <button 
                     onClick={() => window.location.reload()}
                     className="px-6 py-2 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-all"
                   >
-                    Recargar Página
+                    {t.reloadPage}
                   </button>
                 </div>
               ) : (
@@ -415,7 +614,7 @@ const MainApp = () => {
                           }}
                           className="flex-1 px-4 py-2 rounded-lg border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50 transition-colors"
                         >
-                          Ver Calendario
+                          {t.viewCalendar}
                         </button>
                         <button 
                           onClick={() => {
@@ -424,7 +623,7 @@ const MainApp = () => {
                           }}
                           className="flex-1 px-4 py-2 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors"
                         >
-                          Reservar
+                          {t.reserve}
                         </button>
                       </div>
                     </div>
@@ -441,12 +640,12 @@ const MainApp = () => {
                     center: 'title',
                     right: 'dayGridMonth,timeGridWeek,timeGridDay'
                   }}
-                  locale="es"
+                  locale={locale}
                   buttonText={{
-                    today: 'Hoy',
-                    month: 'Mes',
-                    week: 'Semana',
-                    day: 'Día'
+                    today: t.today,
+                    month: t.month,
+                    week: t.week,
+                    day: t.day
                   }}
                   allDaySlot={false}
                   slotMinTime="08:00:00"
@@ -479,14 +678,45 @@ const MainApp = () => {
         </div>
       </main>
 
-      {/* Modal de Detalle de Reserva */}
+      <div className="fixed bottom-6 right-6 z-[200] flex flex-col gap-3 pointer-events-none">
+        {activeToasts.map(toast => (
+          <div 
+            key={toast.id}
+            className="w-80 bg-white rounded-2xl shadow-2xl border-l-4 border-l-blue-500 p-4 flex gap-4 animate-in slide-in-from-right-full duration-500 pointer-events-auto cursor-pointer hover:scale-[1.02] transition-transform"
+            onClick={() => {
+              setIsNotificationMenuOpen(true);
+              setActiveToasts(prev => prev.filter(t => t.id !== toast.id));
+            }}
+          >
+            <div className="p-2 bg-blue-50 rounded-xl text-blue-600 h-fit">
+              <Bell size={20} />
+            </div>
+            <div className="flex-1">
+              <div className="flex justify-between items-start mb-1">
+                <p className="text-sm font-bold text-slate-800">{toast.title}</p>
+                <button 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveToasts(prev => prev.filter(t => t.id !== toast.id));
+                  }}
+                  className="text-slate-400 hover:text-slate-600"
+                >
+                  <X size={14} />
+                </button>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed line-clamp-2 whitespace-pre-line">{toast.message}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
       {selectedEvent && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-200">
             <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
               <div>
-                <h2 className="text-xl font-bold text-slate-800">Detalles de la Reserva</h2>
-                <p className="text-xs text-slate-500 font-medium uppercase tracking-wider mt-0.5">Información del Evento</p>
+                <h2 className="text-xl font-bold text-slate-800">{t.bookingDetails}</h2>
+                <p className="text-xs text-slate-500 font-medium uppercase tracking-wider mt-0.5">{t.eventInfo}</p>
               </div>
               <button 
                 onClick={() => setSelectedEvent(null)}
@@ -574,7 +804,6 @@ const MainApp = () => {
         </div>
       )}
 
-      {/* Modal de Reserva */}
       {isModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
@@ -697,26 +926,13 @@ const MainApp = () => {
                   type="submit"
                   className="flex-[2] bg-blue-600 text-white px-4 py-3 rounded-xl font-bold shadow-lg shadow-blue-500/20 hover:bg-blue-700 transition-all active:scale-95"
                 >
-                  Confirmar Reserva
+                  Crear Reserva
                 </button>
               </div>
             </form>
           </div>
         </div>
       )}
-
-      <style dangerouslySetInnerHTML={{ __html: `
-        .fc { --fc-border-color: #f1f5f9; --fc-button-bg-color: #ffffff; --fc-button-border-color: #e2e8f0; --fc-button-text-color: #475569; --fc-button-hover-bg-color: #f8fafc; --fc-button-active-bg-color: #f1f5f9; --fc-today-bg-color: #f8fafc; font-family: inherit; }
-        .fc .fc-toolbar-title { font-size: 1.1rem; font-weight: 700; color: #1e293b; text-transform: capitalize; }
-        .fc .fc-button { padding: 0.4rem 0.8rem; font-weight: 600; border-radius: 0.6rem; transition: all 0.2s; text-transform: capitalize; font-size: 0.85rem; border: 1px solid #e2e8f0 !important; box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important; }
-        .fc .fc-button-primary:not(:disabled).fc-button-active, .fc .fc-button-primary:not(:disabled):active { background-color: #f1f5f9 !important; color: #1f3a5a !important; border-color: #cbd5e1 !important; }
-        .fc .fc-col-header-cell-cushion { padding: 0.75rem 0; color: #64748b; font-weight: 600; font-size: 0.8rem; text-decoration: none !important; }
-        .fc .fc-timegrid-slot-label-cushion { color: #94a3b8; font-size: 0.7rem; }
-        .fc-event { border-radius: 6px; padding: 3px 6px; font-size: 0.75rem; cursor: default; border: none !important; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-weight: 500; }
-        .calendar-container { min-height: 500px; }
-        .fc-theme-standard td, .fc-theme-standard th { border-color: #f1f5f9 !important; }
-        .fc-timegrid-now-indicator-line { border-color: #ef4444 !important; }
-      ` }} />
     </div>
   );
 };
