@@ -1,3 +1,5 @@
+<x-loading-overlay />
+
 <style>
     /* Estilo del Botón de Tema en el Nav */
     .kairos-theme-btn {

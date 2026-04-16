@@ -110,14 +110,14 @@ return [
     */
 
     'preloader' => [
-        'enabled' => true,
+        'enabled' => false,
         'mode' => 'fullscreen',
         'img' => [
-            'path' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
+            'path' => 'vendor/adminlte/dist/img/logoKAIROS.jpg',
             'alt' => 'AdminLTE Preloader Image',
-            'effect' => 'animation__shake',
-            'width' => 60,
-            'height' => 60,
+            'effect' => 'custom-blur-effect',
+            'width' => 120,
+            'height' => 120,
         ],
     ],
 
@@ -307,27 +307,16 @@ return [
             'icon' => 'fas fa-fw fa-home',
 
         ],
-        // User Registration AdminInterface
-        [
-            'text' => 'Dar de alta a un Usuario',
-            'url' => 'admin/altaUser',
-            'icon' => 'fas fa-user-plus',
-        ],
-        // Resources Registration AdminInterface
-        [
-            'text' => 'Dar de alta a un Recurso',
-            'url' => 'admin/altaResources',
-            'icon' => 'fas fa-plus',
-        ],
+        
         // User List AdminInterface
         [
-            'text' => 'Listar Usuario',
+            'text' => 'Usuario',
             'url' => 'admin/listUser',
             'icon' => 'fas fa-users',
         ],
         // Resource List AdminInterface
         [
-            'text' => 'Listar Recursos',
+            'text' => 'Recursos',
             'url' => 'admin/listResources',
             'icon' => 'fas fa-list',
         ],
