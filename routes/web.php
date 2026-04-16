@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\admin\resourcesController;
 use App\Http\Controllers\admin\userController;
+use App\Http\Controllers\Api\BookingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -15,13 +16,23 @@ Route::get('/', function () {
 });
 
 Route::middleware([
-    'auth:sanctum',
+    'auth',
     config('jetstream.auth_session'),
     'verified',
 ])->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
+
+    // Rutas para la App de Reservas (React)
+    Route::prefix('api')->group(function () {
+        Route::get('/user', function (\Illuminate\Http\Request $request) {
+            return $request->user();
+        });
+        Route::get('/resources', [BookingController::class, 'getResources']);
+        Route::get('/bookings', [BookingController::class, 'getBookings']);
+        Route::post('/bookings', [BookingController::class, 'store']);
+    });
 });
 
 Route::middleware([
