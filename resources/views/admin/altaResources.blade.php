@@ -7,67 +7,86 @@
 @endsection
 
 @section('content_header')
-    <h1 class="text-center mt-5" style="color:#174262;">
-        <i class="fas fa-plus-circle"></i> Alta de Recursos
-    </h1>
+    <div class="d-flex align-items-center mb-4">
+        <a href="{{ url('admin/listResources') }}" class="btn btn-link text-muted mr-3">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <h1 class="m-0 text-dark">Nuevo Recurso</h1>
+    </div>
 @endsection
 
 @section('content')
     @include('admin.darkmode-toggle')
-<div class="row justify-content-center mt-5">
-    <div class="col-md-8">
-        <div class="card card-outline card-primary shadow-sm" style="border-top:10px solid #174262;">
-            <div class="card-body">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card card-outline card-primary">
+                <div class="card-header">
+                    <h3 class="card-title">Detalles del Recurso</h3>
+                </div>
 
-                {{-- Éxito --}}
-                @if (session('success'))
-                    <div class="alert alert-success alert-dismissible">
-                        <button type="button" class="close" data-dismiss="alert">&times;</button>
-                        <i class="fas fa-check-circle"></i> {{ session('success') }}
-                    </div>
-                @endif
+                <div class="card-body">
+                    @if ($errors->any())
+                        <div class="alert alert-danger border-0 shadow-sm mb-4">
+                            <i class="fas fa-exclamation-circle mr-2"></i> Por favor, corrige los errores:
+                            <ul class="mb-0 mt-2">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
 
-                <form action="{{ route('admin.storeResources') }}" method="POST">
-                    @csrf
+                    @if (session('success'))
+                        <div class="alert alert-success border-0 shadow-sm mb-4">
+                            <i class="fas fa-check-circle mr-2"></i> {{ session('success') }}
+                        </div>
+                    @endif
 
-                    <div class="form-group">
-                        <label class="font-weight-normal"><i class="fas fa-file-alt"></i> Nombre</label>
-                        <input type="text" name="nombreRecurso" class="form-control" value="{{ old('nombreRecurso') }}" required>
-                        @error('nombreRecurso')
-                            <small class="text-danger d-block mt-2">{{ $message }}</small>
-                        @enderror
-                    </div>
+                    <form action="{{ route('admin.storeResources') }}" method="POST">
+                        @csrf
 
-                    <div class="form-group">
-                        <label class="font-weight-normal"><i class="fas fa-list"></i> Tipo</label>
-                        <select name="tipoRecurso" class="form-control" required>
-                            <option value="Aula" @selected(old('tipoRecurso')==='Aula')>Aula</option>
-                            <option value="Portatiles" @selected(old('tipoRecurso')==='Portatiles')>Portátiles</option>
-                            <option value="RealidadVirtual" @selected(old('tipoRecurso')==='RealidadVirtual')>Realidad Virtual</option>
-                        </select>
-                        @error('tipoRecurso')
-                            <small class="text-danger d-block mt-2">{{ $message }}</small>
-                        @enderror
-                    </div>
+                        <div class="form-group">
+                            <label class="text-muted small font-weight-bold uppercase">Nombre del Recurso</label>
+                            <input type="text" name="nombreRecurso" class="form-control form-control-lg bg-light border-0" value="{{ old('nombreRecurso') }}" required placeholder="Ej: Aula de Informática 1">
+                            @error('nombreRecurso')
+                                <small class="text-danger d-block mt-2">{{ $message }}</small>
+                            @enderror
+                        </div>
 
-                    <div class="form-group">
-                        <label class="font-weight-normal"><i class="fas fa-sort-numeric-up"></i> Cantidad disponible</label>
-                        <input type="number" name="cantidad" class="form-control" value="{{ old('cantidad') }}" required>
-                        @error('cantidad')
-                            <small class="text-danger d-block mt-2">{{ $message }}</small>
-                        @enderror
-                    </div>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="text-muted small font-weight-bold uppercase">Tipo de Recurso</label>
+                                    <select name="tipoRecurso" class="form-control form-control-lg bg-light border-0">
+                                        <option value="Aula" {{ old('tipoRecurso') == 'Aula' ? 'selected' : '' }}>Aula</option>
+                                        <option value="Portatiles" {{ old('tipoRecurso') == 'Portatiles' ? 'selected' : '' }}>Portátiles</option>
+                                        <option value="RealidadVirtual" {{ old('tipoRecurso') == 'RealidadVirtual' ? 'selected' : '' }}>Realidad Virtual</option>
+                                    </select>
+                                    @error('tipoRecurso')
+                                        <small class="text-danger d-block mt-2">{{ $message }}</small>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="text-muted small font-weight-bold uppercase">Cantidad Disponible</label>
+                                    <input type="number" name="cantidad" class="form-control form-control-lg bg-light border-0" value="{{ old('cantidad') }}" required min="1">
+                                    @error('cantidad')
+                                        <small class="text-danger d-block mt-2">{{ $message }}</small>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
 
-                    <hr>
-
-                    <div class="text-right">
-                        <button type="submit" class="btn btn-outline-primary"><i class="fas fa-save"></i> Dar de Alta</button>
-                        <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary"><i class="fas fa-times"></i> Cancelar</a>
-                    </div>
-
-                </form>
+                        <div class="mt-5 d-flex justify-content-end">
+                            <a href="{{ url('admin/listResources') }}" class="btn btn-link text-muted mr-3">Cancelar</a>
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="fas fa-save mr-2"></i> Crear Recurso
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
-</div>
 @endsection
