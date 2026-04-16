@@ -210,51 +210,52 @@
     margin-left: 0 !important;
 }
 
-/* Override for layout with centered menu */
-.main-header.navbar .container,
-.main-header.navbar .container-fluid {
-    display: flex !important;
-    align-items: center;
-    position: relative;
+/* Icon Colors */
+.text-primary,
+.fas.text-primary,
+.far.text-primary,
+.fas.fa-box.text-primary,
+.fas.fa-users.text-primary {
+    color: #1F3A5A !important;
+}
+
+/* Card top border (line above tables) */
+.card.card-outline.card-primary {
+    border-top: 3px solid #1F3A5A !important;
+}
+
+/* Centrar el menú del Navbar */
+.main-header.navbar .navbar-nav:not(.ml-auto) {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
     justify-content: center;
-    width: 100%;
-}
-
-.main-header .navbar-brand {
-    position: absolute !important;
-    left: 1rem;
-    z-index: 10;
-}
-
-.layout-top-nav .main-header .navbar-collapse {
-    justify-content: center;
-    flex: 0 1 auto;
-}
-
-.layout-top-nav .main-header .navbar-nav.ml-auto {
-    position: absolute !important;
-    right: 1.5rem !important;
-    z-index: 1000 !important;
-    display: flex !important;
-    align-items: center !important;
-    height: 100%;
+    width: auto;
 }
 
 @media (max-width: 991.98px) {
-    .main-header .navbar-brand {
-        position: static !important;
-    }
-    .layout-top-nav .main-header .navbar-nav.ml-auto {
-        position: static !important;
-        margin-top: 10px;
-    }
-    .layout-top-nav .main-header .navbar-collapse {
-        background-color: #ffffff;
-        padding: 1rem;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        margin-top: 10px;
-        justify-content: flex-start;
+    .main-header.navbar .navbar-nav:not(.ml-auto) {
+        position: static;
+        transform: none;
         width: 100%;
     }
+}
+
+/* 1. Animación suave para el logo */
+.custom-blur-effect {
+    animation: pulse-blur 2s infinite ease-in-out;
+}
+
+@keyframes pulse-blur {
+    0% { filter: blur(0px); transform: scale(1); }
+    50% { filter: blur(4px); transform: scale(1.1); }
+    100% { filter: blur(0px); transform: scale(1); }
+}
+
+/* 2. Fondo con efecto "Glassmorphism" (Blur de fondo) */
+.preloader {
+    background-color: rgba(255, 255, 255, 0.7) !important; /* Fondo semi-transparente */
+    backdrop-filter: blur(10px); /* Esto desenfoca lo que está detrás */
+    -webkit-backdrop-filter: blur(10px);
 }

@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->foreignId('resource_id')->constrained()->onDelete('cascade');
             $table->string('title');
+            $table->integer('quantity')->default(1);
             $table->dateTime('start');
             $table->dateTime('end');
             $table->text('description')->nullable();
