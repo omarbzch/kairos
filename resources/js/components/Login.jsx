@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { AlertCircle, Eye, EyeOff } from 'lucide-react';
 import PrivacyModal from './PrivacyModal';
 
 const Login = ({ initialErrors = [], csrfToken = '' }) => {
@@ -62,16 +63,21 @@ const Login = ({ initialErrors = [], csrfToken = '' }) => {
                 Acceso de Usuarios
               </h1>
               <p className="mb-6 text-gray-600">Herramienta de gestión de recursos.</p>
-              {initialErrors.length > 0 && (
-                <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded text-sm">
+              
+              {(initialErrors.length > 0 || error) && (
+                <div className="mb-6 space-y-3">
                   {initialErrors.map((err, index) => (
-                    <p key={index}>{err}</p>
+                    <div key={index} className="flex items-center gap-3 p-4 bg-red-50 border border-red-100 rounded-xl text-red-600 text-sm animate-in slide-in-from-top-2">
+                      <AlertCircle size={18} className="shrink-0" />
+                      <p>{err}</p>
+                    </div>
                   ))}
-                </div>
-              )}
-              {error && (
-                <div className="p-3 mb-4 text-sm text-red-600 bg-red-50 rounded-lg border border-red-200">
-                  {error}
+                  {error && (
+                    <div className="flex items-center gap-3 p-4 bg-red-50 border border-red-100 rounded-xl text-red-600 text-sm animate-in slide-in-from-top-2">
+                      <AlertCircle size={18} className="shrink-0" />
+                      <p>{error}</p>
+                    </div>
+                  )}
                 </div>
               )}
             </>
@@ -117,42 +123,10 @@ const Login = ({ initialErrors = [], csrfToken = '' }) => {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 p-1"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-1 transition-colors"
                     aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                   >
-                    {showPassword ? (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        className="h-5 w-5"
-                      >
-                        <path
-                          d="M12 4C7 4 2.73 7.11 1 12c1.73 4.89 6 8 11 8s9.27-3.11 11-8c-1.73-4.89-6-8-11-8z"
-                          fill="#4aa0a8"
-                        />
-                        <path
-                          d="M3 3l18 18"
-                          stroke="#4aa0a8"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          fill="none"
-                        />
-                      </svg>
-                    ) : (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        className="h-5 w-5"
-                      >
-                        <path
-                          d="M12 4C7 4 2.73 7.11 1 12c1.73 4.89 6 8 11 8s9.27-3.11 11-8c-1.73-4.89-6-8-11-8z"
-                          fill="#4aa0a8"
-                        />
-                        <circle cx="12" cy="12" r="3.5" fill="#fff" />
-                        <circle cx="12" cy="12" r="1.5" fill="#4aa0a8" />
-                      </svg>
-                    )}
+                    {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                   </button>
                 </div>
               </div>

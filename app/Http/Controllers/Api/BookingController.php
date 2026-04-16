@@ -28,6 +28,7 @@ class BookingController extends Controller
                 'id' => (string) $resource->id,
                 'name' => $resource->nombreRecurso,
                 'type' => $resource->tipoRecurso,
+                'cantidad' => $resource->cantidad,
                 'color' => $colors[$resource->tipoRecurso] ?? '#8b5cf6',
             ];
         });
@@ -42,6 +43,7 @@ class BookingController extends Controller
                 'id' => (string) $booking->id,
                 'resourceId' => (string) $booking->resource_id,
                 'title' => $booking->title,
+                'quantity' => $booking->quantity,
                 'start' => $booking->start->toIso8601String(),
                 'end' => $booking->end->toIso8601String(),
                 'userId' => $booking->user_id,
@@ -61,34 +63,62 @@ class BookingController extends Controller
         $validated = $request->validate([
             'resource_id' => 'required|exists:resources,id',
             'title' => 'required|string|max:255',
+            'quantity' => 'required|integer|min:1',
             'start' => 'required|date|after_or_equal:today',
             'end' => 'required|date|after:start',
             'description' => 'nullable|string',
         ]);
 
-        // Validar que sea el mismo día
-        $startDate = \Carbon\Carbon::parse($validated['start'])->startOfDay();
-        $endDate = \Carbon\Carbon::parse($validated['end'])->startOfDay();
+        $startDate = \Carbon\Carbon::parse($validated['start']);
+        $endDate = \Carbon\Carbon::parse($validated['end']);
 
-        if (!$startDate->equalTo($endDate)) {
+        // Validar que sea el mismo día
+        if (!$startDate->copy()->startOfDay()->equalTo($endDate->copy()->startOfDay())) {
             return response()->json([
                 'message' => 'Las reservas deben realizarse para el mismo día.'
             ], 422);
         }
 
         $resource = Resource::findOrFail($validated['resource_id']);
+        $requestedQuantity = (int) $validated['quantity'];
+
+        // Determinar capacidad real
+        $capacity = ($resource->tipoRecurso === 'Aula') ? 1 : $resource->cantidad;
+
+        if ($requestedQuantity > $capacity) {
+            return response()->json([
+                'message' => 'La cantidad solicitada supera la capacidad total del recurso (' . $capacity . ').'
+            ], 422);
+        }
+
+        // Comprobar solapamientos sumando las cantidades ya reservadas
+        $reservedInInterval = Booking::where('resource_id', $resource->id)
+            ->where(function ($query) use ($startDate, $endDate) {
+                $query->where('start', '<', $endDate)
+                      ->where('end', '>', $startDate);
+            })
+            ->sum('quantity');
+
+        if (($reservedInInterval + $requestedQuantity) > $capacity) {
+            $msg = ($resource->tipoRecurso === 'Aula') 
+                ? 'Este aula ya está reservada para el horario seleccionado.' 
+                : 'No hay suficientes unidades de ' . $resource->nombreRecurso . ' disponibles para el horario seleccionado (Disponibles: ' . ($capacity - $reservedInInterval) . ').';
+            
+            return response()->json([
+                'message' => $msg
+            ], 422);
+        }
 
         $booking = Booking::create([
             'user_id' => Auth::id(),
             'resource_id' => $validated['resource_id'],
             'title' => $validated['title'],
+            'quantity' => $requestedQuantity,
             'start' => $validated['start'],
             'end' => $validated['end'],
             'description' => $validated['description'] ?? null,
             'status' => 'confirmed',
         ]);
-
-        $resource->decrement('cantidad');
 
         return response()->json([
             'message' => 'Reserva creada con éxito',

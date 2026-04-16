@@ -11,6 +11,7 @@ class Booking extends Model
         'user_id',
         'resource_id',
         'title',
+        'quantity',
         'start',
         'end',
         'description',
