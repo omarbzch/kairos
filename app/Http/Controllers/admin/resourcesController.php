@@ -32,7 +32,8 @@ class resourcesController extends Controller
 
         // Actualización
         $resource->nombreRecurso = $request->nombreRecurso;
-        $resource->cantidad = $request->cantidad;
+        // Forzar cantidad a 1 si es Aula
+        $resource->cantidad = ($request->tipoRecurso === 'Aula') ? 1 : $request->cantidad;
         $resource->tipoRecurso = $request->tipoRecurso;
 
         $resource->save();
@@ -50,6 +51,11 @@ class resourcesController extends Controller
             'cantidad' => 'required|integer',
             'tipoRecurso' => 'required|in:Aula,Portatiles,RealidadVirtual',
         ], $this->messageResources());
+
+        // Forzar cantidad a 1 si es Aula
+        if ($validate['tipoRecurso'] === 'Aula') {
+            $validate['cantidad'] = 1;
+        }
 
         //Base de datos
         Resource::create($validate);    
