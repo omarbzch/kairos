@@ -7,94 +7,90 @@
 @endsection
 
 @section('content_header')
-    <h1 class="text-center mt-5" style="color:#174262;">
-        <i class="fas fa-users"></i> Listar Usuarios
-    </h1>
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <h1 class="m-0 text-dark">
+            <i class="fas fa-users mr-2 text-primary"></i> Usuarios
+        </h1>
+        <a href="{{ url('admin/altaUser') }}" class="btn btn-primary">
+            <i class="fas fa-user-plus mr-2"></i> Nuevo Usuario
+        </a>
+    </div>
 @endsection
 
 @section('content')
     @include('admin.darkmode-toggle')
 
     <div class="row justify-content-center">
-        <div class="col-md-11">
+        <div class="col-12">
             {{-- Mensajes de Éxito --}}
             @if (session('success'))
-                <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                <div class="alert alert-success border-0 shadow-sm mb-4" role="alert">
                     <i class="fas fa-check-circle mr-2"></i> {{ session('success') }}
-                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
                 </div>
             @endif
 
             {{-- Mensajes de Error --}}
             @if (session('error'))
-                <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+                <div class="alert alert-danger border-0 shadow-sm mb-4" role="alert">
                     <i class="fas fa-exclamation-triangle mr-2"></i> {{ session('error') }}
-                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
                 </div>
             @endif
-        </div>
-    </div>
 
-<div class="row justify-content-center mt-2">
-    <div class="col-md-11">
-        <div class="card card-outline card-primary shadow-sm" style="border-top:10px solid #174262;">
-            <div class="card-body">
-
-                <table class="table table-bordered table-hover">
-                    <thead class="thead-light">
-                        <tr class="text-center">
-                            <th style="width: 70px;">ID</th>
-                            <th>Nombre</th>
-                            <th>Apellidos</th>
-                            <th>Email</th>
-                            <th>Departamento</th>
-                            <th>Rol</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-
-                    <tbody class="text-center">
-                        @foreach ($users as $user)
-                            <tr>
-                                <td>{{ $user->id }}</td>
-                                <td>{{ $user->name }}</td>
-                                <td>{{ $user->surname }}</td>
-                                <td>{{ $user->email }}</td>
-                                <td>{{ $user->department }}</td>
-                                <td>
-                                    <span class="badge badge-{{ $user->role === 'admin' ? 'primary' : 'secondary' }}">
-                                        {{ ucfirst($user->role) }}
-                                    </span>
-                                </td>
-                                <td>
-                                    <!-- Botón Editar -->
-                                    <a href="{{ route('admin.editUser', $user) }}" 
-                                        class="btn btn-sm btn-warning">
-                                        <i class="fas fa-edit"></i> Editar
-                                    </a>
-
-                                    <!-- Botón Eliminar -->
-                                    <form action="{{ route('admin.destroy', $user) }}" method="POST" 
-                                        style="display: inline-block;">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-danger" 
-                                            onclick="return confirm('¿Estás seguro de que deseas eliminar este usuario?')">
-                                            <i class="fas fa-trash"></i> Eliminar
-                                        </button>
-                                    </form>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-
+            <div class="card card-outline card-primary">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="pl-4">Usuario</th>
+                                    <th>Email</th>
+                                    <th>Departamento</th>
+                                    <th>Rol</th>
+                                    <th class="text-right pr-4">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($users as $user)
+                                    <tr>
+                                        <td class="pl-4">
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar bg-light rounded-circle mr-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                    <span class="text-primary font-weight-bold">{{ substr($user->name, 0, 1) }}</span>
+                                                </div>
+                                                <div>
+                                                    <div class="font-weight-bold text-dark">{{ $user->name }} {{ $user->surname }}</div>
+                                                    <small class="text-muted">ID: #{{ $user->id }}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="align-middle">{{ $user->email }}</td>
+                                        <td class="align-middle">
+                                            <span class="badge badge-secondary">{{ $user->department }}</span>
+                                        </td>
+                                        <td class="align-middle">
+                                            <span class="badge {{ $user->role === 'admin' ? 'badge-primary' : 'badge-secondary' }}">
+                                                {{ ucfirst($user->role) }}
+                                            </span>
+                                        </td>
+                                        <td class="text-right pr-4 align-middle">
+                                            <a href="{{ route('admin.editUser', $user) }}" class="btn btn-sm btn-warning mr-1" title="Editar">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <form action="{{ route('admin.destroy', $user) }}" method="POST" style="display: inline-block;">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Estás seguro de que deseas eliminar este usuario?')" title="Eliminar">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-</div>
 @endsection
