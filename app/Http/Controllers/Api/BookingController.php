@@ -61,7 +61,7 @@ class BookingController extends Controller
         $validated = $request->validate([
             'resource_id' => 'required|exists:resources,id',
             'title' => 'required|string|max:255',
-            'start' => 'required|date',
+            'start' => 'required|date|after_or_equal:today',
             'end' => 'required|date|after:start',
             'description' => 'nullable|string',
         ]);
@@ -76,6 +76,8 @@ class BookingController extends Controller
             ], 422);
         }
 
+        $resource = Resource::findOrFail($validated['resource_id']);
+
         $booking = Booking::create([
             'user_id' => Auth::id(),
             'resource_id' => $validated['resource_id'],
@@ -85,6 +87,8 @@ class BookingController extends Controller
             'description' => $validated['description'] ?? null,
             'status' => 'confirmed',
         ]);
+
+        $resource->decrement('cantidad');
 
         return response()->json([
             'message' => 'Reserva creada con éxito',
