@@ -63,7 +63,7 @@ return [
     |
     */
 
-    'logo' => 'KAIROS',
+    'logo' => '',
     'logo_img' => 'vendor/adminlte/dist/img/logoKAIROS.jpg',
     'logo_img_class' => 'brand-image img-circle elevation-3',
     'logo_img_xl' => null,

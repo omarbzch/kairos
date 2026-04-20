@@ -70,6 +70,17 @@
     border-radius: 8px;
 }
 
+/* Oculta el nombre del usuario en el menú superior de AdminLTE */
+.navbar-nav .user-menu .d-none.d-md-inline {
+    display: none !important;
+}
+
+/* Ajusta el margen de la imagen para que quede centrada si es necesario */
+.navbar-nav .user-menu .user-image {
+    margin-right: 0 !important;
+    float: none !important;
+}
+
 /* Content Area */
 .content-wrapper {
     background-color: #ffffff !important;

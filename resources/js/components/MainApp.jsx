@@ -221,9 +221,9 @@ const MainApp = () => {
             <div className="flex justify-between items-end">
               <div>
                 <h1 className="text-2xl font-bold text-slate-900">
-                  {currentView === 'dashboard' && t.myCurrentBookings}
-                  {currentView === 'resources' && t.availableResources}
-                  {currentView === 'booking' && `${t.calendar}: ${activeBookingResource?.name || t.viewAll}`}
+                  {currentView === 'dashboard' && 'Mis Reservas Actuales'}
+                  {currentView === 'resources' && 'Recursos Disponibles'}
+                  {currentView === 'booking' && `Calendario: ${activeBookingResource?.name || 'Ver Todos'}`}
                 </h1>
               </div>
               
@@ -232,7 +232,7 @@ const MainApp = () => {
                   onClick={() => handleViewChange('resources')}
                   className="bg-[#1f3a5a] text-white px-6 py-2.5 rounded-xl font-semibold shadow-sm hover:bg-[#162c46] transition-all flex items-center gap-2"
                 >
-                  <PlusCircle size={18} /> {t.newBooking}
+                  <PlusCircle size={18} /> Nueva Reserva
                 </button>
               )}
             </div>
