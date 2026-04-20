@@ -1,9 +1,10 @@
 {
     "version": 2,
+    "framework": "laravel",
     "builds": [
         {
             "src": "api/index.php",
-            "use": "vercel-php@0.7.2"
+            "use": "@vercel/php"
         },
         {
             "src": "public/**",
@@ -39,7 +40,6 @@
     "env": {
         "APP_ENV": "production",
         "APP_DEBUG": "false",
-        "APP_URL": "https://kairos-admin.vercel.app",
-        "APP_KEY": "base64:YOUR_APP_KEY_HERE"
+        "APP_URL": "https://kairos-admin.vercel.app"
     }
 }
