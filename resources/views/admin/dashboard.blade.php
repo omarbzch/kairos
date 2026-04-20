@@ -25,6 +25,9 @@
                     <a href="{{ url('admin/listResources') }}" class="btn btn-primary mx-2">
                         <i class="fas fa-box mr-2"></i> Gestionar Recursos
                     </a>
+                    <a href="{{ route('admin.listBookings') }}" class="btn btn-primary mx-2">
+                        <i class="fas fa-calendar-alt mr-2"></i> Gestionar Reservas
+                    </a>
                 </div>
             </div>
         </div>

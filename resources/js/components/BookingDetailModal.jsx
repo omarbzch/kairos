@@ -51,13 +51,6 @@ const BookingDetailModal = ({ selectedEvent, onClose }) => {
             </div>
           </div>
 
-          {selectedEvent.description && (
-            <div>
-              <h4 className="text-xs font-bold text-slate-400 uppercase mb-2">Notas</h4>
-              <p className="text-sm text-slate-600 italic">"{selectedEvent.description}"</p>
-            </div>
-          )}
-
           <button 
             onClick={onClose}
             className="w-full py-3 bg-slate-800 text-white rounded-xl font-bold hover:bg-slate-900 transition-all"
