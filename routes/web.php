@@ -93,3 +93,17 @@ Route::middleware([
    Route::put('/admin/updateResource/{id}', [resourcesController::class, 'update'])->name('admin.updateResource');
 
 });
+
+// RUTA TEMPORAL PARA MIGRACIONES EN VERCEL
+Route::get('/deploy/migrate', function () {
+    if (env('APP_ENV') !== 'production') {
+        return "Esta ruta solo funciona en producción.";
+    }
+
+    try {
+        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+        return "Migraciones ejecutadas con éxito:<br><pre>" . \Illuminate\Support\Facades\Artisan::output() . "</pre>";
+    } catch (\Exception $e) {
+        return "Error al ejecutar las migraciones: " . $e->getMessage();
+    }
+});
