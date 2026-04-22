@@ -6,31 +6,37 @@ const Notifications = ({ events, resources, currentUser, locale, isUserMenuOpen,
   const [activeToasts, setActiveToasts] = useState([]);
   const [isNotificationMenuOpen, setIsNotificationMenuOpen] = useState(false);
   const [dailyReminderSent, setDailyReminderSent] = useState(false);
+  const [upcomingNotified, setUpcomingNotified] = useState(new Set());
 
   const showToast = (notification) => {
-    setActiveToasts(prev => [...prev, notification]);
+    setActiveToasts(prev => {
+      if (prev.find(t => t.id === notification.id)) return prev;
+      return [...prev, notification];
+    });
     setTimeout(() => {
       setActiveToasts(prev => prev.filter(t => t.id !== notification.id));
-    }, 6000);
+    }, 8000);
   };
 
   useEffect(() => {
     if (events.length === 0 || !currentUser) return;
 
-    const now = new Date();
-    const todayStr = now.toISOString().split('T')[0];
+    const checkNotifications = () => {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      const todayStr = `${year}-${month}-${day}`;
 
-    if (!dailyReminderSent) {
-      const bookingsToday = events.filter(event => {
-        if (Number(event.userId) !== Number(currentUser.id)) return false;
-        return event.start.startsWith(todayStr);
-      });
+      // 1. Resumen diario (se envía una vez al día)
+      if (!dailyReminderSent) {
+        const bookingsToday = events.filter(event => {
+          if (Number(event.userId) !== Number(currentUser.id)) return false;
+          return event.start.startsWith(todayStr);
+        });
 
-      if (bookingsToday.length > 0) {
-        const summaryId = `daily-summary-${todayStr}`;
-        setNotifications(prev => {
-          if (prev.find(n => n.id === summaryId)) return prev;
-
+        if (bookingsToday.length > 0) {
+          const summaryId = `daily-summary-${todayStr}`;
           const bookingsList = bookingsToday.map(b => {
             const time = new Date(b.start).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             const resName = resources.find(r => r.id === String(b.resourceId))?.name || 'Recurso';
@@ -51,13 +57,50 @@ const Notifications = ({ events, resources, currentUser, locale, isUserMenuOpen,
             type: 'summary'
           };
           
+          setNotifications(prev => [newNotif, ...prev]);
           showToast(newNotif);
-          return [newNotif, ...prev];
-        });
-        setDailyReminderSent(true);
+          setDailyReminderSent(true);
+        }
       }
-    }
-  }, [events, currentUser, locale, resources, dailyReminderSent]);
+
+      // 2. Notificaciones de proximidad (15 minutos antes)
+      events.forEach(event => {
+        if (Number(event.userId) !== Number(currentUser.id)) return;
+        
+        const startTime = new Date(event.start);
+        const diffMs = startTime - now;
+        const diffMins = Math.floor(diffMs / 60000);
+
+        if (diffMins > 0 && diffMins <= 15 && !upcomingNotified.has(event.id)) {
+          const notifId = `upcoming-${event.id}`;
+          const resName = resources.find(r => r.id === String(event.resourceId))?.name || 'Recurso';
+          
+          const title = locale === 'es' ? 'Reserva próxima' : 'Upcoming Booking';
+          const msg = locale === 'es'
+            ? `Tu reserva "${event.title}" en ${resName} comienza en ${diffMins} minutos.`
+            : `Your booking "${event.title}" in ${resName} starts in ${diffMins} minutes.`;
+
+          const newNotif = {
+            id: notifId,
+            title: title,
+            message: msg,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            read: false,
+            type: 'upcoming'
+          };
+
+          setNotifications(prev => [newNotif, ...prev]);
+          showToast(newNotif);
+          setUpcomingNotified(prev => new Set(prev).add(event.id));
+        }
+      });
+    };
+
+    checkNotifications();
+    const interval = setInterval(checkNotifications, 60000); // Revisar cada minuto
+
+    return () => clearInterval(interval);
+  }, [events, currentUser, locale, resources, dailyReminderSent, upcomingNotified]);
 
   return (
     <>

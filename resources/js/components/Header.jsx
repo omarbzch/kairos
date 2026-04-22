@@ -20,7 +20,7 @@ const Header = ({
           <button 
             onClick={() => handleViewChange('dashboard')}
             className="p-2 -ml-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-all"
-            title="Volver"
+            title={t.back}
           >
             <ArrowLeft size={20} />
           </button>

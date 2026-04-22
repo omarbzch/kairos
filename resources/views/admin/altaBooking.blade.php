@@ -1,6 +1,6 @@
 @extends('adminlte::page')
 
-@section('title', 'Nueva Reserva')
+@section('title', __('menu.Nueva Reserva'))
 
 @section('adminlte_css')
     <link rel="stylesheet" href="{{ asset('assets/css/panelAdmin.css') }}">
@@ -11,7 +11,7 @@
         <a href="{{ route('admin.listBookings') }}" class="btn btn-link text-muted mr-3">
             <i class="fas fa-arrow-left"></i>
         </a>
-        <h1 class="m-0 text-dark">Nueva Reserva</h1>
+        <h1 class="m-0 text-dark">{{ __('menu.Nueva Reserva') }}</h1>
     </div>
 @endsection
 
@@ -22,13 +22,13 @@
         <div class="col-md-8">
             <div class="card card-outline card-primary">
                 <div class="card-header">
-                    <h3 class="card-title">Detalles de la Reserva</h3>
+                    <h3 class="card-title">{{ __('menu.Detalles de la Reserva') }}</h3>
                 </div>
 
                 <div class="card-body">
                     @if ($errors->any())
                         <div class="alert alert-danger border-0 shadow-sm mb-4">
-                            <i class="fas fa-exclamation-circle mr-2"></i> Por favor, corrige los errores:
+                            <i class="fas fa-exclamation-circle mr-2"></i> {{ __('menu.Por favor, corrige los errores:') }}
                             <ul class="mb-0 mt-2">
                                 @foreach ($errors->all() as $error)
                                     <li>{{ $error }}</li>
@@ -47,8 +47,8 @@
                         @csrf
                         
                         <div class="form-group mb-4">
-                            <label class="text-muted small font-weight-bold uppercase">Título</label>
-                            <input type="text" name="title" id="title" class="form-control form-control-lg bg-light border-0 @error('title') is-invalid @enderror" value="{{ old('title') }}" placeholder="Título de la reserva">
+                            <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Título') }}</label>
+                            <input type="text" name="title" id="title" class="form-control form-control-lg bg-light border-0 @error('title') is-invalid @enderror" value="{{ old('title') }}" placeholder="{{ __('menu.Título') }}">
                             @error('title')
                                 <small class="text-danger d-block mt-2">{{ $message }}</small>
                             @enderror
@@ -57,9 +57,9 @@
                         <div class="row mb-4">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="text-muted small font-weight-bold uppercase">Usuario</label>
+                                    <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Usuario') }}</label>
                                     <select name="user_id" id="user_id" class="form-control form-control-lg bg-light border-0 @error('user_id') is-invalid @enderror">
-                                        <option value="">Selecciona un usuario</option>
+                                        <option value="">{{ __('menu.Selecciona un usuario') }}</option>
                                         @foreach($users as $user)
                                             <option value="{{ $user->id }}" {{ old('user_id') == $user->id ? 'selected' : '' }}>
                                                 {{ $user->name }} {{ $user->surname }}
@@ -73,12 +73,12 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="text-muted small font-weight-bold uppercase">Recurso</label>
+                                    <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Recurso') }}</label>
                                     <select name="resource_id" id="resource_id" class="form-control form-control-lg bg-light border-0 @error('resource_id') is-invalid @enderror">
-                                        <option value="">Selecciona un recurso</option>
+                                        <option value="">{{ __('menu.Selecciona un recurso') }}</option>
                                         @foreach($resources as $resource)
                                             <option value="{{ $resource->id }}" {{ old('resource_id') == $resource->id ? 'selected' : '' }}>
-                                                {{ $resource->nombreRecurso }} ({{ $resource->tipoRecurso }})
+                                                {{ $resource->nombreRecurso }} ({{ __('menu.' . $resource->tipoRecurso) }})
                                             </option>
                                         @endforeach
                                     </select>
@@ -92,7 +92,7 @@
                         <div class="row mb-4">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="text-muted small font-weight-bold uppercase">Fecha</label>
+                                    <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Fecha') }}</label>
                                     <input type="date" name="date" id="date" class="form-control @error('date') is-invalid @enderror" value="{{ old('date', date('Y-m-d')) }}">
                                     @error('date')
                                         <small class="text-danger d-block mt-2">{{ $message }}</small>
@@ -101,7 +101,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="text-muted small font-weight-bold uppercase">Cantidad</label>
+                                    <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Cantidad') }}</label>
                                     <input type="number" name="quantity" id="quantity" class="form-control form-control-lg bg-light border-0 @error('quantity') is-invalid @enderror" value="{{ old('quantity', 1) }}" min="1">
                                     @error('quantity')
                                         <small class="text-danger d-block mt-2">{{ $message }}</small>
@@ -113,7 +113,7 @@
                         <div class="row mb-4">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="text-muted small font-weight-bold uppercase">Hora de Inicio</label>
+                                    <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Hora de Inicio') }}</label>
                                     <div class="d-flex align-items-center bg-light rounded px-2">
                                         <select name="start_hour" id="start_hour" class="form-control form-control-lg bg-transparent border-0 font-weight-bold">
                                             @for ($h = 8; $h <= 21; $h++)
@@ -134,7 +134,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="text-muted small font-weight-bold uppercase">Hora de Fin</label>
+                                    <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Hora de Fin') }}</label>
                                     <div class="d-flex align-items-center bg-light rounded px-2">
                                         <select name="end_hour" id="end_hour" class="form-control form-control-lg bg-transparent border-0 font-weight-bold">
                                             @for ($h = 8; $h <= 21; $h++)
@@ -158,9 +158,9 @@
                         </div>
 
                         <div class="mt-5 d-flex justify-content-end">
-                            <a href="{{ route('admin.listBookings') }}" class="btn btn-link text-muted mr-3">Cancelar</a>
+                            <a href="{{ route('admin.listBookings') }}" class="btn btn-link text-muted mr-3">{{ __('menu.Cancelar') }}</a>
                             <button type="submit" class="btn btn-primary px-4">
-                                <i class="fas fa-save mr-2"></i> Crear Reserva
+                                <i class="fas fa-save mr-2"></i> {{ __('menu.Crear Reserva') }}
                             </button>
                         </div>
                     </form>
@@ -173,7 +173,6 @@
 @section('js')
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Lógica para combinar horas y minutos
             const form = document.querySelector('form');
             const startHour = document.getElementById('start_hour');
             const startMinute = document.getElementById('start_minute');
@@ -188,7 +187,6 @@
             }
 
             form.addEventListener('submit', updateTimes);
-            updateTimes(); // Inicializar valores
         });
     </script>
 @endsection

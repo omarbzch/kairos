@@ -41,6 +41,14 @@ Route::middleware([
         }
         return response()->json(['success' => true]);
     })->name('set-locale');
+
+    // Nueva ruta para el cambio de idioma desde AdminLTE
+    Route::get('/lang/{locale}', function ($locale) {
+        if (in_array($locale, ['en', 'es'])) {
+            session(['locale' => $locale]);
+        }
+        return redirect()->back();
+    });
 });
 
 Route::middleware([

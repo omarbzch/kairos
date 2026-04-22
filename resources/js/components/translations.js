@@ -53,7 +53,8 @@ export const translations = {
       errorOverlapResource: 'No hay suficientes unidades disponibles para el horario seleccionado.',
     },
     bookingSuccess: 'Reserva realizada con éxito',
-    bookingUpdateSuccess: 'Reserva actualizada correctamente.'
+    bookingUpdateSuccess: 'Reserva actualizada correctamente.',
+    back: 'Volver'
   },
   en: {
     myBookings: 'My Bookings',
@@ -109,6 +110,7 @@ export const translations = {
       errorOverlapResource: 'There are not enough units available for the selected time.',
     },
     bookingSuccess: 'Booking created successfully',
-    bookingUpdateSuccess: 'Booking updated successfully.'
+    bookingUpdateSuccess: 'Booking updated successfully.',
+    back: 'Back'
   }
 };

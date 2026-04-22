@@ -1,6 +1,6 @@
 @extends('adminlte::page')
 
-@section('title', 'Editar Recurso')
+@section('title', __('menu.Editar Recurso'))
 
 @section('adminlte_css')
     <link rel="stylesheet" href="{{ asset('assets/css/panelAdmin.css') }}">
@@ -11,7 +11,7 @@
         <a href="{{ url('admin/listResources') }}" class="btn btn-link text-muted mr-3">
             <i class="fas fa-arrow-left"></i>
         </a>
-        <h1 class="m-0 text-dark">Editar Recurso</h1>
+        <h1 class="m-0 text-dark">{{ __('menu.Editar Recurso') }}</h1>
     </div>
 @endsection
 
@@ -21,14 +21,14 @@
         <div class="col-md-8">
             <div class="card card-outline card-primary">
                 <div class="card-header">
-                    <h3 class="card-title">Modificar Detalles</h3>
+                    <h3 class="card-title">{{ __('menu.Modificar Detalles') }}</h3>
                 </div>
 
                 <div class="card-body">
                     {{-- Mensajes de error --}}
                     @if ($errors->any())
                         <div class="alert alert-danger border-0 shadow-sm mb-4">
-                            <i class="fas fa-exclamation-circle mr-2"></i> Por favor, corrige los errores.
+                            <i class="fas fa-exclamation-circle mr-2"></i> {{ __('menu.Por favor, corrige los errores.') }}
                         </div>
                     @endif
 
@@ -44,33 +44,33 @@
                         @method('PUT')
 
                         <div class="form-group">
-                            <label class="text-muted small font-weight-bold uppercase">Nombre del Recurso</label>
+                            <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Nombre del Recurso') }}</label>
                             <input type="text" name="nombreRecurso" class="form-control form-control-lg bg-light border-0" value="{{ old('nombreRecurso', $resource->nombreRecurso) }}" required>
                         </div>
 
                         <div class="row mt-3">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="text-muted small font-weight-bold uppercase">Tipo de Recurso</label>
+                                    <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Tipo de Recurso') }}</label>
                                     <select name="tipoRecurso" class="form-control form-control-lg bg-light border-0">
-                                        <option value="Aula" {{ old('tipoRecurso', $resource->tipoRecurso) == 'Aula' ? 'selected' : '' }}>Aula</option>
-                                        <option value="Portatiles" {{ old('tipoRecurso', $resource->tipoRecurso) == 'Portatiles' ? 'selected' : '' }}>Portátiles</option>
-                                        <option value="RealidadVirtual" {{ old('tipoRecurso', $resource->tipoRecurso) == 'RealidadVirtual' ? 'selected' : '' }}>Realidad Virtual</option>
+                                        <option value="Aula" {{ old('tipoRecurso', $resource->tipoRecurso) == 'Aula' ? 'selected' : '' }}>{{ __('menu.Aula') }}</option>
+                                        <option value="Portatiles" {{ old('tipoRecurso', $resource->tipoRecurso) == 'Portatiles' ? 'selected' : '' }}>{{ __('menu.Portátiles') }}</option>
+                                        <option value="RealidadVirtual" {{ old('tipoRecurso', $resource->tipoRecurso) == 'RealidadVirtual' ? 'selected' : '' }}>{{ __('menu.Realidad Virtual') }}</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="text-muted small font-weight-bold uppercase">Cantidad Disponible</label>
+                                    <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Cantidad Disponible') }}</label>
                                     <input type="number" name="cantidad" class="form-control form-control-lg bg-light border-0" value="{{ old('cantidad', $resource->cantidad) }}" required min="0">
                                 </div>
                             </div>
                         </div>
 
                         <div class="mt-5 d-flex justify-content-end">
-                            <a href="{{ url('admin/listResources') }}" class="btn btn-link text-muted mr-3">Cancelar</a>
+                            <a href="{{ url('admin/listResources') }}" class="btn btn-link text-muted mr-3">{{ __('menu.Cancelar') }}</a>
                             <button type="submit" class="btn btn-primary px-4">
-                                <i class="fas fa-save mr-2"></i> Guardar Cambios
+                                <i class="fas fa-save mr-2"></i> {{ __('menu.Guardar Cambios') }}
                             </button>
                         </div>
                     </form>

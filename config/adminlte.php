@@ -326,6 +326,23 @@ return [
             'url' => 'admin/listBookings',
             'icon' => 'fas fa-calendar-alt',
         ],
+
+        // Idioma (Derecha)
+        [
+            'text' => '',
+            'topnav_right' => true,
+            'icon' => 'fas fa-language',
+            'submenu' => [
+                [
+                    'text' => 'Español',
+                    'url'  => 'lang/es',
+                ],
+                [
+                    'text' => 'English',
+                    'url'  => 'lang/en',
+                ],
+            ],
+        ],
         
     ],
 
