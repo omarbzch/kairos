@@ -253,9 +253,9 @@ const MainApp = () => {
             <div className="flex justify-between items-end">
               <div>
                 <h1 className="text-2xl font-bold text-slate-900">
-                  {currentView === 'dashboard' && 'Mis Reservas Actuales'}
-                  {currentView === 'resources' && 'Recursos Disponibles'}
-                  {currentView === 'booking' && `Calendario: ${activeBookingResource?.name || 'Ver Todos'}`}
+                  {currentView === 'dashboard' && t.myCurrentBookings}
+                  {currentView === 'resources' && t.availableResources}
+                  {currentView === 'booking' && `${t.calendar}: ${activeBookingResource?.name || t.viewAll}`}
                 </h1>
               </div>
               
@@ -264,7 +264,7 @@ const MainApp = () => {
                   onClick={() => handleViewChange('resources')}
                   className="bg-[#1f3a5a] text-white px-6 py-2.5 rounded-xl font-semibold shadow-sm hover:bg-[#162c46] transition-all flex items-center gap-2"
                 >
-                  <PlusCircle size={18} /> Nueva Reserva
+                  <PlusCircle size={18} /> {t.newBooking}
                 </button>
               )}
             </div>
@@ -275,8 +275,8 @@ const MainApp = () => {
                   <div className="p-4 bg-slate-50 rounded-full text-slate-400 mb-4">
                     <Info size={48} />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-800 mb-2">No hay recursos disponibles</h3>
-                  <p className="text-slate-500 max-w-sm mx-auto mb-6">Parece que no hay recursos registrados en el sistema.</p>
+                  <h3 className="text-lg font-bold text-slate-800 mb-2">{t.noResources}</h3>
+                  <p className="text-slate-500 max-w-sm mx-auto mb-6">{t.noResourcesDescription}</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -284,6 +284,7 @@ const MainApp = () => {
                     <ResourceCard 
                       key={res.id} 
                       resource={res} 
+                      t={t}
                       onViewCalendar={(id) => {
                         setBookingResourceId(String(id));
                         handleViewChange('booking');
@@ -312,6 +313,8 @@ const MainApp = () => {
       <BookingDetailModal 
         selectedEvent={selectedEvent}
         onClose={() => setSelectedEvent(null)}
+        t={t}
+        locale={locale}
       />
 
       <BookingFormModal 
@@ -323,6 +326,7 @@ const MainApp = () => {
         resources={resources}
         setBookingResourceId={setBookingResourceId}
         error={modalError}
+        t={t}
       />
 
       <style dangerouslySetInnerHTML={{ __html: `

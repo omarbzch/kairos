@@ -30,7 +30,19 @@ export const translations = {
     day: 'Día',
     language: 'Idioma',
     spanish: 'Español',
-    english: 'Inglés'
+    english: 'Inglés',
+    title: 'Título',
+    resourceAndQuantity: 'Recurso y Cantidad',
+    date: 'Día',
+    startTime: 'Hora Inicio',
+    endTime: 'Hora Fin',
+    cancel: 'Cancelar',
+    confirm: 'Confirmar',
+    unit: 'ud.',
+    details: 'Detalles',
+    reservedBy: 'Reservado por',
+    quantity: 'Cantidad',
+    close: 'Cerrar'
   },
   en: {
     myBookings: 'My Bookings',
@@ -63,6 +75,18 @@ export const translations = {
     day: 'Day',
     language: 'Language',
     spanish: 'Spanish',
-    english: 'English'
+    english: 'English',
+    title: 'Title',
+    resourceAndQuantity: 'Resource and Quantity',
+    date: 'Date',
+    startTime: 'Start Time',
+    endTime: 'End Time',
+    cancel: 'Cancel',
+    confirm: 'Confirm',
+    unit: 'unit',
+    details: 'Details',
+    reservedBy: 'Reserved by',
+    quantity: 'Quantity',
+    close: 'Close'
   }
 };
