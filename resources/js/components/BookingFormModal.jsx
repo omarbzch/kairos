@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, AlertCircle } from 'lucide-react';
+import CustomTimePicker from './CustomTimePicker';
 
 const BookingFormModal = ({ 
   isOpen, 
@@ -10,14 +11,15 @@ const BookingFormModal = ({
   resources, 
   setBookingResourceId,
   error,
+  locale,
   t
 }) => {
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+      <div className="bg-white w-full max-w-lg rounded-2xl shadow-2xl animate-in zoom-in-95 duration-200">
+        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50 rounded-t-2xl">
           <h2 className="text-xl font-bold text-slate-800">{t.newBooking}</h2>
           <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-200 rounded-full transition-all">
             <X size={20} />
@@ -92,33 +94,35 @@ const BookingFormModal = ({
                   const endTime = newBooking.end.split('T')[1];
                   setNewBooking({...newBooking, start: `${newDate}T${startTime}`, end: `${newDate}T${endTime}`});
                 }}
-                className="w-full px-4 py-2.5 bg-slate-100 border-transparent focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 rounded-xl transition-all outline-none text-sm text-slate-700"
+                className="w-full px-4 py-2.5 bg-slate-100 border-transparent focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 rounded-xl transition-all outline-none text-sm text-slate-700 font-bold"
                 required
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">{t.startTime}</label>
-              <input 
-                type="time" 
-                value={newBooking.start.split('T')[1]}
-                onChange={(e) => setNewBooking({...newBooking, start: `${newBooking.start.split('T')[0]}T${e.target.value}`})}
-                className="w-full px-4 py-2.5 bg-slate-100 border-transparent focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 rounded-xl transition-all outline-none text-sm text-slate-700"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">{t.endTime}</label>
-              <input 
-                type="time" 
-                value={newBooking.end.split('T')[1]}
-                onChange={(e) => setNewBooking({...newBooking, end: `${newBooking.end.split('T')[0]}T${e.target.value}`})}
-                className="w-full px-4 py-2.5 bg-slate-100 border-transparent focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 rounded-xl transition-all outline-none text-sm text-slate-700"
-                required
-              />
-            </div>
+            <CustomTimePicker
+              label={t.startTime}
+              value={newBooking.start.split('T')[1]}
+              onChange={(timeStr) => {
+                setNewBooking({
+                  ...newBooking, 
+                  start: `${newBooking.start.split('T')[0]}T${timeStr}`
+                });
+              }}
+              placeholder="00:00"
+            />
+            <CustomTimePicker
+              label={t.endTime}
+              value={newBooking.end.split('T')[1]}
+              onChange={(timeStr) => {
+                setNewBooking({
+                  ...newBooking, 
+                  end: `${newBooking.end.split('T')[0]}T${timeStr}`
+                });
+              }}
+              placeholder="00:00"
+            />
           </div>
 
           <div className="flex gap-3 pt-2">
