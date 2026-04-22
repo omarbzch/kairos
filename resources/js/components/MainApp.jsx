@@ -26,7 +26,6 @@ const MainApp = () => {
     quantity: 1,
     start: '',
     end: '',
-    description: ''
   });
 
   const [selectedEvent, setSelectedEvent] = useState(null);
@@ -116,7 +115,6 @@ const MainApp = () => {
       quantity: 1,
       start: formatLocal(now),
       end: formatLocal(later),
-      description: ''
     });
     setIsModalOpen(true);
   };
@@ -167,14 +165,13 @@ const MainApp = () => {
         userId: response.data.booking.user_id,
         userName: response.data.booking.user.name + ' ' + response.data.booking.user.surname,
         userDepartment: response.data.booking.user.department,
-        description: response.data.booking.description,
         backgroundColor: getResourceColorById(response.data.booking.resource_id),
         borderColor: getResourceColorById(response.data.booking.resource_id),
       };
 
       setBookings(prev => [...prev, bookingData]);
       setIsModalOpen(false);
-      setNewBooking({ title: '', resource_id: '', quantity: 1, start: '', end: '', description: '' });
+      setNewBooking({ title: '', resource_id: '', quantity: 1, start: '', end: '' });
       setNotification({ message: 'Reserva realizada con éxito', type: 'success' });
     } catch (error) {
       console.error('Error creando reserva:', error);

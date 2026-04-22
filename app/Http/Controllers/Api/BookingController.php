@@ -44,12 +44,11 @@ class BookingController extends Controller
                 'resourceId' => (string) $booking->resource_id,
                 'title' => $booking->title,
                 'quantity' => $booking->quantity,
-                'start' => $booking->start->toIso8601String(),
-                'end' => $booking->end->toIso8601String(),
+                'start' => $booking->start->format('Y-m-d H:i:s'),
+                'end' => $booking->end->format('Y-m-d H:i:s'),
                 'userId' => $booking->user_id,
                 'userName' => $booking->user->name . ' ' . $booking->user->surname,
                 'userDepartment' => $booking->user->department,
-                'description' => $booking->description,
                 'backgroundColor' => $this->getResourceColor($booking->resource->tipoRecurso),
                 'borderColor' => $this->getResourceColor($booking->resource->tipoRecurso),
             ];
@@ -66,7 +65,6 @@ class BookingController extends Controller
             'quantity' => 'required|integer|min:1',
             'start' => 'required|date|after_or_equal:today',
             'end' => 'required|date|after:start',
-            'description' => 'nullable|string',
         ]);
 
         $startDate = \Carbon\Carbon::parse($validated['start']);
@@ -116,7 +114,6 @@ class BookingController extends Controller
             'quantity' => $requestedQuantity,
             'start' => $validated['start'],
             'end' => $validated['end'],
-            'description' => $validated['description'] ?? null,
             'status' => 'confirmed',
         ]);
 
