@@ -75,4 +75,9 @@ return [
     'Realidad Virtual' => 'Realidad Virtual',
     'RealidadVirtual' => 'Realidad Virtual',
     'Modificar Detalles' => 'Modificar Detalles',
+    'Cerrar sesión' => 'Cerrar sesión',
+    'Idioma' => 'Idioma',
+    'Tema' => 'Tema',
+    'Claro' => 'Claro',
+    'Oscuro' => 'Oscuro',
 ];

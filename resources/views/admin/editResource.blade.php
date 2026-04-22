@@ -27,15 +27,17 @@
                 <div class="card-body">
                     {{-- Mensajes de error --}}
                     @if ($errors->any())
-                        <div class="alert alert-danger border-0 shadow-sm mb-4">
-                            <i class="fas fa-exclamation-circle mr-2"></i> {{ __('menu.Por favor, corrige los errores.') }}
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle"></i> 
+                            <span>{{ __('menu.Por favor, corrige los errores.') }}</span>
                         </div>
                     @endif
 
                     {{-- Mensajes de éxito --}}
                     @if (session('success'))
-                        <div class="alert alert-success border-0 shadow-sm mb-4">
-                            <i class="fas fa-check-circle mr-2"></i> {{ session('success') }}
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i>
+                            <span>{{ session('success') }}</span>
                         </div>
                     @endif
 
@@ -44,15 +46,15 @@
                         @method('PUT')
 
                         <div class="form-group">
-                            <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Nombre del Recurso') }}</label>
-                            <input type="text" name="nombreRecurso" class="form-control form-control-lg bg-light border-0" value="{{ old('nombreRecurso', $resource->nombreRecurso) }}" required>
+                            <label>{{ __('menu.Nombre del Recurso') }}</label>
+                            <input type="text" name="nombreRecurso" class="form-control" value="{{ old('nombreRecurso', $resource->nombreRecurso) }}" required>
                         </div>
 
                         <div class="row mt-3">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Tipo de Recurso') }}</label>
-                                    <select name="tipoRecurso" class="form-control form-control-lg bg-light border-0">
+                                    <label>{{ __('menu.Tipo de Recurso') }}</label>
+                                    <select name="tipoRecurso" class="form-control">
                                         <option value="Aula" {{ old('tipoRecurso', $resource->tipoRecurso) == 'Aula' ? 'selected' : '' }}>{{ __('menu.Aula') }}</option>
                                         <option value="Portatiles" {{ old('tipoRecurso', $resource->tipoRecurso) == 'Portatiles' ? 'selected' : '' }}>{{ __('menu.Portátiles') }}</option>
                                         <option value="RealidadVirtual" {{ old('tipoRecurso', $resource->tipoRecurso) == 'RealidadVirtual' ? 'selected' : '' }}>{{ __('menu.Realidad Virtual') }}</option>
@@ -61,14 +63,14 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Cantidad Disponible') }}</label>
-                                    <input type="number" name="cantidad" class="form-control form-control-lg bg-light border-0" value="{{ old('cantidad', $resource->cantidad) }}" required min="0">
+                                    <label>{{ __('menu.Cantidad Disponible') }}</label>
+                                    <input type="number" name="cantidad" class="form-control" value="{{ old('cantidad', $resource->cantidad) }}" required min="0">
                                 </div>
                             </div>
                         </div>
 
-                        <div class="mt-5 d-flex justify-content-end">
-                            <a href="{{ url('admin/listResources') }}" class="btn btn-link text-muted mr-3">{{ __('menu.Cancelar') }}</a>
+                        <div class="mt-5 d-flex justify-content-end gap-3">
+                            <a href="{{ url('admin/listResources') }}" class="btn btn-secondary px-4 mr-2">{{ __('menu.Cancelar') }}</a>
                             <button type="submit" class="btn btn-primary px-4">
                                 <i class="fas fa-save mr-2"></i> {{ __('menu.Guardar Cambios') }}
                             </button>

@@ -26,19 +26,23 @@
 
                 <div class="card-body">
                     @if ($errors->any())
-                        <div class="alert alert-danger border-0 shadow-sm mb-4">
-                            <i class="fas fa-exclamation-circle mr-2"></i> {{ __('menu.Por favor, corrige los errores:') }}
-                            <ul class="mb-0 mt-2">
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle"></i> 
+                            <div>
+                                <strong>{{ __('menu.Por favor, corrige los errores:') }}</strong>
+                                <ul>
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
                         </div>
                     @endif
 
                     @if (session('success'))
-                        <div class="alert alert-success border-0 shadow-sm mb-4">
-                            <i class="fas fa-check-circle mr-2"></i> {{ session('success') }}
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i>
+                            <span>{{ session('success') }}</span>
                         </div>
                     @endif
 
@@ -48,8 +52,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Nombre') }}</label>
-                                    <input type="text" name="name" class="form-control form-control-lg bg-light border-0" value="{{ old('name') }}" required placeholder="{{ __('menu.Ej: Juan') }}">
+                                    <label>{{ __('menu.Nombre') }}</label>
+                                    <input type="text" name="name" class="form-control" value="{{ old('name') }}" required placeholder="{{ __('menu.Ej: Juan') }}">
                                     @error('name')
                                         <small class="text-danger d-block mt-2">{{ $message }}</small>
                                     @enderror
@@ -57,8 +61,8 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Apellidos') }}</label>
-                                    <input type="text" name="surname" class="form-control form-control-lg bg-light border-0" value="{{ old('surname') }}" required placeholder="{{ __('menu.Ej: Pérez García') }}">
+                                    <label>{{ __('menu.Apellidos') }}</label>
+                                    <input type="text" name="surname" class="form-control" value="{{ old('surname') }}" required placeholder="{{ __('menu.Ej: Pérez García') }}">
                                     @error('surname')
                                         <small class="text-danger d-block mt-2">{{ $message }}</small>
                                     @enderror
@@ -67,8 +71,8 @@
                         </div>
 
                         <div class="form-group mt-3">
-                            <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Correo Electrónico') }}</label>
-                            <input type="email" name="email" class="form-control form-control-lg bg-light border-0" value="{{ old('email') }}" required placeholder="{{ __('menu.usuario@ejemplo.com') }}">
+                            <label>{{ __('menu.Correo Electrónico') }}</label>
+                            <input type="email" name="email" class="form-control" value="{{ old('email') }}" required placeholder="{{ __('menu.usuario@ejemplo.com') }}">
                             @error('email')
                                 <small class="text-danger d-block mt-2">{{ $message }}</small>
                             @enderror
@@ -77,8 +81,8 @@
                         <div class="row mt-3">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Departamento') }}</label>
-                                    <select name="department" class="form-control form-control-lg bg-light border-0">
+                                    <label>{{ __('menu.Departamento') }}</label>
+                                    <select name="department" class="form-control">
                                         <option value="DSW" {{ old('department') == 'DSW' ? 'selected' : '' }}>{{ __('menu.DSW') }}</option>
                                         <option value="DEW" {{ old('department') == 'DEW' ? 'selected' : '' }}>{{ __('menu.DEW') }}</option>
                                     </select>
@@ -89,8 +93,8 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Rol de Usuario') }}</label>
-                                    <select name="role" class="form-control form-control-lg bg-light border-0">
+                                    <label>{{ __('menu.Rol de Usuario') }}</label>
+                                    <select name="role" class="form-control">
                                         <option value="usuario" {{ old('role') == 'usuario' ? 'selected' : '' }}>{{ __('menu.Usuario Estándar') }}</option>
                                         <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>{{ __('menu.Administrador') }}</option>
                                     </select>
@@ -101,8 +105,8 @@
                             </div>
                         </div>
 
-                        <div class="mt-5 d-flex justify-content-end">
-                            <a href="{{ url('admin/listUser') }}" class="btn btn-link text-muted mr-3">{{ __('menu.Cancelar') }}</a>
+                        <div class="mt-5 d-flex justify-content-end gap-3">
+                            <a href="{{ url('admin/listUser') }}" class="btn btn-secondary px-4 mr-2">{{ __('menu.Cancelar') }}</a>
                             <button type="submit" class="btn btn-primary px-4">
                                 <i class="fas fa-save mr-2"></i> {{ __('menu.Crear Usuario') }}
                             </button>
