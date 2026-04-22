@@ -24,15 +24,17 @@
         <div class="col-12">
             {{-- Mensajes de Éxito --}}
             @if (session('success'))
-                <div class="alert alert-success border-0 shadow-sm mb-4" role="alert">
-                    <i class="fas fa-check-circle mr-2"></i> {{ session('success') }}
+                <div class="alert alert-success" role="alert">
+                    <i class="fas fa-check-circle"></i> 
+                    <span>{{ session('success') }}</span>
                 </div>
             @endif
 
             {{-- Mensajes de Error --}}
             @if (session('error'))
-                <div class="alert alert-danger border-0 shadow-sm mb-4" role="alert">
-                    <i class="fas fa-exclamation-triangle mr-2"></i> {{ session('error') }}
+                <div class="alert alert-danger" role="alert">
+                    <i class="fas fa-exclamation-circle"></i> 
+                    <span>{{ session('error') }}</span>
                 </div>
             @endif
 
@@ -79,7 +81,7 @@
                                             <form action="{{ route('admin.destroy', $user) }}" method="POST" style="display: inline-block;">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('{{ __(`menu.¿Estás seguro de que deseas eliminar este usuario?`) }}')" title="{{ __('menu.Eliminar') }}">
+                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('{{ __('menu.¿Estás seguro de que deseas eliminar este usuario?') }}')" title="{{ __('menu.Eliminar') }}">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
                                             </form>

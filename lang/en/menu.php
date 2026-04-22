@@ -75,4 +75,6 @@ return [
     'Realidad Virtual' => 'Virtual Reality',
     'RealidadVirtual' => 'Virtual Reality',
     'Modificar Detalles' => 'Modify Details',
+    'Cerrar sesión' => 'Logout',
+    'Idioma' => 'Language',
 ];
