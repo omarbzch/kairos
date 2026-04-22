@@ -70,6 +70,17 @@ class BookingController extends Controller
         $startDate = \Carbon\Carbon::parse($validated['start']);
         $endDate = \Carbon\Carbon::parse($validated['end']);
 
+        // Validar rango de horas (08:00 - 21:00)
+        $startHour = (int) $startDate->format('H');
+        $endHour = (int) $endDate->format('H');
+        $endMinute = (int) $endDate->format('i');
+
+        if ($startHour < 8 || $endHour > 21 || ($endHour == 21 && $endMinute > 0)) {
+            return response()->json([
+                'message' => 'El horario de reserva permitido es de 08:00 a 21:00.'
+            ], 422);
+        }
+
         // Validar que sea el mismo día
         if (!$startDate->copy()->startOfDay()->equalTo($endDate->copy()->startOfDay())) {
             return response()->json([
