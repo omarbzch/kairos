@@ -305,6 +305,7 @@ const MainApp = () => {
                 selectable={currentView === 'booking'}
                 onSelect={handleSelect}
                 onEventClick={handleEventClick}
+                locale={locale}
               />
             )}
           </div>

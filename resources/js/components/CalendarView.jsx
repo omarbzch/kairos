@@ -4,7 +4,7 @@ import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
 
-const CalendarView = ({ events, selectable, onSelect, onEventClick }) => {
+const CalendarView = ({ events, selectable, onSelect, onEventClick, locale }) => {
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-slate-200 flex-1 flex flex-col p-6 calendar-container">
       <FullCalendar
@@ -15,12 +15,17 @@ const CalendarView = ({ events, selectable, onSelect, onEventClick }) => {
           center: 'title',
           right: 'dayGridMonth,timeGridWeek,timeGridDay'
         }}
-        locale="es"
-        buttonText={{
+        locale={locale}
+        buttonText={locale === 'es' ? {
           today: 'Hoy',
           month: 'Mes',
           week: 'Semana',
           day: 'Día'
+        } : {
+          today: 'Today',
+          month: 'Month',
+          week: 'Week',
+          day: 'Day'
         }}
         allDaySlot={false}
         slotMinTime="08:00:00"
