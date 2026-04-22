@@ -8,7 +8,7 @@ export const translations = {
     selectResource: 'Seleccionar Recurso',
     viewAll: 'Ver Todos',
     logout: 'Cerrar Sesión',
-    searchPlaceholder: 'Buscar recursos o eventos...',
+    searchPlaceholder: 'Buscar recursos...',
     myCurrentBookings: 'Mis Reservas Actuales',
     availableResources: 'Recursos Disponibles',
     calendar: 'Calendario',
@@ -42,7 +42,18 @@ export const translations = {
     details: 'Detalles',
     reservedBy: 'Reservado por',
     quantity: 'Cantidad',
-    close: 'Cerrar'
+    close: 'Cerrar',
+    validation: {
+      errorSameDay: 'Las reservas deben realizarse para el mismo día. No se permiten reservas que abarquen múltiples días.',
+      errorPastDate: 'No puedes realizar una reserva para una fecha anterior a hoy.',
+      errorPastTime: 'No puedes realizar una reserva para una hora que ya ha pasado.',
+      errorTimeRange: 'El horario de reserva permitido es de 08:00 a 21:00.',
+      errorCapacity: 'La cantidad solicitada supera la capacidad total del recurso.',
+      errorOverlapRoom: 'Este aula ya está reservada para el horario seleccionado.',
+      errorOverlapResource: 'No hay suficientes unidades disponibles para el horario seleccionado.',
+    },
+    bookingSuccess: 'Reserva realizada con éxito',
+    bookingUpdateSuccess: 'Reserva actualizada correctamente.'
   },
   en: {
     myBookings: 'My Bookings',
@@ -53,7 +64,7 @@ export const translations = {
     selectResource: 'Select Resource',
     viewAll: 'View All',
     logout: 'Logout',
-    searchPlaceholder: 'Search resources or events...',
+    searchPlaceholder: 'Search resources...',
     myCurrentBookings: 'My Current Bookings',
     availableResources: 'Available Resources',
     calendar: 'Calendar',
@@ -87,6 +98,17 @@ export const translations = {
     details: 'Details',
     reservedBy: 'Reserved by',
     quantity: 'Quantity',
-    close: 'Close'
+    close: 'Close',
+    validation: {
+      errorSameDay: 'Bookings must be made for the same day. Multi-day bookings are not allowed.',
+      errorPastDate: 'You cannot make a booking for a date in the past.',
+      errorPastTime: 'You cannot make a booking for a time that has already passed.',
+      errorTimeRange: 'The allowed booking hours are from 08:00 to 21:00.',
+      errorCapacity: 'The requested quantity exceeds the total capacity of the resource.',
+      errorOverlapRoom: 'This room is already booked for the selected time.',
+      errorOverlapResource: 'There are not enough units available for the selected time.',
+    },
+    bookingSuccess: 'Booking created successfully',
+    bookingUpdateSuccess: 'Booking updated successfully.'
   }
 };

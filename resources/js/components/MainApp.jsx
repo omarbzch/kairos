@@ -12,6 +12,9 @@ import Notification from './Notification';
 import Notifications from './Notifications';
 import LanguageSelector from './LanguageSelector';
 import { translations } from './translations';
+import 'flatpickr/dist/flatpickr.min.css';
+import { Spanish } from 'flatpickr/dist/l10n/es.js';
+import flatpickr from 'flatpickr';
 
 const MainApp = () => {
   const [currentView, setCurrentView] = useState('dashboard');
@@ -36,6 +39,7 @@ const MainApp = () => {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [notification, setNotification] = useState({ message: '', type: 'success' });
   const [modalError, setModalError] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const t = translations[locale];
 
@@ -90,6 +94,7 @@ const MainApp = () => {
   const handleViewChange = (view) => {
     if (view === currentView) return;
     setIsLoading(true);
+    setSearchQuery('');
     setTimeout(() => {
       setCurrentView(view);
       setIsLoading(false);
@@ -152,9 +157,42 @@ const MainApp = () => {
     
     const startDate = newBooking.start.split('T')[0];
     const endDate = newBooking.end.split('T')[0];
+    const startTime = newBooking.start.split('T')[1];
+    const endTime = newBooking.end.split('T')[1];
     
+    // 1. Validar que sea el mismo día
     if (startDate !== endDate) {
-      setModalError('Las reservas deben realizarse para el mismo día. No se permiten reservas que abarquen múltiples días.');
+      setModalError(t.validation.errorSameDay);
+      return;
+    }
+
+    // 2. Validar que la fecha no sea anterior a hoy
+    const now = new Date();
+    const todayStr = now.toISOString().split('T')[0];
+    if (startDate < todayStr) {
+      setModalError(t.validation.errorPastDate);
+      return;
+    }
+
+    // 3. Validar que si es hoy, la hora de inicio no sea anterior a la actual
+    const currentHour = now.getHours();
+    const currentMinute = now.getMinutes();
+    const startHour = parseInt(startTime.split(':')[0]);
+    const startMinute = parseInt(startTime.split(':')[1]);
+
+    if (startDate === todayStr) {
+      if (startHour < currentHour || (startHour === currentHour && startMinute < currentMinute)) {
+        setModalError(t.validation.errorPastTime);
+        return;
+      }
+    }
+
+    // 4. Validar rango de horas permitido (08:00 - 21:00)
+    const endHour = parseInt(endTime.split(':')[0]);
+    const endMinute = parseInt(endTime.split(':')[1]);
+
+    if (startHour < 8 || endHour > 21 || (endHour === 21 && endMinute > 0)) {
+      setModalError(t.validation.errorTimeRange);
       return;
     }
 
@@ -179,10 +217,16 @@ const MainApp = () => {
       setBookings(prev => [...prev, bookingData]);
       setIsModalOpen(false);
       setNewBooking({ title: '', resource_id: '', quantity: 1, start: '', end: '' });
-      setNotification({ message: 'Reserva realizada con éxito', type: 'success' });
+      setNotification({ message: t.bookingSuccess, type: 'success' });
     } catch (error) {
       console.error('Error creando reserva:', error);
-      setModalError(error.response?.data?.message || 'Error al crear la reserva');
+      
+      // Manejar errores de validación del backend (422)
+      if (error.response?.status === 422 && error.response.data.message) {
+        setModalError(error.response.data.message);
+      } else {
+        setModalError(error.response?.data?.message || 'Error al crear la reserva');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -194,6 +238,10 @@ const MainApp = () => {
   };
 
   const activeBookingResource = resources.find(r => String(r.id) === String(bookingResourceId));
+
+  const filteredResources = resources.filter(res => 
+    (res.name?.toLowerCase() || '').includes(searchQuery.toLowerCase())
+  );
 
   const filteredEvents = Array.isArray(events) ? (currentView === 'dashboard'
     ? events.filter(e => selectedResources.includes(String(e.resourceId)) && Number(e.userId) === Number(currentUser?.id))
@@ -220,6 +268,8 @@ const MainApp = () => {
           t={t}
           isUserMenuOpen={isUserMenuOpen}
           setIsUserMenuOpen={setIsUserMenuOpen}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
           notifications={
             <Notifications 
               events={events} 
@@ -270,7 +320,7 @@ const MainApp = () => {
             </div>
 
             {currentView === 'resources' ? (
-              resources.length === 0 ? (
+              filteredResources.length === 0 ? (
                 <div className="flex-1 flex flex-col items-center justify-center bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center">
                   <div className="p-4 bg-slate-50 rounded-full text-slate-400 mb-4">
                     <Info size={48} />
@@ -280,7 +330,7 @@ const MainApp = () => {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {resources.map(res => (
+                  {filteredResources.map(res => (
                     <ResourceCard 
                       key={res.id} 
                       resource={res} 
@@ -318,21 +368,23 @@ const MainApp = () => {
       />
 
       <BookingFormModal 
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        newBooking={newBooking}
-        setNewBooking={setNewBooking}
-        handleSubmit={handleSubmitBooking}
-        resources={resources}
-        setBookingResourceId={setBookingResourceId}
-        error={modalError}
-        t={t}
-      />
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          newBooking={newBooking}
+          setNewBooking={setNewBooking}
+          handleSubmit={handleSubmitBooking}
+          resources={resources}
+          setBookingResourceId={setBookingResourceId}
+          error={modalError}
+          locale={locale}
+          t={t}
+        />
 
       <style dangerouslySetInnerHTML={{ __html: `
-        .fc { --fc-border-color: #f1f5f9; --fc-button-bg-color: #ffffff; --fc-button-border-color: #e2e8f0; --fc-button-text-color: #475569; --fc-button-hover-bg-color: #f8fafc; --fc-button-active-bg-color: #f1f5f9; --fc-today-bg-color: #f8fafc; font-family: inherit; }
-        .fc .fc-toolbar-title { font-size: 1.1rem; font-weight: 700; color: #1e293b; text-transform: capitalize; }
-        .fc .fc-button { padding: 0.4rem 0.8rem; font-weight: 600; border-radius: 0.6rem; transition: all 0.2s; text-transform: capitalize; font-size: 0.85rem; border: 1px solid #e2e8f0 !important; box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important; }
+        .fc { --fc-border-color: #f1f5f9; --fc-button-bg-color: #ffffff; --fc-button-border-color: #e2e8f0; --fc-button-hover-bg-color: #f8fafc; --fc-button-active-bg-color: #f1f5f9; --fc-button-text-color: #1f3a5a; --fc-today-bg-color: #f8fafc; }
+        .fc .fc-toolbar-title { font-size: 1.25rem; font-weight: 800; color: #1f3a5a; }
+        .fc .fc-button-primary { background-color: #ffffff !important; border-color: #e2e8f0 !important; color: #1f3a5a !important; font-weight: 600; text-transform: capitalize; padding: 0.5rem 1rem; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+        .fc .fc-button-primary:hover { background-color: #f8fafc !important; border-color: #cbd5e1 !important; }
         .fc .fc-button-primary:not(:disabled).fc-button-active, .fc .fc-button-primary:not(:disabled):active { background-color: #f1f5f9 !important; color: #1f3a5a !important; border-color: #cbd5e1 !important; }
         .fc .fc-col-header-cell-cushion { padding: 0.75rem 0; color: #64748b; font-weight: 600; font-size: 0.8rem; text-decoration: none !important; }
         .fc .fc-timegrid-slot-label-cushion { color: #94a3b8; font-size: 0.7rem; }

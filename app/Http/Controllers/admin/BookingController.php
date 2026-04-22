@@ -9,6 +9,8 @@ use App\Models\Resource;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 
+use Illuminate\Support\Facades\Validator;
+
 class BookingController extends Controller
 {
     public function listBookings()
@@ -26,7 +28,7 @@ class BookingController extends Controller
 
     public function store(Request $request)
     {
-        $datos = $request->validate([
+        $validator = Validator::make($request->all(), [
             'user_id' => 'required|exists:users,id',
             'resource_id' => 'required|exists:resources,id',
             'title' => 'required|string|max:255',
@@ -36,23 +38,32 @@ class BookingController extends Controller
             'end_time' => 'required|after:start_time',
         ], $this->messages());
 
-        $start = $datos['date'] . ' ' . $datos['start_time'];
-        $end = $datos['date'] . ' ' . $datos['end_time'];
+        // Si faltan campos básicos, no podemos hacer validaciones lógicas complejas aún
+        if ($validator->fails()) {
+            // Intentar validaciones lógicas básicas si los campos necesarios existen
+            $this->addLogicalValidationErrors($request, $validator);
+            return back()->withErrors($validator)->withInput();
+        }
 
-        $startDate = Carbon::parse($start);
-        $endDate = Carbon::parse($end);
+        $datos = $validator->validated();
+        $this->addLogicalValidationErrors($request, $validator);
+
+        if ($validator->errors()->any()) {
+            return back()->withErrors($validator)->withInput();
+        }
+
+        $startDate = Carbon::parse($datos['date'] . ' ' . $datos['start_time']);
+        $endDate = Carbon::parse($datos['date'] . ' ' . $datos['end_time']);
 
         $resource = Resource::findOrFail($datos['resource_id']);
         $requestedQuantity = (int) $datos['quantity'];
 
-        // 2. Determinar capacidad real
+        // Capacidad y Solapamientos (estos sí requieren que los datos básicos sean válidos)
         $capacity = ($resource->tipoRecurso === 'Aula') ? 1 : $resource->cantidad;
-
         if ($requestedQuantity > $capacity) {
-            return back()->withErrors(['quantity' => 'La cantidad solicitada supera la capacidad total del recurso (' . $capacity . ').'])->withInput();
+            $validator->errors()->add('quantity', __('messages.validation.errorCapacity', ['capacity' => $capacity]));
         }
 
-        // 3. Comprobar solapamientos sumando las cantidades ya reservadas
         $reservedInInterval = Booking::where('resource_id', $resource->id)
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->where('start', '<', $endDate)
@@ -62,10 +73,13 @@ class BookingController extends Controller
 
         if (($reservedInInterval + $requestedQuantity) > $capacity) {
             $msg = ($resource->tipoRecurso === 'Aula') 
-                ? 'Este aula ya está reservada para el horario seleccionado.' 
-                : 'No hay suficientes unidades de ' . $resource->nombreRecurso . ' disponibles para el horario seleccionado (Disponibles: ' . ($capacity - $reservedInInterval) . ').';
-            
-            return back()->withErrors(['start_time' => $msg])->withInput();
+                ? __('messages.validation.errorOverlapRoom') 
+                : __('messages.validation.errorOverlapResource', ['name' => $resource->nombreRecurso, 'available' => ($capacity - $reservedInInterval)]);
+            $validator->errors()->add('start_time', $msg);
+        }
+
+        if ($validator->errors()->any()) {
+            return back()->withErrors($validator)->withInput();
         }
 
         Booking::create([
@@ -77,7 +91,40 @@ class BookingController extends Controller
             'end' => $endDate,
         ]);
 
-        return redirect()->route('admin.listBookings')->with('success', 'Reserva creada correctamente.');
+        return redirect()->route('admin.listBookings')->with('success', __('messages.bookingSuccess'));
+    }
+
+    private function addLogicalValidationErrors($request, $validator)
+    {
+        if ($request->filled(['date', 'start_time'])) {
+            try {
+                $startDate = Carbon::parse($request->date . ' ' . $request->start_time);
+                if ($startDate->isPast() && !$startDate->isToday()) {
+                    $validator->errors()->add('date', __('messages.validation.errorPastDate'));
+                }
+                if ($startDate->isToday() && $startDate->isPast()) {
+                    $validator->errors()->add('start_time', __('messages.validation.errorPastTime'));
+                }
+
+                $startHour = (int) $startDate->format('H');
+                if ($startHour < 8 || $startHour > 21) {
+                    $validator->errors()->add('start_time', __('messages.validation.errorTimeRange'));
+                }
+            } catch (\Exception $e) {}
+        }
+
+        if ($request->filled(['date', 'end_time'])) {
+            try {
+                $endDate = Carbon::parse($request->date . ' ' . $request->end_time);
+                $endHour = (int) $endDate->format('H');
+                $endMinute = (int) $endDate->format('i');
+                if ($endHour > 21 || ($endHour == 21 && $endMinute > 0)) {
+                    if (!$validator->errors()->has('start_time')) {
+                        $validator->errors()->add('end_time', __('messages.validation.errorTimeRange'));
+                    }
+                }
+            } catch (\Exception $e) {}
+        }
     }
 
     public function edit($id)
@@ -92,7 +139,7 @@ class BookingController extends Controller
     {
         $booking = Booking::findOrFail($id);
 
-        $datos = $request->validate([
+        $validator = Validator::make($request->all(), [
             'user_id' => 'required|exists:users,id',
             'resource_id' => 'required|exists:resources,id',
             'title' => 'required|string|max:255',
@@ -103,23 +150,29 @@ class BookingController extends Controller
             'description' => 'nullable|string',
         ], $this->messages());
 
-        $start = $datos['date'] . ' ' . $datos['start_time'];
-        $end = $datos['date'] . ' ' . $datos['end_time'];
+        if ($validator->fails()) {
+            $this->addLogicalValidationErrors($request, $validator);
+            return back()->withErrors($validator)->withInput();
+        }
 
-        $startDate = Carbon::parse($start);
-        $endDate = Carbon::parse($end);
+        $datos = $validator->validated();
+        $this->addLogicalValidationErrors($request, $validator);
+
+        if ($validator->errors()->any()) {
+            return back()->withErrors($validator)->withInput();
+        }
+
+        $startDate = Carbon::parse($datos['date'] . ' ' . $datos['start_time']);
+        $endDate = Carbon::parse($datos['date'] . ' ' . $datos['end_time']);
 
         $resource = Resource::findOrFail($datos['resource_id']);
         $requestedQuantity = (int) $datos['quantity'];
 
-        // 2. Determinar capacidad real
         $capacity = ($resource->tipoRecurso === 'Aula') ? 1 : $resource->cantidad;
-
         if ($requestedQuantity > $capacity) {
-            return back()->withErrors(['quantity' => 'La cantidad solicitada supera la capacidad total del recurso (' . $capacity . ').'])->withInput();
+            $validator->errors()->add('quantity', __('messages.validation.errorCapacity', ['capacity' => $capacity]));
         }
 
-        // 3. Comprobar solapamientos (excluyendo la reserva actual)
         $reservedInInterval = Booking::where('resource_id', $resource->id)
             ->where('id', '!=', $booking->id)
             ->where(function ($query) use ($startDate, $endDate) {
@@ -130,10 +183,13 @@ class BookingController extends Controller
 
         if (($reservedInInterval + $requestedQuantity) > $capacity) {
             $msg = ($resource->tipoRecurso === 'Aula') 
-                ? 'Este aula ya está reservada para el horario seleccionado.' 
-                : 'No hay suficientes unidades de ' . $resource->nombreRecurso . ' disponibles para el horario seleccionado (Disponibles: ' . ($capacity - $reservedInInterval) . ').';
-            
-            return back()->withErrors(['start_time' => $msg])->withInput();
+                ? __('messages.validation.errorOverlapRoom') 
+                : __('messages.validation.errorOverlapResource', ['name' => $resource->nombreRecurso, 'available' => ($capacity - $reservedInInterval)]);
+            $validator->errors()->add('start_time', $msg);
+        }
+
+        if ($validator->errors()->any()) {
+            return back()->withErrors($validator)->withInput();
         }
 
         $booking->update([
@@ -145,7 +201,7 @@ class BookingController extends Controller
             'end' => $endDate,
         ]);
 
-        return redirect()->route('admin.listBookings')->with('success', 'Reserva actualizada correctamente.');
+        return redirect()->route('admin.listBookings')->with('success', __('messages.bookingUpdateSuccess'));
     }
 
     public function destroy($id)
@@ -153,26 +209,11 @@ class BookingController extends Controller
         $booking = Booking::findOrFail($id);
         $booking->delete();
 
-        return redirect()->route('admin.listBookings')->with('success', 'Reserva eliminada con éxito.');
+        return redirect()->route('admin.listBookings')->with('success', __('messages.bookingDeleteSuccess'));
     }
 
     private function messages()
     {
-        return [
-            'user_id.required' => 'El usuario es obligatorio.',
-            'user_id.exists' => 'El usuario seleccionado no existe.',
-            'resource_id.required' => 'El recurso es obligatorio.',
-            'resource_id.exists' => 'El recurso seleccionado no existe.',
-            'title.required' => 'El título es obligatorio.',
-            'quantity.required' => 'La cantidad es obligatoria.',
-            'quantity.integer' => 'La cantidad debe ser un número entero.',
-            'quantity.min' => 'La cantidad mínima es 1.',
-            'date.required' => 'La fecha es obligatoria.',
-            'date.date' => 'La fecha no es válida.',
-            'date.after_or_equal' => 'La fecha no puede ser anterior a hoy.',
-            'start_time.required' => 'La hora de inicio es obligatoria.',
-            'end_time.required' => 'La hora de fin es obligatoria.',
-            'end_time.after' => 'La hora de fin debe ser posterior a la de inicio.',
-        ];
+        return __('messages.validation');
     }
 }
