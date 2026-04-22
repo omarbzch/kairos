@@ -9,7 +9,8 @@ const BookingFormModal = ({
   handleSubmit, 
   resources, 
   setBookingResourceId,
-  error 
+  error,
+  t
 }) => {
   if (!isOpen) return null;
 
@@ -17,7 +18,7 @@ const BookingFormModal = ({
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-          <h2 className="text-xl font-bold text-slate-800">Nueva Reserva</h2>
+          <h2 className="text-xl font-bold text-slate-800">{t.newBooking}</h2>
           <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-200 rounded-full transition-all">
             <X size={20} />
           </button>
@@ -32,7 +33,7 @@ const BookingFormModal = ({
           )}
 
           <div>
-            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Título</label>
+            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">{t.title}</label>
             <input 
               type="text" 
               value={newBooking.title}
@@ -43,7 +44,7 @@ const BookingFormModal = ({
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Recurso y Cantidad</label>
+            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">{t.resourceAndQuantity}</label>
             <div className="grid grid-cols-3 gap-3">
               <div className="col-span-2">
                 <select 
@@ -72,7 +73,7 @@ const BookingFormModal = ({
                   />
                 ) : (
                   <div className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-400 text-center text-sm font-bold flex items-center justify-center h-full">
-                    1 ud.
+                    1 {t.unit}
                   </div>
                 )}
               </div>
@@ -81,7 +82,7 @@ const BookingFormModal = ({
 
           <div className="grid grid-cols-1 gap-4">
             <div>
-              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Día</label>
+              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">{t.date}</label>
               <input 
                 type="date" 
                 value={newBooking.start.split('T')[0]}
@@ -99,7 +100,7 @@ const BookingFormModal = ({
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Hora Inicio</label>
+              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">{t.startTime}</label>
               <input 
                 type="time" 
                 value={newBooking.start.split('T')[1]}
@@ -109,7 +110,7 @@ const BookingFormModal = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Hora Fin</label>
+              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">{t.endTime}</label>
               <input 
                 type="time" 
                 value={newBooking.end.split('T')[1]}
@@ -122,10 +123,10 @@ const BookingFormModal = ({
 
           <div className="flex gap-3 pt-2">
             <button type="button" onClick={onClose} className="flex-1 py-3 bg-white border border-slate-200 text-slate-600 rounded-2xl font-bold hover:bg-slate-100 transition-all">
-              Cancelar
+              {t.cancel}
             </button>
             <button type="submit" className="flex-1 py-3 bg-[#1f3a5a] text-white rounded-2xl font-bold hover:bg-[#162c46] transition-all">
-              Confirmar
+              {t.confirm}
             </button>
           </div>
         </form>
