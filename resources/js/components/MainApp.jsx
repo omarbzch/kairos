@@ -160,17 +160,39 @@ const MainApp = () => {
     const startTime = newBooking.start.split('T')[1];
     const endTime = newBooking.end.split('T')[1];
     
+    // 1. Validar que sea el mismo día
     if (startDate !== endDate) {
-      setModalError('Las reservas deben realizarse para el mismo día. No se permiten reservas que abarquen múltiples días.');
+      setModalError(t.validation.errorSameDay);
       return;
     }
 
+    // 2. Validar que la fecha no sea anterior a hoy
+    const now = new Date();
+    const todayStr = now.toISOString().split('T')[0];
+    if (startDate < todayStr) {
+      setModalError(t.validation.errorPastDate);
+      return;
+    }
+
+    // 3. Validar que si es hoy, la hora de inicio no sea anterior a la actual
+    const currentHour = now.getHours();
+    const currentMinute = now.getMinutes();
     const startHour = parseInt(startTime.split(':')[0]);
+    const startMinute = parseInt(startTime.split(':')[1]);
+
+    if (startDate === todayStr) {
+      if (startHour < currentHour || (startHour === currentHour && startMinute < currentMinute)) {
+        setModalError(t.validation.errorPastTime);
+        return;
+      }
+    }
+
+    // 4. Validar rango de horas permitido (08:00 - 21:00)
     const endHour = parseInt(endTime.split(':')[0]);
     const endMinute = parseInt(endTime.split(':')[1]);
 
     if (startHour < 8 || endHour > 21 || (endHour === 21 && endMinute > 0)) {
-      setModalError('El horario de reserva permitido es de 08:00 a 21:00.');
+      setModalError(t.validation.errorTimeRange);
       return;
     }
 
@@ -195,10 +217,16 @@ const MainApp = () => {
       setBookings(prev => [...prev, bookingData]);
       setIsModalOpen(false);
       setNewBooking({ title: '', resource_id: '', quantity: 1, start: '', end: '' });
-      setNotification({ message: 'Reserva realizada con éxito', type: 'success' });
+      setNotification({ message: t.bookingSuccess, type: 'success' });
     } catch (error) {
       console.error('Error creando reserva:', error);
-      setModalError(error.response?.data?.message || 'Error al crear la reserva');
+      
+      // Manejar errores de validación del backend (422)
+      if (error.response?.status === 422 && error.response.data.message) {
+        setModalError(error.response.data.message);
+      } else {
+        setModalError(error.response?.data?.message || 'Error al crear la reserva');
+      }
     } finally {
       setIsLoading(false);
     }
