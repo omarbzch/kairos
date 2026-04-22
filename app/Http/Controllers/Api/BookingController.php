@@ -65,26 +65,40 @@ class BookingController extends Controller
             'quantity' => 'required|integer|min:1',
             'start' => 'required|date|after_or_equal:today',
             'end' => 'required|date|after:start',
-        ]);
+        ], $this->messages());
 
         $startDate = \Carbon\Carbon::parse($validated['start']);
         $endDate = \Carbon\Carbon::parse($validated['end']);
 
-        // Validar rango de horas (08:00 - 21:00)
+        // 1. Validar que la fecha no sea anterior a hoy
+        if ($startDate->isPast() && !$startDate->isToday()) {
+            return response()->json([
+                'message' => __('messages.validation.errorPastDate')
+            ], 422);
+        }
+
+        // 2. Validar que si es hoy, la hora no haya pasado
+        if ($startDate->isToday() && $startDate->isPast()) {
+            return response()->json([
+                'message' => __('messages.validation.errorPastTime')
+            ], 422);
+        }
+
+        // 3. Validar rango de horas (08:00 - 21:00)
         $startHour = (int) $startDate->format('H');
         $endHour = (int) $endDate->format('H');
         $endMinute = (int) $endDate->format('i');
 
         if ($startHour < 8 || $endHour > 21 || ($endHour == 21 && $endMinute > 0)) {
             return response()->json([
-                'message' => 'El horario de reserva permitido es de 08:00 a 21:00.'
+                'message' => __('messages.validation.errorTimeRange')
             ], 422);
         }
 
-        // Validar que sea el mismo día
+        // 4. Validar que sea el mismo día
         if (!$startDate->copy()->startOfDay()->equalTo($endDate->copy()->startOfDay())) {
             return response()->json([
-                'message' => 'Las reservas deben realizarse para el mismo día.'
+                'message' => __('messages.validation.errorSameDay')
             ], 422);
         }
 
@@ -96,7 +110,7 @@ class BookingController extends Controller
 
         if ($requestedQuantity > $capacity) {
             return response()->json([
-                'message' => 'La cantidad solicitada supera la capacidad total del recurso (' . $capacity . ').'
+                'message' => __('messages.validation.errorCapacity', ['capacity' => $capacity])
             ], 422);
         }
 
@@ -110,8 +124,8 @@ class BookingController extends Controller
 
         if (($reservedInInterval + $requestedQuantity) > $capacity) {
             $msg = ($resource->tipoRecurso === 'Aula') 
-                ? 'Este aula ya está reservada para el horario seleccionado.' 
-                : 'No hay suficientes unidades de ' . $resource->nombreRecurso . ' disponibles para el horario seleccionado (Disponibles: ' . ($capacity - $reservedInInterval) . ').';
+                ? __('messages.validation.errorOverlapRoom') 
+                : __('messages.validation.errorOverlapResource', ['name' => $resource->nombreRecurso, 'available' => ($capacity - $reservedInInterval)]);
             
             return response()->json([
                 'message' => $msg
@@ -129,7 +143,7 @@ class BookingController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Reserva creada con éxito',
+            'message' => __('messages.bookingSuccess'),
             'booking' => $booking->load('user', 'resource')
         ], 201);
     }
@@ -142,5 +156,10 @@ class BookingController extends Controller
             'RealidadVirtual' => '#f59e0b',
         ];
         return $colors[$type] ?? '#8b5cf6';
+    }
+
+    private function messages()
+    {
+        return __('messages.validation');
     }
 }
