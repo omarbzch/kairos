@@ -221,12 +221,26 @@ const MainApp = () => {
           handleViewChange={handleViewChange}
           currentUser={currentUser}
           t={t}
-          locale={locale}
-          setLocale={setLocale}
           isUserMenuOpen={isUserMenuOpen}
           setIsUserMenuOpen={setIsUserMenuOpen}
-          events={events}
-          resources={resources}
+          notifications={
+            <Notifications 
+              events={events} 
+              resources={resources} 
+              currentUser={currentUser} 
+              locale={locale} 
+              isUserMenuOpen={isUserMenuOpen}
+              setIsUserMenuOpen={setIsUserMenuOpen}
+            />
+          }
+          languageSelector={
+            <LanguageSelector 
+              locale={locale} 
+              setLocale={setLocale} 
+              setIsUserMenuOpen={setIsUserMenuOpen} 
+              t={t} 
+            />
+          }
         />
 
         <Notification 

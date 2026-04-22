@@ -1,19 +1,15 @@
 import React from 'react';
-import { Search, ArrowLeft, Bell, LogOut } from 'lucide-react';
-import Notifications from './Notifications';
-import LanguageSelector from './LanguageSelector';
+import { Search, ArrowLeft, LogOut } from 'lucide-react';
 
 const Header = ({ 
   currentView, 
   handleViewChange, 
   currentUser, 
   t, 
-  locale, 
-  setLocale, 
   isUserMenuOpen, 
   setIsUserMenuOpen,
-  events,
-  resources
+  notifications,
+  languageSelector
 }) => {
   return (
     <header className="h-16 border-b border-slate-200 flex items-center justify-between px-8 bg-white z-10">
@@ -38,14 +34,7 @@ const Header = ({
       </div>
 
       <div className="flex items-center gap-4">
-        <Notifications 
-          events={events} 
-          resources={resources} 
-          currentUser={currentUser} 
-          locale={locale} 
-          isUserMenuOpen={isUserMenuOpen}
-          setIsUserMenuOpen={setIsUserMenuOpen}
-        />
+        {notifications}
 
         <div className="relative">
           <button 
@@ -61,13 +50,8 @@ const Header = ({
                 <p className="text-sm font-bold text-slate-800 truncate">{currentUser?.name} {currentUser?.surname}</p>
                 <p className="text-xs text-slate-500 truncate">{currentUser?.email}</p>
               </div>
-              
-              <LanguageSelector 
-                locale={locale} 
-                setLocale={setLocale} 
-                setIsUserMenuOpen={setIsUserMenuOpen} 
-                t={t} 
-              />
+
+              {languageSelector}
 
               <form method="POST" action="/logout">
                 <input type="hidden" name="_token" value={document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''} />

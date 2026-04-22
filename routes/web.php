@@ -88,7 +88,7 @@ Route::middleware([
 
    //Funcion listar recursos
    Route::get('/admin/listResources', [App\Http\Controllers\Admin\resourcesController::class, 'listResources']
-   )->name('admin.listResources');
+   )->name('admin.listResources');  
 
    Route::put('/admin/updateResource/{id}', [resourcesController::class, 'update'])->name('admin.updateResource');
 
