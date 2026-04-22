@@ -1,63 +1,6 @@
 <x-loading-overlay />
 
 <style>
-    /* Estilo del Botón de Tema en el Nav */
-    .kairos-theme-btn {
-        background: rgba(255, 255, 255, 0.9);
-        border: none;
-        border-radius: 50%;
-        width: 2.1rem; /* Tamaño estándar de la imagen de usuario en AdminLTE 3 (33.6px) */
-        height: 2.1rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-        position: relative;
-        overflow: hidden;
-        outline: none !important;
-        margin: 0 10px; /* Ajustado para estar alineado con otros iconos */
-        margin-top: -2px; /* Pequeño ajuste para alinear con la imagen de usuario de AdminLTE */
-        /* elevation-2 style shadow (estándar para elementos circulares en AdminLTE) */
-        box-shadow: 0 3px 6px rgba(0,0,0,.16), 0 3px 6px rgba(0,0,0,.23) !important;
-    }
-
-    .kairos-theme-btn:hover {
-        background: #ffffff;
-        transform: scale(1.05);
-        /* elevation-3 style shadow on hover */
-        box-shadow: 0 10px 20px rgba(0,0,0,.19), 0 6px 6px rgba(0,0,0,.23) !important;
-    }
-
-    .kairos-theme-btn i {
-        font-size: 1.1rem; /* Aumentado ligeramente para mejor visibilidad */
-        transition: transform 0.3s ease, opacity 0.2s ease;
-    }
-
-    /* Colores específicos por modo */
-    .light-mode .kairos-theme-btn {
-        color: #f39c12;
-    }
-
-    .dark-mode .kairos-theme-btn {
-        color: #7fd3ff;
-        background: #343a40; /* Color gris oscuro típico de AdminLTE dark mode */
-        /* Mantener la misma sombra que en modo claro, AdminLTE usa sombras consistentes */
-        box-shadow: 0 3px 6px rgba(0,0,0,.2), 0 3px 6px rgba(0,0,0,.3) !important;
-    }
-
-    /* Botones Globales (Modo Claro y Oscuro) */
-    .btn-primary {
-        background-color: #1F3A5A !important;
-        border-color: #1F3A5A !important;
-        color: #ffffff !important;
-    }
-
-    .btn-primary:hover {
-        background-color: #162a45 !important;
-        border-color: #162a45 !important;
-    }
-
     /* --- CORRECCIONES MODO OSCURO GLOBAL --- */
 
     /* Logo KAIROS y Títulos de Secciones en modo oscuro */
@@ -266,7 +209,7 @@
         border: 1px solid rgba(0,0,0,0.05) !important;
         box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
         padding: 0.5rem 0 !important;
-        min-width: 200px !important;
+        min-width: 220px !important;
     }
 
     .dark-mode .user-menu .dropdown-menu {
@@ -310,16 +253,16 @@
         color: #94a3b8 !important;
     }
 
-    .user-menu .lang-section {
+    .user-menu .menu-section {
         padding: 0.75rem 1rem !important;
         border-bottom: 1px solid #f1f5f9 !important;
     }
 
-    .dark-mode .user-menu .lang-section {
+    .dark-mode .user-menu .menu-section {
         border-bottom-color: rgba(255,255,255,0.05) !important;
     }
 
-    .user-menu .lang-title {
+    .user-menu .section-title {
         font-size: 10px !important;
         font-weight: 700 !important;
         color: #94a3b8 !important;
@@ -328,43 +271,48 @@
         margin-bottom: 0.5rem !important;
     }
 
-    .user-menu .lang-btns {
+    .user-menu .btn-group-custom {
         display: flex !important;
         gap: 0.5rem !important;
     }
 
-    .user-menu .lang-btn {
+    .user-menu .menu-btn {
         flex: 1 !important;
         font-size: 11px !important;
         font-weight: 700 !important;
-        padding: 0.25rem 0.5rem !important;
+        padding: 0.35rem 0.5rem !important;
         border-radius: 0.375rem !important;
         text-align: center !important;
         transition: all 0.2s !important;
         border: none !important;
         text-decoration: none !important;
+        cursor: pointer !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.4rem !important;
     }
 
-    .user-menu .lang-btn-active {
+    .user-menu .menu-btn-active {
         background-color: #1f3a5a !important;
         color: #ffffff !important;
     }
 
-    .user-menu .lang-btn-inactive {
+    .user-menu .menu-btn-inactive {
         background-color: #f8fafc !important;
         color: #475569 !important;
     }
 
-    .user-menu .lang-btn-inactive:hover {
+    .user-menu .menu-btn-inactive:hover {
         background-color: #f1f5f9 !important;
     }
 
-    .dark-mode .user-menu .lang-btn-inactive {
+    .dark-mode .user-menu .menu-btn-inactive {
         background-color: #0f172a !important;
         color: #94a3b8 !important;
     }
 
-    .dark-mode .user-menu .lang-btn-inactive:hover {
+    .dark-mode .user-menu .menu-btn-inactive:hover {
         background-color: #334155 !important;
     }
 
@@ -391,24 +339,37 @@
     }
 </style>
 
-<div id="kairos-theme-wrapper">
-    <li class="nav-item d-flex align-items-center">
-        <button id="kairos-theme-btn" type="button" class="kairos-theme-btn" title="Cambiar modo de color">
-            <i id="theme-icon" class="fas fa-sun"></i>
-        </button>
-    </li>
-</div>
+<div id="kairos-theme-wrapper" style="display: none;"></div>
 
-<template id="kairos-lang-template">
+<template id="kairos-user-menu-template">
     <div class="user-header-custom">
         <p class="user-name">{{ auth()->user()->name }} {{ auth()->user()->surname }}</p>
         <p class="user-email">{{ auth()->user()->email }}</p>
     </div>
-    <div class="lang-section">
-        <p class="lang-title">{{ __('menu.Idioma') ?? 'Idioma' }}</p>
-        <div class="lang-btns">
-            <a href="{{ url('lang/es') }}" class="lang-btn {{ app()->getLocale() == 'es' ? 'lang-btn-active' : 'lang-btn-inactive' }}">ES</a>
-            <a href="{{ url('lang/en') }}" class="lang-btn {{ app()->getLocale() == 'en' ? 'lang-btn-active' : 'lang-btn-inactive' }}">EN</a>
+    
+    <!-- Sección de Idioma -->
+    <div class="menu-section">
+        <p class="section-title">{{ __('menu.Idioma') ?? 'Idioma' }}</p>
+        <div class="btn-group-custom">
+            <a href="{{ url('lang/es') }}" class="menu-btn {{ app()->getLocale() == 'es' ? 'menu-btn-active' : 'menu-btn-inactive' }}">
+                ES
+            </a>
+            <a href="{{ url('lang/en') }}" class="menu-btn {{ app()->getLocale() == 'en' ? 'menu-btn-active' : 'menu-btn-inactive' }}">
+                EN
+            </a>
+        </div>
+    </div>
+
+    <!-- Sección de Tema -->
+    <div class="menu-section">
+        <p class="section-title">{{ __('menu.Tema') ?? 'Tema' }}</p>
+        <div class="btn-group-custom">
+            <button type="button" id="btn-theme-light" class="menu-btn">
+                <i class="fas fa-sun"></i> {{ __('menu.Claro') ?? 'Claro' }}
+            </button>
+            <button type="button" id="id-btn-theme-dark" class="menu-btn">
+                <i class="fas fa-moon"></i> {{ __('menu.Oscuro') ?? 'Oscuro' }}
+            </button>
         </div>
     </div>
 </template>
@@ -416,10 +377,8 @@
 <script>
     (function () {
         const storageKey = 'kairos_theme';
-        const btn = document.getElementById('kairos-theme-btn');
-        const icon = document.getElementById('theme-icon');
         const wrapper = document.getElementById('kairos-theme-wrapper');
-        const langTemplate = document.getElementById('kairos-lang-template');
+        const menuTemplate = document.getElementById('kairos-user-menu-template');
 
         function applyTheme(theme) {
             if (!document || !document.documentElement) return;
@@ -431,10 +390,6 @@
                 if (body) {
                     body.classList.add('dark-mode');
                     body.classList.remove('light-mode');
-                }
-                if (icon) {
-                    icon.className = 'fas fa-moon';
-                    icon.style.transform = 'scale(1.1)';
                 }
 
                 // Forzar clases de AdminLTE para el Navbar
@@ -449,10 +404,6 @@
                     body.classList.remove('dark-mode');
                     body.classList.add('light-mode');
                 }
-                if (icon) {
-                    icon.className = 'fas fa-sun';
-                    icon.style.transform = 'scale(1)';
-                }
 
                 // Restaurar clases de AdminLTE para el Navbar
                 const navs = document.querySelectorAll('.main-header.navbar');
@@ -460,6 +411,25 @@
                     el.classList.remove('navbar-dark', 'bg-dark');
                     el.classList.add('navbar-light', 'navbar-white');
                 });
+            }
+            
+            // Actualizar estado visual de los botones si el menú está abierto
+            updateThemeButtons();
+        }
+
+        function updateThemeButtons() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const btnLight = document.getElementById('btn-theme-light');
+            const btnDark = document.getElementById('id-btn-theme-dark');
+            
+            if (btnLight && btnDark) {
+                if (isDark) {
+                    btnDark.className = 'menu-btn menu-btn-active';
+                    btnLight.className = 'menu-btn menu-btn-inactive';
+                } else {
+                    btnLight.className = 'menu-btn menu-btn-active';
+                    btnDark.className = 'menu-btn menu-btn-inactive';
+                }
             }
         }
 
@@ -480,20 +450,15 @@
             if (navbarRight && wrapper) {
                 const userMenu = navbarRight.querySelector('.user-menu');
                 if (userMenu) {
-                    navbarRight.insertBefore(wrapper.firstElementChild, userMenu);
-                    
                     // Personalizar el menú desplegable del usuario
                     const dropdown = userMenu.querySelector('.dropdown-menu');
                     if (dropdown) {
-                        // Limpiar el contenido original (opcional, pero mejor para el estilo React)
                         dropdown.innerHTML = '';
-                        
-                        // Insertar el contenido del template (Nombre, Email, Idioma)
-                        if (langTemplate) {
-                            dropdown.appendChild(langTemplate.content.cloneNode(true));
+                        if (menuTemplate) {
+                            dropdown.appendChild(menuTemplate.content.cloneNode(true));
                         }
                         
-                        // Añadir el botón de Logout con el estilo React
+                        // Botón de Logout
                         const logoutForm = document.createElement('form');
                         logoutForm.method = 'POST';
                         logoutForm.action = '{{ url("logout") }}';
@@ -510,11 +475,17 @@
                         logoutBtn.className = 'logout-btn';
                         logoutBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> {{ __("menu.Cerrar sesión") }}';
                         logoutForm.appendChild(logoutBtn);
-                        
                         dropdown.appendChild(logoutForm);
+
+                        // Eventos para los botones de tema
+                        const bLight = dropdown.querySelector('#btn-theme-light');
+                        const bDark = dropdown.querySelector('#id-btn-theme-dark');
+                        
+                        if (bLight) bLight.onclick = () => { applyTheme('light'); setStoredTheme('light'); };
+                        if (bDark) bDark.onclick = () => { applyTheme('dark'); setStoredTheme('dark'); };
+                        
+                        updateThemeButtons();
                     }
-                } else {
-                    navbarRight.appendChild(wrapper.firstElementChild);
                 }
                 wrapper.remove();
             } else {
@@ -532,15 +503,5 @@
         } else {
             injectIntoNavbar();
         }
-
-        if (btn) {
-            btn.addEventListener('click', function () {
-                const currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-                const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-                applyTheme(nextTheme);
-                setStoredTheme(nextTheme);
-            });
-        }
     })();
 </script>
-

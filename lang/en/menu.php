@@ -77,4 +77,7 @@ return [
     'Modificar Detalles' => 'Modify Details',
     'Cerrar sesión' => 'Logout',
     'Idioma' => 'Language',
+    'Tema' => 'Theme',
+    'Claro' => 'Light',
+    'Oscuro' => 'Dark',
 ];
