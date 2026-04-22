@@ -1,57 +1,6 @@
 <x-loading-overlay />
 
 <style>
-    /* Estilo del Botón de Tema en el Nav */
-    .kairos-theme-btn {
-        background: rgba(255, 255, 255, 0.9);
-        border: none;
-        border-radius: 50%;
-        width: 38px;
-        height: 38px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        position: relative;
-        overflow: hidden;
-        outline: none !important;
-        margin: 0 10px;
-        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1), 0 0 1px rgba(0, 0, 0, 0.05);
-    }
-
-    .kairos-theme-btn:hover {
-        background: #ffffff;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
-    }
-
-    .kairos-theme-btn i {
-        font-size: 1.1rem;
-        transition: transform 0.3s ease, opacity 0.2s ease;
-    }
-
-    /* Colores específicos por modo */
-    .light-mode .kairos-theme-btn {
-        color: #f39c12;
-    }
-
-    .dark-mode .kairos-theme-btn {
-        color: #7fd3ff;
-        background: rgba(15, 23, 42, 0.9);
-    }
-
-    /* Botones Globales (Modo Claro y Oscuro) */
-    .btn-primary {
-        background-color: #1F3A5A !important;
-        border-color: #1F3A5A !important;
-        color: #ffffff !important;
-    }
-
-    .btn-primary:hover {
-        background-color: #162a45 !important;
-        border-color: #162a45 !important;
-    }
-
     /* --- CORRECCIONES MODO OSCURO GLOBAL --- */
 
     /* Logo KAIROS y Títulos de Secciones en modo oscuro */
@@ -135,26 +84,301 @@
         border: 1px solid rgba(255, 255, 255, 0.1) !important;
     }
 
+    /* Asegurar visibilidad de flecha en select */
+    html.dark select.form-control, body.dark-mode select.form-control {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23f1f5f9' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e") !important;
+    }
+
+    /* Otros Botones en modo oscuro */
+    html.dark .btn-secondary, body.dark-mode .btn-secondary {
+        background-color: #1e293b !important; /* Slate-800 */
+        border-color: rgba(255, 255, 255, 0.1) !important;
+        color: #f1f5f9 !important;
+    }
+
+    html.dark .btn-secondary:hover, body.dark-mode .btn-secondary:hover {
+        background-color: #334155 !important; /* Slate-700 */
+    }
+
+    html.dark .btn-link, body.dark-mode .btn-link {
+        color: #60a5fa !important;
+    }
+
+    /* Hovers en Tablas */
+    html.dark .table-hover tbody tr:hover, body.dark-mode .table-hover tbody tr:hover {
+        background-color: rgba(255, 255, 255, 0.05) !important;
+        color: #ffffff !important;
+    }
+
+    /* Alertas en modo oscuro */
+    html.dark .alert-success, body.dark-mode .alert-success {
+        background-color: rgba(6, 95, 70, 0.2) !important;
+        border-color: rgba(16, 185, 129, 0.3) !important;
+        color: #a7f3d0 !important;
+    }
+
+    html.dark .alert-danger, body.dark-mode .alert-danger {
+        background-color: rgba(153, 27, 27, 0.2) !important;
+        border-color: rgba(239, 68, 68, 0.3) !important;
+        color: #fecaca !important;
+    }
+
+    /* Sidebar Hovers y Active */
+    html.dark .nav-sidebar .nav-link:hover, body.dark-mode .nav-sidebar .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        color: #ffffff !important;
+    }
+
+    html.dark .nav-sidebar .nav-link.active, body.dark-mode .nav-sidebar .nav-link.active {
+        background-color: #2563eb !important;
+        color: #ffffff !important;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    /* Ajuste para iconos de calendario en inputs nativos */
+    html.dark input[type="date"]::-webkit-calendar-picker-indicator,
+    body.dark-mode input[type="date"]::-webkit-calendar-picker-indicator {
+        filter: invert(1);
+        cursor: pointer;
+    }
+
+    /* --- TIME PICKER MODO OSCURO --- */
+    html.dark .time-picker-trigger, body.dark-mode .time-picker-trigger {
+        background-color: #0f172a !important; /* Slate-900 para que coincida con otros inputs */
+        color: #f1f5f9 !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+
+    html.dark .time-picker-trigger:hover, body.dark-mode .time-picker-trigger:hover {
+        background-color: #1e293b !important; /* Slate-800 */
+    }
+
+    html.dark .time-picker-dropdown, body.dark-mode .time-picker-dropdown {
+        background-color: #0f172a !important; /* Slate-900 */
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    html.dark .hour-btn, html.dark .minute-btn,
+    body.dark-mode .hour-btn, body.dark-mode .minute-btn {
+        color: #94a3b8 !important; /* Slate-400 */
+    }
+
+    html.dark .hour-btn:hover, html.dark .minute-btn:hover,
+    body.dark-mode .hour-btn:hover, body.dark-mode .minute-btn:hover {
+        background-color: #1e293b !important; /* Slate-800 */
+        color: #f1f5f9 !important;
+    }
+
+    html.dark .hour-btn.bg-blue-600, html.dark .minute-btn.bg-blue-600,
+    body.dark-mode .hour-btn.bg-blue-600, body.dark-mode .minute-btn.bg-blue-600 {
+        background-color: #2563eb !important; /* Blue-600 */
+        color: #ffffff !important;
+    }
+
+    html.dark .time-picker-done, body.dark-mode .time-picker-done {
+        background-color: #1e293b !important; /* Slate-800 */
+        color: #f1f5f9 !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+
+    html.dark .time-picker-done:hover, body.dark-mode .time-picker-done:hover {
+        background-color: #334155 !important; /* Slate-700 */
+    }
+
+    html.dark .time-picker-container label, body.dark-mode .time-picker-container label {
+        color: #94a3b8 !important; /* Slate-400 */
+    }
+
+    html.dark .time-picker-dropdown .text-slate-400, body.dark-mode .time-picker-dropdown .text-slate-400 {
+        color: #64748b !important; /* Slate-500 para títulos de columnas */
+    }
+
+    html.dark .time-picker-dropdown .text-slate-300, body.dark-mode .time-picker-dropdown .text-slate-300 {
+        color: #94a3b8 !important; /* Slate-400 para los dos puntos separator para que se vea mejor */
+    }
+
     /* Ocultar inicialmente para evitar parpadeo */
     #kairos-theme-wrapper {
         display: none;
     }
+
+    /* --- ESTILOS MENÚ DE USUARIO (TIPO REACT) --- */
+    .user-menu .dropdown-menu {
+        border-radius: 1rem !important;
+        border: 1px solid rgba(0,0,0,0.05) !important;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+        padding: 0.5rem 0 !important;
+        min-width: 220px !important;
+    }
+
+    .dark-mode .user-menu .dropdown-menu {
+        background-color: #1e293b !important;
+        border-color: rgba(255,255,255,0.05) !important;
+    }
+
+    .user-menu .user-header-custom {
+        padding: 0.75rem 1rem !important;
+        border-bottom: 1px solid #f1f5f9 !important;
+    }
+
+    .dark-mode .user-menu .user-header-custom {
+        border-bottom-color: rgba(255,255,255,0.05) !important;
+    }
+
+    .user-menu .user-name {
+        font-size: 0.875rem !important;
+        font-weight: 700 !important;
+        color: #1e293b !important;
+        margin-bottom: 0 !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .dark-mode .user-menu .user-name {
+        color: #f1f5f9 !important;
+    }
+
+    .user-menu .user-email {
+        font-size: 0.75rem !important;
+        color: #64748b !important;
+        margin-bottom: 0 !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .dark-mode .user-menu .user-email {
+        color: #94a3b8 !important;
+    }
+
+    .user-menu .menu-section {
+        padding: 0.75rem 1rem !important;
+        border-bottom: 1px solid #f1f5f9 !important;
+    }
+
+    .dark-mode .user-menu .menu-section {
+        border-bottom-color: rgba(255,255,255,0.05) !important;
+    }
+
+    .user-menu .section-title {
+        font-size: 10px !important;
+        font-weight: 700 !important;
+        color: #94a3b8 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.05em !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .user-menu .btn-group-custom {
+        display: flex !important;
+        gap: 0.5rem !important;
+    }
+
+    .user-menu .menu-btn {
+        flex: 1 !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        padding: 0.35rem 0.5rem !important;
+        border-radius: 0.375rem !important;
+        text-align: center !important;
+        transition: all 0.2s !important;
+        border: none !important;
+        text-decoration: none !important;
+        cursor: pointer !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.4rem !important;
+    }
+
+    .user-menu .menu-btn-active {
+        background-color: #1f3a5a !important;
+        color: #ffffff !important;
+    }
+
+    .user-menu .menu-btn-inactive {
+        background-color: #f8fafc !important;
+        color: #475569 !important;
+    }
+
+    .user-menu .menu-btn-inactive:hover {
+        background-color: #f1f5f9 !important;
+    }
+
+    .dark-mode .user-menu .menu-btn-inactive {
+        background-color: #0f172a !important;
+        color: #94a3b8 !important;
+    }
+
+    .dark-mode .user-menu .menu-btn-inactive:hover {
+        background-color: #334155 !important;
+    }
+
+    .user-menu .logout-btn {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.5rem !important;
+        padding: 0.75rem 1rem !important;
+        font-size: 0.875rem !important;
+        color: #ef4444 !important;
+        background: transparent !important;
+        border: none !important;
+        transition: background-color 0.2s !important;
+        text-align: left !important;
+    }
+
+    .user-menu .logout-btn:hover {
+        background-color: #fef2f2 !important;
+    }
+
+    .dark-mode .user-menu .logout-btn:hover {
+        background-color: rgba(239, 68, 68, 0.1) !important;
+    }
 </style>
 
-<div id="kairos-theme-wrapper">
-    <li class="nav-item d-flex align-items-center">
-        <button id="kairos-theme-btn" type="button" class="kairos-theme-btn" title="Cambiar modo de color">
-            <i id="theme-icon" class="fas fa-sun"></i>
-        </button>
-    </li>
-</div>
+<div id="kairos-theme-wrapper" style="display: none;"></div>
+
+<template id="kairos-user-menu-template">
+    <div class="user-header-custom">
+        <p class="user-name">{{ auth()->user()->name }} {{ auth()->user()->surname }}</p>
+        <p class="user-email">{{ auth()->user()->email }}</p>
+    </div>
+    
+    <!-- Sección de Idioma -->
+    <div class="menu-section">
+        <p class="section-title">{{ __('menu.Idioma') ?? 'Idioma' }}</p>
+        <div class="btn-group-custom">
+            <a href="{{ url('lang/es') }}" class="menu-btn {{ app()->getLocale() == 'es' ? 'menu-btn-active' : 'menu-btn-inactive' }}">
+                ES
+            </a>
+            <a href="{{ url('lang/en') }}" class="menu-btn {{ app()->getLocale() == 'en' ? 'menu-btn-active' : 'menu-btn-inactive' }}">
+                EN
+            </a>
+        </div>
+    </div>
+
+    <!-- Sección de Tema -->
+    <div class="menu-section">
+        <p class="section-title">{{ __('menu.Tema') ?? 'Tema' }}</p>
+        <div class="btn-group-custom">
+            <button type="button" id="btn-theme-light" class="menu-btn">
+                <i class="fas fa-sun"></i> {{ __('menu.Claro') ?? 'Claro' }}
+            </button>
+            <button type="button" id="id-btn-theme-dark" class="menu-btn">
+                <i class="fas fa-moon"></i> {{ __('menu.Oscuro') ?? 'Oscuro' }}
+            </button>
+        </div>
+    </div>
+</template>
 
 <script>
     (function () {
         const storageKey = 'kairos_theme';
-        const btn = document.getElementById('kairos-theme-btn');
-        const icon = document.getElementById('theme-icon');
         const wrapper = document.getElementById('kairos-theme-wrapper');
+        const menuTemplate = document.getElementById('kairos-user-menu-template');
 
         function applyTheme(theme) {
             if (!document || !document.documentElement) return;
@@ -166,10 +390,6 @@
                 if (body) {
                     body.classList.add('dark-mode');
                     body.classList.remove('light-mode');
-                }
-                if (icon) {
-                    icon.className = 'fas fa-moon';
-                    icon.style.transform = 'scale(1.1)';
                 }
 
                 // Forzar clases de AdminLTE para el Navbar
@@ -184,10 +404,6 @@
                     body.classList.remove('dark-mode');
                     body.classList.add('light-mode');
                 }
-                if (icon) {
-                    icon.className = 'fas fa-sun';
-                    icon.style.transform = 'scale(1)';
-                }
 
                 // Restaurar clases de AdminLTE para el Navbar
                 const navs = document.querySelectorAll('.main-header.navbar');
@@ -195,6 +411,25 @@
                     el.classList.remove('navbar-dark', 'bg-dark');
                     el.classList.add('navbar-light', 'navbar-white');
                 });
+            }
+            
+            // Actualizar estado visual de los botones si el menú está abierto
+            updateThemeButtons();
+        }
+
+        function updateThemeButtons() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const btnLight = document.getElementById('btn-theme-light');
+            const btnDark = document.getElementById('id-btn-theme-dark');
+            
+            if (btnLight && btnDark) {
+                if (isDark) {
+                    btnDark.className = 'menu-btn menu-btn-active';
+                    btnLight.className = 'menu-btn menu-btn-inactive';
+                } else {
+                    btnLight.className = 'menu-btn menu-btn-active';
+                    btnDark.className = 'menu-btn menu-btn-inactive';
+                }
             }
         }
 
@@ -215,9 +450,42 @@
             if (navbarRight && wrapper) {
                 const userMenu = navbarRight.querySelector('.user-menu');
                 if (userMenu) {
-                    navbarRight.insertBefore(wrapper.firstElementChild, userMenu);
-                } else {
-                    navbarRight.appendChild(wrapper.firstElementChild);
+                    // Personalizar el menú desplegable del usuario
+                    const dropdown = userMenu.querySelector('.dropdown-menu');
+                    if (dropdown) {
+                        dropdown.innerHTML = '';
+                        if (menuTemplate) {
+                            dropdown.appendChild(menuTemplate.content.cloneNode(true));
+                        }
+                        
+                        // Botón de Logout
+                        const logoutForm = document.createElement('form');
+                        logoutForm.method = 'POST';
+                        logoutForm.action = '{{ url("logout") }}';
+                        
+                        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
+                        const csrfInput = document.createElement('input');
+                        csrfInput.type = 'hidden';
+                        csrfInput.name = '_token';
+                        csrfInput.value = csrfToken;
+                        logoutForm.appendChild(csrfInput);
+                        
+                        const logoutBtn = document.createElement('button');
+                        logoutBtn.type = 'submit';
+                        logoutBtn.className = 'logout-btn';
+                        logoutBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> {{ __("menu.Cerrar sesión") }}';
+                        logoutForm.appendChild(logoutBtn);
+                        dropdown.appendChild(logoutForm);
+
+                        // Eventos para los botones de tema
+                        const bLight = dropdown.querySelector('#btn-theme-light');
+                        const bDark = dropdown.querySelector('#id-btn-theme-dark');
+                        
+                        if (bLight) bLight.onclick = () => { applyTheme('light'); setStoredTheme('light'); };
+                        if (bDark) bDark.onclick = () => { applyTheme('dark'); setStoredTheme('dark'); };
+                        
+                        updateThemeButtons();
+                    }
                 }
                 wrapper.remove();
             } else {
@@ -234,15 +502,6 @@
             document.addEventListener('DOMContentLoaded', injectIntoNavbar);
         } else {
             injectIntoNavbar();
-        }
-
-        if (btn) {
-            btn.addEventListener('click', function () {
-                const currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-                const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-                applyTheme(nextTheme);
-                setStoredTheme(nextTheme);
-            });
         }
     })();
 </script>

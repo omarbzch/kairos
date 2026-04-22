@@ -19,7 +19,7 @@ const Notification = ({ message, type = 'success', onClose, duration = 5000 }) =
   const iconColor = type === 'success' ? 'text-emerald-500' : 'text-red-500';
 
   return (
-    <div className="fixed bottom-6 right-6 z-[200] animate-in slide-in-from-right-full duration-300">
+    <div className="absolute top-20 left-6 z-[150] animate-in slide-in-from-left-full duration-300">
       <div className={`${bgColor} ${borderColor} border ${textColor} px-4 py-3 rounded-2xl shadow-lg flex items-center gap-3 min-w-[300px]`}>
         {type === 'success' ? (
           <CheckCircle className={iconColor} size={20} />

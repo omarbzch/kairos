@@ -302,7 +302,7 @@ return [
 
         // Welcome page AdminInterface
         [
-            'text' => 'Dashboard',
+            'text' => 'Inicio',
             'url' => 'admin/dashboard',
             'icon' => 'fas fa-fw fa-home',
 
@@ -310,7 +310,7 @@ return [
         
         // User List AdminInterface
         [
-            'text' => 'Usuario',
+            'text' => 'Usuarios',
             'url' => 'admin/listUser',
             'icon' => 'fas fa-users',
         ],
@@ -319,6 +319,12 @@ return [
             'text' => 'Recursos',
             'url' => 'admin/listResources',
             'icon' => 'fas fa-list',
+        ],
+        // Booking List AdminInterface
+        [
+            'text' => 'Reservas',
+            'url' => 'admin/listBookings',
+            'icon' => 'fas fa-calendar-alt',
         ],
         
     ],

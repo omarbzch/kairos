@@ -41,6 +41,14 @@ Route::middleware([
         }
         return response()->json(['success' => true]);
     })->name('set-locale');
+
+    // Nueva ruta para el cambio de idioma desde AdminLTE
+    Route::get('/lang/{locale}', function ($locale) {
+        if (in_array($locale, ['en', 'es'])) {
+            session(['locale' => $locale]);
+        }
+        return redirect()->back();
+    });
 });
 
 Route::middleware([
@@ -91,6 +99,14 @@ Route::middleware([
    )->name('admin.listResources');
 
    Route::put('/admin/updateResource/{id}', [resourcesController::class, 'update'])->name('admin.updateResource');
+
+   // BOOKINGS
+   Route::get('/admin/listBookings', [App\Http\Controllers\admin\BookingController::class, 'listBookings'])->name('admin.listBookings');
+   Route::get('/admin/altaBooking', [App\Http\Controllers\admin\BookingController::class, 'altaBooking'])->name('admin.altaBooking');
+   Route::post('/admin/storeBooking', [App\Http\Controllers\admin\BookingController::class, 'store'])->name('admin.storeBooking');
+   Route::get('/admin/editBooking/{booking}', [App\Http\Controllers\admin\BookingController::class, 'edit'])->name('admin.editBooking');
+   Route::put('/admin/updateBooking/{id}', [App\Http\Controllers\admin\BookingController::class, 'update'])->name('admin.updateBooking');
+   Route::delete('/admin/deleteBooking/{booking}', [App\Http\Controllers\admin\BookingController::class, 'destroy'])->name('admin.destroyBooking');
 
 });
 
