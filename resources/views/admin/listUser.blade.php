@@ -1,6 +1,6 @@
 @extends('adminlte::page')
 
-@section('title', 'Usuarios')
+@section('title', __('menu.Usuarios'))
 
 @section('adminlte_css')
     <link rel="stylesheet" href="{{ asset('assets/css/panelAdmin.css') }}">
@@ -9,10 +9,10 @@
 @section('content_header')
     <div class="d-flex align-items-center justify-content-between mb-4">
         <h1 class="m-0 text-dark">
-            <i class="fas fa-users mr-2 text-primary"></i> Usuarios
+            <i class="fas fa-users mr-2 text-primary"></i> {{ __('menu.Usuarios') }}
         </h1>
         <a href="{{ url('admin/altaUser') }}" class="btn btn-primary">
-            <i class="fas fa-user-plus mr-2"></i> Nuevo Usuario
+            <i class="fas fa-user-plus mr-2"></i> {{ __('menu.Nuevo Usuario') }}
         </a>
     </div>
 @endsection
@@ -42,11 +42,11 @@
                         <table class="table table-hover mb-0">
                             <thead>
                                 <tr>
-                                    <th class="pl-4">Usuario</th>
-                                    <th>Email</th>
-                                    <th>Departamento</th>
-                                    <th>Rol</th>
-                                    <th class="text-right pr-4">Acciones</th>
+                                    <th class="pl-4">{{ __('menu.Usuario') }}</th>
+                                    <th>{{ __('menu.Email') }}</th>
+                                    <th>{{ __('menu.Departamento') }}</th>
+                                    <th>{{ __('menu.Rol') }}</th>
+                                    <th class="text-right pr-4">{{ __('menu.Acciones') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -73,13 +73,13 @@
                                             </span>
                                         </td>
                                         <td class="text-right pr-4 align-middle">
-                                            <a href="{{ route('admin.editUser', $user) }}" class="btn btn-sm btn-warning mr-1" title="Editar">
+                                            <a href="{{ route('admin.editUser', $user) }}" class="btn btn-sm btn-warning mr-1" title="{{ __('menu.Editar') }}">
                                                 <i class="fas fa-edit"></i>
                                             </a>
                                             <form action="{{ route('admin.destroy', $user) }}" method="POST" style="display: inline-block;">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Estás seguro de que deseas eliminar este usuario?')" title="Eliminar">
+                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('{{ __(`menu.¿Estás seguro de que deseas eliminar este usuario?`) }}')" title="{{ __('menu.Eliminar') }}">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
                                             </form>
