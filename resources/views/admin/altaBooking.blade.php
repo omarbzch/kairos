@@ -78,7 +78,7 @@
                                         <option value="">{{ __('menu.Selecciona un recurso') }}</option>
                                         @foreach($resources as $resource)
                                             <option value="{{ $resource->id }}" {{ old('resource_id') == $resource->id ? 'selected' : '' }}>
-                                                {{ $resource->nombreRecurso }} ({{ $resource->tipoRecurso }})
+                                                {{ $resource->nombreRecurso }} ({{ __('menu.' . $resource->tipoRecurso) }})
                                             </option>
                                         @endforeach
                                     </select>

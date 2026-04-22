@@ -391,7 +391,12 @@ const MainApp = () => {
         .fc-event { border-radius: 6px; padding: 3px 6px; font-size: 0.75rem; cursor: default; border: none !important; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-weight: 500; }
         .calendar-container { min-height: 500px; }
         .fc-theme-standard td, .fc-theme-standard th { border-color: #f1f5f9 !important; }
-        .fc-timegrid-now-indicator-line { border-color: #ef4444 !important; }
+        .fc-timegrid-now-indicator-line { border-color: #ef4444 !important; border-width: 2px !important; }
+        .fc-timegrid-now-indicator-arrow { 
+          border-color: #ef4444 !important; 
+          border-top-color: transparent !important; 
+          border-bottom-color: transparent !important; 
+        }
       ` }} />
     </div>
   );

@@ -65,11 +65,11 @@
                                         </td>
                                         <td class="align-middle">{{ $user->email }}</td>
                                         <td class="align-middle">
-                                            <span class="badge badge-secondary">{{ $user->department }}</span>
+                                            <span class="badge badge-secondary">{{ __('menu.' . $user->department) }}</span>
                                         </td>
                                         <td class="align-middle">
                                             <span class="badge {{ $user->role === 'admin' ? 'badge-primary' : 'badge-secondary' }}">
-                                                {{ ucfirst($user->role) }}
+                                                {{ __('menu.' . $user->role) }}
                                             </span>
                                         </td>
                                         <td class="text-right pr-4 align-middle">

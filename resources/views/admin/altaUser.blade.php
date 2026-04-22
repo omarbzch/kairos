@@ -49,7 +49,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Nombre') }}</label>
-                                    <input type="text" name="name" class="form-control form-control-lg bg-light border-0" value="{{ old('name') }}" required placeholder="Ej: Juan">
+                                    <input type="text" name="name" class="form-control form-control-lg bg-light border-0" value="{{ old('name') }}" required placeholder="{{ __('menu.Ej: Juan') }}">
                                     @error('name')
                                         <small class="text-danger d-block mt-2">{{ $message }}</small>
                                     @enderror
@@ -58,7 +58,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Apellidos') }}</label>
-                                    <input type="text" name="surname" class="form-control form-control-lg bg-light border-0" value="{{ old('surname') }}" required placeholder="Ej: Pérez García">
+                                    <input type="text" name="surname" class="form-control form-control-lg bg-light border-0" value="{{ old('surname') }}" required placeholder="{{ __('menu.Ej: Pérez García') }}">
                                     @error('surname')
                                         <small class="text-danger d-block mt-2">{{ $message }}</small>
                                     @enderror
@@ -68,7 +68,7 @@
 
                         <div class="form-group mt-3">
                             <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Correo Electrónico') }}</label>
-                            <input type="email" name="email" class="form-control form-control-lg bg-light border-0" value="{{ old('email') }}" required placeholder="usuario@ejemplo.com">
+                            <input type="email" name="email" class="form-control form-control-lg bg-light border-0" value="{{ old('email') }}" required placeholder="{{ __('menu.usuario@ejemplo.com') }}">
                             @error('email')
                                 <small class="text-danger d-block mt-2">{{ $message }}</small>
                             @enderror
@@ -79,8 +79,8 @@
                                 <div class="form-group">
                                     <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Departamento') }}</label>
                                     <select name="department" class="form-control form-control-lg bg-light border-0">
-                                        <option value="DSW" {{ old('department') == 'DSW' ? 'selected' : '' }}>DSW</option>
-                                        <option value="DEW" {{ old('department') == 'DEW' ? 'selected' : '' }}>DEW</option>
+                                        <option value="DSW" {{ old('department') == 'DSW' ? 'selected' : '' }}>{{ __('menu.DSW') }}</option>
+                                        <option value="DEW" {{ old('department') == 'DEW' ? 'selected' : '' }}>{{ __('menu.DEW') }}</option>
                                     </select>
                                     @error('department')
                                         <small class="text-danger d-block mt-2">{{ $message }}</small>

@@ -68,8 +68,8 @@
                                 <div class="form-group">
                                     <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Departamento') }}</label>
                                     <select name="department" class="form-control form-control-lg bg-light border-0">
-                                        <option value="DSW" {{ old('department', $user->department) == 'DSW' ? 'selected' : '' }}>DSW</option>
-                                        <option value="DEW" {{ old('department', $user->department) == 'DEW' ? 'selected' : '' }}>DEW</option>
+                                        <option value="DSW" {{ old('department', $user->department) == 'DSW' ? 'selected' : '' }}>{{ __('menu.DSW') }}</option>
+                                        <option value="DEW" {{ old('department', $user->department) == 'DEW' ? 'selected' : '' }}>{{ __('menu.DEW') }}</option>
                                     </select>
                                 </div>
                             </div>

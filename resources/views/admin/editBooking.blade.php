@@ -71,7 +71,7 @@
                                     <select name="resource_id" id="resource_id" class="form-control form-control-lg bg-light border-0 @error('resource_id') is-invalid @enderror">
                                         @foreach($resources as $resource)
                                             <option value="{{ $resource->id }}" {{ old('resource_id', $booking->resource_id) == $resource->id ? 'selected' : '' }}>
-                                                {{ $resource->nombreRecurso }} ({{ $resource->tipoRecurso }})
+                                                {{ $resource->nombreRecurso }} ({{ __('menu.' . $resource->tipoRecurso) }})
                                             </option>
                                         @endforeach
                                     </select>

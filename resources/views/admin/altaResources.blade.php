@@ -47,7 +47,7 @@
 
                         <div class="form-group">
                             <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Nombre del Recurso') }}</label>
-                            <input type="text" name="nombreRecurso" class="form-control form-control-lg bg-light border-0" value="{{ old('nombreRecurso') }}" required placeholder="Ej: Aula de Informática 1">
+                            <input type="text" name="nombreRecurso" class="form-control form-control-lg bg-light border-0" value="{{ old('nombreRecurso') }}" required placeholder="{{ __('menu.Ej: Aula de Informática 1') }}">
                             @error('nombreRecurso')
                                 <small class="text-danger d-block mt-2">{{ $message }}</small>
                             @enderror
@@ -58,9 +58,9 @@
                                 <div class="form-group">
                                     <label class="text-muted small font-weight-bold uppercase">{{ __('menu.Tipo de Recurso') }}</label>
                                     <select name="tipoRecurso" class="form-control form-control-lg bg-light border-0">
-                                        <option value="Aula" {{ old('tipoRecurso') == 'Aula' ? 'selected' : '' }}>Aula</option>
-                                        <option value="Portatiles" {{ old('tipoRecurso') == 'Portatiles' ? 'selected' : '' }}>Portátiles</option>
-                                        <option value="RealidadVirtual" {{ old('tipoRecurso') == 'RealidadVirtual' ? 'selected' : '' }}>Realidad Virtual</option>
+                                        <option value="Aula" {{ old('tipoRecurso') == 'Aula' ? 'selected' : '' }}>{{ __('menu.Aula') }}</option>
+                                        <option value="Portatiles" {{ old('tipoRecurso') == 'Portatiles' ? 'selected' : '' }}>{{ __('menu.Portátiles') }}</option>
+                                        <option value="RealidadVirtual" {{ old('tipoRecurso') == 'RealidadVirtual' ? 'selected' : '' }}>{{ __('menu.Realidad Virtual') }}</option>
                                     </select>
                                     @error('tipoRecurso')
                                         <small class="text-danger d-block mt-2">{{ $message }}</small>

@@ -57,7 +57,7 @@
                                             <small class="text-muted">ID: #{{ $resource->id }}</small>
                                         </td>
                                         <td class="align-middle">
-                                            <span class="badge badge-secondary">{{ $resource->tipoRecurso }}</span>
+                                            <span class="badge badge-secondary">{{ __('menu.' . $resource->tipoRecurso) }}</span>
                                         </td>
                                         <td class="align-middle">
                                             <span class="badge badge-info">{{ $resource->cantidad }} {{ __('menu.unidades') }}</span>
@@ -72,7 +72,7 @@
                                             <form action="{{ route('resources.destroy', $resource) }}" method="POST" style="display: inline-block;">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('{{ __("menu.¿Deseas eliminar este recurso?") }}')" title="{{ __('menu.Eliminar') }}">
+                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('{{ __('menu.¿Deseas eliminar este recurso?') }}')" title="{{ __('menu.Eliminar') }}">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
                                             </form>
