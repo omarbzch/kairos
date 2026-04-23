@@ -79,4 +79,8 @@ return [
     'Tema' => 'Theme',
     'Claro' => 'Light',
     'Oscuro' => 'Dark',
+    'Volver' => 'Back',
+    'Contraseña' => 'Password',
+    'Confirmar Contraseña' => 'Confirm Password',
+    'Contraseña (dejar en blanco para no cambiar)' => 'Password (leave blank to keep current)',
 ];

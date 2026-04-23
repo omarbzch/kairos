@@ -105,8 +105,36 @@
                             </div>
                         </div>
 
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>{{ __('menu.Contraseña') }}</label>
+                                    <div class="position-relative">
+                                        <input type="password" name="password" id="password" class="form-control pr-5" required minlength="8" placeholder="{{ __('menu.Contraseña') }}" autocomplete="new-password">
+                                        <span class="position-absolute" style="right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; z-index: 10;" onclick="togglePassword('password', 'password-icon')">
+                                            <i class="fas fa-eye text-muted" id="password-icon"></i>
+                                        </span>
+                                    </div>
+                                    @error('password')
+                                        <small class="text-danger d-block mt-2">{{ $message }}</small>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>{{ __('menu.Confirmar Contraseña') }}</label>
+                                    <div class="position-relative">
+                                        <input type="password" name="password_confirmation" id="password_confirmation" class="form-control pr-5" required minlength="8" placeholder="{{ __('menu.Confirmar Contraseña') }}" autocomplete="new-password">
+                                        <span class="position-absolute" style="right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; z-index: 10;" onclick="togglePassword('password_confirmation', 'password-confirm-icon')">
+                                            <i class="fas fa-eye text-muted" id="password-confirm-icon"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
                         <div class="mt-5 d-flex justify-content-end gap-3">
-                            <a href="{{ url('admin/listUser') }}" class="btn btn-secondary px-4 mr-2">{{ __('menu.Cancelar') }}</a>
+                            <a href="{{ route('admin.listUser') }}" class="btn btn-secondary px-4 mr-2">{{ __('menu.Cancelar') }}</a>
                             <button type="submit" class="btn btn-primary px-4">
                                 <i class="fas fa-save mr-2"></i> {{ __('menu.Crear Usuario') }}
                             </button>
@@ -116,4 +144,20 @@
             </div>
         </div>
     </div>
+
+    <script>
+        function togglePassword(inputId, iconId) {
+            const passwordInput = document.getElementById(inputId);
+            const passwordIcon = document.getElementById(iconId);
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordIcon.classList.remove('fa-eye');
+                passwordIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                passwordIcon.classList.remove('fa-eye-slash');
+                passwordIcon.classList.add('fa-eye');
+            }
+        }
+    </script>
 @endsection

@@ -79,4 +79,8 @@ return [
     'Tema' => 'Tema',
     'Claro' => 'Claro',
     'Oscuro' => 'Oscuro',
+    'Volver' => 'Volver',
+    'Contraseña' => 'Contraseña',
+    'Confirmar Contraseña' => 'Confirmar Contraseña',
+    'Contraseña (dejar en blanco para no cambiar)' => 'Contraseña (dejar en blanco para no cambiar)',
 ];
