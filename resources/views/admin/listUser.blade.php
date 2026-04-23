@@ -78,10 +78,10 @@
                                             <a href="{{ route('admin.editUser', $user) }}" class="btn btn-sm btn-warning mr-1" title="{{ __('menu.Editar') }}">
                                                 <i class="fas fa-edit"></i>
                                             </a>
-                                            <form action="{{ route('admin.destroy', $user) }}" method="POST" style="display: inline-block;">
+                                            <form action="{{ route('admin.destroy', $user) }}" method="POST" style="display: inline-block;" class="delete-form">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('{{ __('menu.¿Estás seguro de que deseas eliminar este usuario?') }}')" title="{{ __('menu.Eliminar') }}">
+                                                <button type="button" class="btn btn-sm btn-danger" title="{{ __('menu.Eliminar') }}" onclick="confirmDelete(this, '{{ __('menu.¿Estás seguro de que deseas eliminar este usuario?') }}')">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
                                             </form>
@@ -95,4 +95,36 @@
             </div>
         </div>
     </div>
+@endsection
+
+@section('js')
+    <script>
+        function confirmDelete(button, message) {
+            const isDark = document.body.classList.contains('dark-mode') || document.documentElement.classList.contains('dark');
+            
+            Swal.fire({
+                title: '{{ __('menu.¿Estás seguro?') }}',
+                text: message,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: isDark ? '#334155' : '#64748b',
+                confirmButtonText: '{{ __('menu.Sí, eliminar') }}',
+                cancelButtonText: '{{ __('menu.Cancelar') }}',
+                reverseButtons: true,
+                background: isDark ? '#0f172a' : '#ffffff',
+                color: isDark ? '#f1f5f9' : '#1e293b',
+                iconColor: '#f59e0b',
+                customClass: {
+                    popup: 'swal-custom-popup',
+                    confirmButton: 'swal-custom-confirm',
+                    cancelButton: 'swal-custom-cancel'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    button.closest('form').submit();
+                }
+            });
+        }
+    </script>
 @endsection
