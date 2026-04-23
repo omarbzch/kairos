@@ -109,3 +109,17 @@ Route::middleware([
    Route::delete('/admin/deleteBooking/{booking}', [App\Http\Controllers\admin\BookingController::class, 'destroy'])->name('admin.destroyBooking');
 
 });
+
+// RUTA TEMPORAL PARA MIGRACIONES EN VERCEL
+Route::get('/deploy/migrate', function () {
+    if (env('APP_ENV') !== 'production') {
+        return "Esta ruta solo funciona en producción.";
+    }
+
+    try {
+        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+        return "Migraciones ejecutadas con éxito:<br><pre>" . \Illuminate\Support\Facades\Artisan::output() . "</pre>";
+    } catch (\Exception $e) {
+        return "Error al ejecutar las migraciones: " . $e->getMessage();
+    }
+});
