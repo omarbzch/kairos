@@ -54,7 +54,15 @@ export const translations = {
     },
     bookingSuccess: 'Reserva realizada con éxito',
     bookingUpdateSuccess: 'Reserva actualizada correctamente.',
-    back: 'Volver'
+    back: 'Volver',
+    theme: 'Tema',
+    light: 'Claro',
+    dark: 'Oscuro',
+    resourceTypes: {
+      Aula: 'Aula',
+      Portatiles: 'Portátiles',
+      RealidadVirtual: 'Realidad Virtual'
+    }
   },
   en: {
     myBookings: 'My Bookings',
@@ -111,6 +119,14 @@ export const translations = {
     },
     bookingSuccess: 'Booking created successfully',
     bookingUpdateSuccess: 'Booking updated successfully.',
-    back: 'Back'
+    back: 'Back',
+    theme: 'Theme',
+    light: 'Light',
+    dark: 'Dark',
+    resourceTypes: {
+      Aula: 'Room',
+      Portatiles: 'Laptops',
+      RealidadVirtual: 'Virtual Reality'
+    }
   }
 };

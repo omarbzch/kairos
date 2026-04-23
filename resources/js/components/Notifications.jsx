@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Bell, X } from 'lucide-react';
 
 const Notifications = ({ events, resources, currentUser, locale, isUserMenuOpen, setIsUserMenuOpen }) => {
@@ -7,6 +7,29 @@ const Notifications = ({ events, resources, currentUser, locale, isUserMenuOpen,
   const [isNotificationMenuOpen, setIsNotificationMenuOpen] = useState(false);
   const [dailyReminderSent, setDailyReminderSent] = useState(false);
   const [upcomingNotified, setUpcomingNotified] = useState(new Set());
+  const notificationRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (notificationRef.current && !notificationRef.current.contains(event.target)) {
+        setIsNotificationMenuOpen(false);
+      }
+    };
+
+    if (isNotificationMenuOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isNotificationMenuOpen]);
+
+  useEffect(() => {
+    if (isUserMenuOpen && isNotificationMenuOpen) {
+      setIsNotificationMenuOpen(false);
+    }
+  }, [isUserMenuOpen, isNotificationMenuOpen]);
 
   const showToast = (notification) => {
     setActiveToasts(prev => {
@@ -103,49 +126,82 @@ const Notifications = ({ events, resources, currentUser, locale, isUserMenuOpen,
   }, [events, currentUser, locale, resources, dailyReminderSent, upcomingNotified]);
 
   return (
-    <>
-      <div className="relative">
+    <div className="flex items-center gap-2">
+      {/* Toasts */}
+      <div className="fixed bottom-6 right-6 z-[110] flex flex-col gap-3 max-w-sm pointer-events-none">
+        {activeToasts.map(toast => (
+          <div 
+            key={toast.id}
+            className="bg-white dark:bg-slate-800 border-l-4 border-blue-500 rounded-xl shadow-2xl p-4 pointer-events-auto animate-in slide-in-from-right-full duration-300"
+          >
+            <div className="flex justify-between items-start gap-3">
+              <div className="flex-1">
+                <h4 className="font-bold text-slate-800 dark:text-slate-100 text-sm mb-1">{toast.title}</h4>
+                <p className="text-slate-600 dark:text-slate-400 text-xs whitespace-pre-line leading-relaxed">{toast.message}</p>
+              </div>
+              <button 
+                onClick={() => setActiveToasts(prev => prev.filter(t => t.id !== toast.id))}
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5"
+              >
+                <X size={14} />
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Bell Icon */}
+      <div className="relative" ref={notificationRef}>
         <button 
           onClick={() => {
             setIsNotificationMenuOpen(!isNotificationMenuOpen);
-            if (setIsUserMenuOpen) setIsUserMenuOpen(false);
-            setNotifications(prev => prev.map(n => ({ ...n, read: true })));
+            if (isUserMenuOpen) setIsUserMenuOpen(false);
           }}
-          className="p-2 text-slate-400 hover:text-slate-600 relative focus:outline-none"
+          className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-all relative focus:outline-none"
         >
           <Bell size={20} />
           {notifications.some(n => !n.read) && (
-            <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-blue-600 border-2 border-white dark:border-slate-900 rounded-full"></span>
           )}
         </button>
 
         {isNotificationMenuOpen && (
-          <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-[100] animate-in slide-in-from-top-2 duration-200">
-            <div className="px-4 py-2 border-b border-slate-100 flex justify-between items-center">
-              <p className="text-sm font-bold text-slate-800">{locale === 'es' ? 'Notificaciones' : 'Notifications'}</p>
-              {notifications.length > 0 && (
-                <button 
-                  onClick={() => setNotifications([])}
-                  className="text-[10px] font-bold text-slate-400 hover:text-red-500 uppercase tracking-wider"
-                >
-                  {locale === 'es' ? 'Limpiar' : 'Clear All'}
-                </button>
-              )}
+          <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-slate-800 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-700 py-2 z-[105] animate-in fade-in zoom-in-95 duration-200">
+            <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center">
+              <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                {locale === 'es' ? 'Notificaciones' : 'Notifications'}
+              </span>
+              <button 
+                onClick={() => setNotifications(prev => prev.map(n => ({...n, read: true})))}
+                className="text-[10px] text-blue-600 dark:text-blue-400 font-bold hover:underline"
+              >
+                {locale === 'es' ? 'Marcar todo como leído' : 'Mark all as read'}
+              </button>
             </div>
-            <div className="max-h-64 overflow-y-auto">
+            
+            <div className="max-h-[400px] overflow-y-auto">
               {notifications.length === 0 ? (
                 <div className="px-4 py-8 text-center">
-                  <Bell className="h-8 w-8 text-slate-200 mx-auto mb-2" />
-                  <p className="text-sm text-slate-500">{locale === 'es' ? 'No hay notificaciones' : 'No notifications'}</p>
+                  <p className="text-sm text-slate-400">
+                    {locale === 'es' ? 'No tienes notificaciones' : 'No notifications'}
+                  </p>
                 </div>
               ) : (
                 notifications.map(notif => (
-                  <div key={notif.id} className="px-4 py-3 hover:bg-slate-50 transition-colors border-b border-slate-50 last:border-0">
-                    <div className="flex justify-between items-start mb-1">
-                      <p className="text-xs font-bold text-slate-800">{notif.title}</p>
-                      <p className="text-[10px] text-slate-400">{notif.time}</p>
+                  <div 
+                    key={notif.id}
+                    className={`px-4 py-3 border-b border-slate-50 dark:border-slate-800 last:border-0 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors ${!notif.read ? 'bg-blue-50/30 dark:bg-blue-900/10' : ''}`}
+                    onClick={() => setNotifications(prev => prev.map(n => n.id === notif.id ? {...n, read: true} : n))}
+                  >
+                    <div className="flex justify-between items-start gap-2 mb-1">
+                      <h4 className={`text-sm ${!notif.read ? 'font-bold text-slate-800 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400'}`}>
+                        {notif.title}
+                      </h4>
+                      <span className="text-[10px] text-slate-400">{notif.time}</span>
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed whitespace-pre-line">{notif.message}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed whitespace-pre-line">
+                      {notif.message}
+                    </p>
                   </div>
                 ))
               )}
@@ -153,39 +209,7 @@ const Notifications = ({ events, resources, currentUser, locale, isUserMenuOpen,
           </div>
         )}
       </div>
-
-      <div className="fixed bottom-6 right-6 z-[200] flex flex-col gap-3 pointer-events-none">
-        {activeToasts.map(toast => (
-          <div 
-            key={toast.id}
-            className="w-80 bg-white rounded-2xl shadow-2xl border-l-4 border-l-blue-500 p-4 flex gap-4 animate-in slide-in-from-right-full duration-500 pointer-events-auto cursor-pointer hover:scale-[1.02] transition-transform"
-            onClick={() => {
-              setIsNotificationMenuOpen(true);
-              setActiveToasts(prev => prev.filter(t => t.id !== toast.id));
-            }}
-          >
-            <div className="p-2 bg-blue-50 rounded-xl text-blue-600 h-fit">
-              <Bell size={20} />
-            </div>
-            <div className="flex-1">
-              <div className="flex justify-between items-start mb-1">
-                <p className="text-sm font-bold text-slate-800">{toast.title}</p>
-                <button 
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setActiveToasts(prev => prev.filter(t => t.id !== toast.id));
-                  }}
-                  className="text-slate-400 hover:text-slate-600"
-                >
-                  <X size={14} />
-                </button>
-              </div>
-              <p className="text-xs text-slate-600 leading-relaxed line-clamp-2 whitespace-pre-line">{toast.message}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </>
+    </div>
   );
 };
 

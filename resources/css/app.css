@@ -5,3 +5,78 @@
 [x-cloak] {
     display: none;
 }
+
+/* --- FULLCALENDAR MODO OSCURO (Estructura idéntica al Modo Claro) --- */
+.dark .fc {
+    --fc-border-color: #1e293b; /* Azul grisáceo oscuro para las líneas */
+    --fc-page-bg-color: transparent;
+    --fc-neutral-bg-color: rgba(255, 255, 255, 0.02);
+    --fc-list-event-hover-bg-color: rgba(255, 255, 255, 0.05);
+    --fc-today-bg-color: rgba(31, 58, 90, 0.15); /* Mismo azul de la marca con transparencia */
+    color: #f1f5f9;
+}
+
+/* Bordes y Cuadrícula (Gris azulado) */
+.dark .fc-theme-standard td, 
+.dark .fc-theme-standard th,
+.dark .fc-theme-standard .fc-scrollgrid {
+    border: 1px solid #1e293b;
+}
+
+/* Cabeceras y Números (Sin cambios de forma o tamaño) */
+.dark .fc .fc-col-header-cell-cushion,
+.dark .fc .fc-daygrid-day-number,
+.dark .fc .fc-timegrid-slot-label-cushion,
+.dark .fc .fc-list-event-title a,
+.dark .fc .fc-list-day-text,
+.dark .fc .fc-list-day-side-text {
+    color: inherit;
+}
+
+/* Botones (Mismas formas que el modo claro) */
+.dark .fc .fc-button-primary {
+    background-color: #1e293b;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #f1f5f9;
+}
+
+.dark .fc .fc-button-primary:hover {
+    background-color: #334155;
+}
+
+.dark .fc .fc-button-primary:disabled {
+    background-color: #0f172a;
+    opacity: 0.5;
+}
+
+.dark .fc .fc-button-active {
+    background-color: #1f3a5a !important; /* Color corporativo KAIROS */
+    border-color: #1f3a5a !important;
+}
+
+/* Popover y Listas */
+.dark .fc .fc-more-popover {
+    background-color: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.dark .fc .fc-more-popover .fc-popover-header {
+    background-color: #0f172a;
+    color: #f1f5f9;
+}
+
+/* Eventos (Mismas formas, solo color de fondo) */
+.dark .fc-v-event {
+    background-color: #1f3a5a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .fc-list-event:hover td {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+
+
+
+
