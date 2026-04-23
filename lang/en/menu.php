@@ -79,4 +79,12 @@ return [
     'Tema' => 'Theme',
     'Claro' => 'Light',
     'Oscuro' => 'Dark',
+    'Volver' => 'Back',
+    'Confirmar' => 'Confirm',
+    '¿Estás seguro?' => 'Are you sure?',
+    'Esta acción no se puede deshacer' => 'This action cannot be undone',
+    'Sí, eliminar' => 'Yes, delete',
+    'Contraseña' => 'Password',
+    'Confirmar Contraseña' => 'Confirm Password',
+    'Contraseña (dejar en blanco para no cambiar)' => 'Password (leave blank to keep current)',
 ];

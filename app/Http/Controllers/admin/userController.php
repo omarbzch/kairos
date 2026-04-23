@@ -24,9 +24,12 @@ class userController extends Controller
             'email' => 'required|email|unique:users,email',
             'department' => 'required|in:DSW,DEW,DPL,IPE,DOR',    //  Validaciones Básicas
             'role' => 'required|in:admin,usuario',
-        ], $this->message());
+            'password' => ['required', 'confirmed', 'min:8', 'regex:/[A-Z]/', 'regex:/[0-9]/'],
+        ], $this->message(), [
+            'password' => __('menu.Contraseña')
+        ]);
 
-        $datos['password'] = bcrypt('password'); // Default password
+        $datos['password'] = bcrypt($request->password); 
 
 
         // PARA COMPROBACIONES -- AQUI IRIA LA DECLARACION DE LA BASE DE DATOS Y SE ELIMINARIA LAS DOS SIGUIENTES LINEAS
@@ -56,6 +59,10 @@ class userController extends Controller
             'department.in' => 'El departamento debe estar dentro de las opciones dadas',
             'role.required' => 'El rol es obligatorio',
             'role.in' => 'El rol debe ser admin o usuario',
+            'password.required' => 'La contraseña es obligatoria',
+            'password.confirmed' => 'Las contraseñas no coinciden',
+            'password.min' => 'La contraseña debe tener al menos 8 caracteres',
+            'password.regex' => 'La contraseña debe contener al menos una mayúscula y un número',
         ];
     }
 
@@ -96,11 +103,10 @@ class userController extends Controller
             'email' => 'required|email|unique:users,email,' . $user->id,
             'department' => 'required|in:DSW,DEW,DPL,IPE,DOR',
             'role' => 'required|in:admin,usuario',
-        ], $this->message());
-
-
-
-
+            'password' => ['nullable', 'confirmed', 'min:8', 'regex:/[A-Z]/', 'regex:/[0-9]/'],
+        ], $this->message(), [
+            'password' => __('menu.Contraseña')
+        ]);
 
         // Actualización
         $user->name = $request->name;
@@ -108,6 +114,10 @@ class userController extends Controller
         $user->email = $request->email;
         $user->department = $request->department;
         $user->role = $request->role;
+
+        if ($request->filled('password')) {
+            $user->password = bcrypt($request->password);
+        }
 
         $user->save();
 
