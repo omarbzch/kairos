@@ -1,6 +1,8 @@
 # KAIROS
 
-![Laravel Logo](https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg)
+<p align="center">
+  <img alt="logoKAIROS" src="https://github.com/user-attachments/assets/3e4d9336-a421-465d-b014-6999259064d7" />
+</p>
 
 Un sistema de gestión de reservas y recursos construido con Laravel. Simplifica la administración de recursos y reservas de manera eficiente y elegante.
 
@@ -51,8 +53,11 @@ Un sistema de gestión de reservas y recursos construido con Laravel. Simplifica
 
 - **Laravel**: Framework PHP para el backend.
 - **Jetstream**: Para la interfaz de usuario.
+- **AdminLTE**: Panel de administrador.
+- **React**: Librería para construir interfaces interactivas.
+- **Vite**: Herramienta de desarrollo rápida para frontend.
 - **Tailwind CSS**: Para el diseño responsivo.
-- **MySQL/PostgreSQL**: Base de datos.
+- **MySQL**: Base de datos.
 
 ## 👥 Desarrolladores
 
