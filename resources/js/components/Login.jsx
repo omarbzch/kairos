@@ -147,7 +147,7 @@ const Login = ({ initialErrors = [], csrfToken = '' }) => {
               disabled={loading}
               className="w-full rounded-md bg-[#1f3a5a] py-3 text-white transition hover:bg-[#162c46] disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {loading ? 'ENTRANDO...' : 'INICIAR SESION'}
+              {loading ? 'ENTRANDO...' : 'INICIAR SESIÓN'}
             </button>
           </form>
 
