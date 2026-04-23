@@ -22,3 +22,10 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Trello Automation Scripts and Documentation
+*.ps1
+*.md
+!README.md
+*.txt
+.env

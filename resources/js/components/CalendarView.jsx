@@ -6,7 +6,7 @@ import interactionPlugin from '@fullcalendar/interaction';
 
 const CalendarView = ({ events, selectable, onSelect, onEventClick, locale }) => {
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 flex-1 flex flex-col p-6 calendar-container">
+    <div className="bg-white dark:bg-[#111d33] rounded-2xl shadow-sm border border-slate-200 dark:border-white/5 flex-1 flex flex-col p-6 calendar-container transition-colors">
       <FullCalendar
         plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
         initialView="timeGridWeek"
